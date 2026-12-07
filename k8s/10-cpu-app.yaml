@@ -4,7 +4,7 @@ metadata:
   name: cpu-app
   namespace: poi
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels: { app: cpu-app }
   template:
@@ -21,7 +21,7 @@ spec:
             - { name: PORT, value: "8001" }
             - { name: WORKERS, value: "1" }
           resources:
-            requests: { cpu: 250m, memory: 128Mi }
+            requests: { cpu: 500m, memory: 128Mi }
             limits:   { cpu: "1",  memory: 256Mi }
           readinessProbe:
             httpGet: { path: /health, port: 8001 }

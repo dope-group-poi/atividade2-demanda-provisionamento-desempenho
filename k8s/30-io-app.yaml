@@ -16,6 +16,7 @@ metadata:
   namespace: poi
 spec:
   serviceName: io-app-headless
+  podManagementPolicy: Parallel
   replicas: 1
   selector:
     matchLabels: { app: io-app }
