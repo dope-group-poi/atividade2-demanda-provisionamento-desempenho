@@ -4,3 +4,4 @@ psutil
 numpy
 httpx
 matplotlib
+pandas
