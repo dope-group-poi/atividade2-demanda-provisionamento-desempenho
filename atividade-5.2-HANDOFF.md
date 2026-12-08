@@ -15,11 +15,11 @@ Escrito em 2026-12-08. Se algo aqui divergir do código, vale o código; avise e
 | 12 políticas (6 HPA + 6 VPA) em `k8s/autoscaling/` | Feito |
 | Teste das políticas no cluster (H2, V1 e V2 aceitas) | Feito |
 | Calibração das 3 apps e `levels.env` | Feito |
-| **Rodadas (15)** | **0 de 15 concluídas no perfil final** (ver §6) |
+| **Rodadas (15)** | **1 de 15 concluída** (`cpu baseline`, perfil final). Próxima: `cpu h1` (ver §6) |
 | Gráficos e análise final | Falta (só depois das rodadas) |
 | Prints do Horizon, relatório docx, demonstração, formulário | Falta |
 
-**A próxima ação é rodar `cpu baseline`** (§6). Há rodadas antigas de baseline arquivadas, que não valem para a comparação (§4.6).
+**A próxima ação é rodar `cpu h1`** (§6). O baseline da cpu já está em `results/k8s/cpu/baseline`; os baselines com `_` no nome são históricos e não valem para a comparação (§4.6).
 
 ---
 
@@ -144,8 +144,8 @@ Ordem (do que mais ensina ao que menos importa; se faltar tempo, pare no fim):
 
 | # | Comando | Duração (aprox.) | Status |
 |---|---|---|---|
-| 1 | `./experiments/run_k8s_experiment.sh cpu baseline` | ~11 min | **a fazer** |
-| 2 | `... cpu h1` | ~15 min | a fazer |
+| 1 | `./experiments/run_k8s_experiment.sh cpu baseline` | ~11 min | **feito** (commit `fbeb1d3`) |
+| 2 | `... cpu h1` | ~15 min | **a fazer (próxima)** |
 | 3 | `... cpu h2` (**valida o perfil, ver §4.4**) | ~11 min | a fazer |
 | 4 | `... memory baseline` | ~11 min | a fazer |
 | 5 | `... memory v1` | ~13 min | a fazer |
@@ -175,7 +175,7 @@ Num segundo terminal: `vm kubectl -n poi get hpa -w`, `vm kubectl -n poi get vpa
 
 ## 7. Prints
 
-Pasta `prints/`. Já existem: `1-ajustes-manifesto`, `2-metrics-server`, `3-inst-vpa1` (da 5.1), `5-hpa-targets`, `5a-hpa-apply`, `6-vpa-v1-aceito`, `6a-vpa-v1-apply`, `7-vpa-v2-teste`, `8-calibracao-cpu` (+ `-tentativa1`), `9-calibracao-memory` (+ `-mb64`), `10-calibracao-io` (+ `-max30`), `11-baseline-cpu-medio1.0`.
+Pasta `prints/`. Já existem: `1-ajustes-manifesto`, `2-metrics-server`, `3-inst-vpa1` (da 5.1), `5-hpa-targets`, `5a-hpa-apply`, `6-vpa-v1-aceito`, `6a-vpa-v1-apply`, `7-vpa-v2-teste`, `8-calibracao-cpu` (+ `-tentativa1`), `9-calibracao-memory` (+ `-mb64`), `10-calibracao-io` (+ `-max30`), `11-baseline-cpu` e `11-baseline-cpu-medio1.0`.
 
 **Faltam:**
 - Do final de cada rodada (resumo do k6 + `resultados em ...`), um por rodada.
@@ -191,7 +191,7 @@ Pasta `prints/`. Já existem: `1-ajustes-manifesto`, `2-metrics-server`, `3-inst
 - **cpu-app:** 1 pod aguenta ~1,1 req/s (cada requisição ocupa ~0,93 s de 1 core: GIL). Acima disso a fila cresce e o p95 vira timeout. A saturação derruba a probe de liveness (`/health` não responde) e o pod reinicia.
 - **memory-app:** o colapso vem junto de OOMKilled (memória retida + concorrência). Capacidade proporcional a `1/mb`: `mb=64` colapsou a ~5,7 req/s e `mb=32` a ~12. O uso de CPU é ~55m por req/s.
 - **io-app:** não satura. O request de CPU é só 100m, então 142% do request já aparece a 30 req/s: o HPA por "% do request" vai escalar mesmo sem saturação (tema para a discussão: métricas de recurso não bastam; faltaria métrica customizada, RPS ou latência, via Prometheus Adapter ou KEDA).
-- **Baseline cpu, perfil longo:** estável em baixo e médio (0,8), colapsa no alto (2,8) com 4 reinícios, recupera por completo na descida.
+- **Baseline cpu (perfil simples, `results/k8s/cpu/baseline`):** estável em baixo e médio (0,8, 0 falhas), colapsa no alto (2,8: p95 de ~20 s, 3 reinícios por liveness, 75% de erros) e recupera em ~1 min na descida. SLO calculado: 3070 ms. O perfil longo (22 min) deu o mesmo padrão.
 - **HPA de memory por CPU (memory-h1):** o request de CPU da memory-app é 250m e a CPU chega a ~265% do request sob carga, então ao contrário do esperado inicialmente o H1 deve escalar. Confirmar nos dados.
 
 ---
@@ -234,6 +234,4 @@ experiments/run_k8s_experiment.sh                             orquestra uma roda
 experiments/collect_cluster.py                                coletor de métricas (roda na VM)
 analysis/plot_k8s.py                                          gráficos e resumo.csv
 results/k8s/<app>/<cfg>/                                      dados e painéis de cada rodada
-Roteiro_Atividade_5.2_Horizon_Grupo_12.pdf                    roteiro com tarefas do Horizon (os comandos de carga dele
-                                                              usam tempos ANTIGOS; vale este arquivo)
 ```
