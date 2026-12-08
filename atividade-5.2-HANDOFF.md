@@ -15,11 +15,11 @@ Escrito em 2026-12-08. Se algo aqui divergir do código, vale o código; avise e
 | 12 políticas (6 HPA + 6 VPA) em `k8s/autoscaling/` | Feito |
 | Teste das políticas no cluster (H2, V1 e V2 aceitas) | Feito |
 | Calibração das 3 apps e `levels.env` | Feito |
-| **Rodadas (15)** | **1 de 15 concluída** (`cpu baseline`, perfil final). Próxima: `cpu h1` (ver §6) |
+| **Rodadas (15)** | **2 de 15 concluídas** (`cpu baseline`, `cpu h1`, perfil final). Próxima: `cpu h2` (ver §6) |
 | Gráficos e análise final | Falta (só depois das rodadas) |
 | Prints do Horizon, relatório docx, demonstração, formulário | Falta |
 
-**A próxima ação é rodar `cpu h1`** (§6). O baseline da cpu já está em `results/k8s/cpu/baseline`; os baselines com `_` no nome são históricos e não valem para a comparação (§4.6).
+**A próxima ação é rodar `cpu h2`** (§6), que valida o perfil encurtado (§4.4 e §8). O baseline da cpu já está em `results/k8s/cpu/baseline`; os baselines com `_` no nome são históricos e não valem para a comparação (§4.6).
 
 ---
 
@@ -103,7 +103,7 @@ Definido em `loadtest/k6/profile.js`, parametrizável por variáveis de ambiente
 - **Origem dos tempos:** são **estimativas**, não medições. Baseiam-se no metrics-server a 60 s, no sync do HPA (15 s), na janela padrão de scale-down do HPA (300 s, por isso a descida do h1 é 6 min) e no recommender do VPA (roda a cada ~1 min). O roteiro original usava os valores da última coluna (~8 h no total). Este perfil reduz para ~3 h 10 min, **por prazo**, e é um "mínimo educacional", não o ideal.
 - **Todas as rodadas de um mesmo app devem usar o mesmo perfil** (baseline, h1, h2, v1, v2). Se mudar algum tempo, refaça as rodadas desse app.
 - A análise (`plot_k8s.py`) lê os tempos do `meta.env` de cada rodada e corta **todas no mesmo ponto da descida** (`DESCIDA_COMUM_MIN = 2`) para as métricas integradas (`replica_min`, `cpu_reservada_core_min`) e `pct_tempo_acima_slo`.
-- **Validação pendente:** a primeira rodada H (`cpu h2`) mostra se o HPA reage dentro de médio 2 min e alto 3 min. Confira o `tempo_reacao_s` no `resumo.csv`. Se a reação ficar no fim da janela ou não aparecer, aumente `MEDIO_MIN`/`ALTO_MIN` (por exemplo 3 e 4) **e refaça o baseline** desse app.
+- **Validação (em andamento):** na `cpu h1` a reação (2→3) chegou quase no fim do alto de 3 min, então a h1 aparece pior no p95 do alto do que o baseline; é coerente com uma política lenta, mas o alto curto acentua isso. A `cpu h2` (reativa) mostra se o HPA reage dentro de médio 2 min e alto 3 min. Confira o `tempo_reacao_s` no `resumo.csv`. Se a reação ficar no fim da janela ou não aparecer, aumente `MEDIO_MIN`/`ALTO_MIN` (por exemplo 3 e 4) **e refaça o baseline** desse app.
 - **VPA:** se uma rodada VPA terminar sem nenhuma mudança de request, repita **V1 e V2 do mesmo app** com `REPEAT=2` (ex.: `REPEAT=2 ./experiments/run_k8s_experiment.sh memory v1`).
 
 ### 4.5 Políticas (`k8s/autoscaling/`)
@@ -145,8 +145,8 @@ Ordem (do que mais ensina ao que menos importa; se faltar tempo, pare no fim):
 | # | Comando | Duração (aprox.) | Status |
 |---|---|---|---|
 | 1 | `./experiments/run_k8s_experiment.sh cpu baseline` | ~11 min | **feito** (commit `fbeb1d3`) |
-| 2 | `... cpu h1` | ~15 min | **a fazer (próxima)** |
-| 3 | `... cpu h2` (**valida o perfil, ver §4.4**) | ~11 min | a fazer |
+| 2 | `... cpu h1` | ~15 min | **feito** |
+| 3 | `... cpu h2` (**valida o perfil, ver §4.4**) | ~11 min | **a fazer (próxima)** |
 | 4 | `... memory baseline` | ~11 min | a fazer |
 | 5 | `... memory v1` | ~13 min | a fazer |
 | 6 | `... memory v2` | ~13 min | a fazer |
@@ -175,7 +175,7 @@ Num segundo terminal: `vm kubectl -n poi get hpa -w`, `vm kubectl -n poi get vpa
 
 ## 7. Prints
 
-Pasta `prints/`. Já existem: `1-ajustes-manifesto`, `2-metrics-server`, `3-inst-vpa1` (da 5.1), `5-hpa-targets`, `5a-hpa-apply`, `6-vpa-v1-aceito`, `6a-vpa-v1-apply`, `7-vpa-v2-teste`, `8-calibracao-cpu` (+ `-tentativa1`), `9-calibracao-memory` (+ `-mb64`), `10-calibracao-io` (+ `-max30`), `11-baseline-cpu` e `11-baseline-cpu-medio1.0`.
+Pasta `prints/`. Já existem: `1-ajustes-manifesto`, `2-metrics-server`, `3-inst-vpa1` (da 5.1), `5-hpa-targets`, `5a-hpa-apply`, `6-vpa-v1-aceito`, `6a-vpa-v1-apply`, `7-vpa-v2-teste`, `8-calibracao-cpu` (+ `-tentativa1`), `9-calibracao-memory` (+ `-mb64`), `10-calibracao-io` (+ `-max30`), `11-baseline-cpu`, `11-baseline-cpu-medio1.0` e `12-hpa-cpu-h1`.
 
 **Faltam:**
 - Do final de cada rodada (resumo do k6 + `resultados em ...`), um por rodada.
@@ -192,6 +192,8 @@ Pasta `prints/`. Já existem: `1-ajustes-manifesto`, `2-metrics-server`, `3-inst
 - **memory-app:** o colapso vem junto de OOMKilled (memória retida + concorrência). Capacidade proporcional a `1/mb`: `mb=64` colapsou a ~5,7 req/s e `mb=32` a ~12. O uso de CPU é ~55m por req/s.
 - **io-app:** não satura. O request de CPU é só 100m, então 142% do request já aparece a 30 req/s: o HPA por "% do request" vai escalar mesmo sem saturação (tema para a discussão: métricas de recurso não bastam; faltaria métrica customizada, RPS ou latência, via Prometheus Adapter ou KEDA).
 - **Baseline cpu (perfil simples, `results/k8s/cpu/baseline`):** estável em baixo e médio (0,8, 0 falhas), colapsa no alto (2,8: p95 de ~20 s, 3 reinícios por liveness, 75% de erros) e recupera em ~1 min na descida. SLO calculado: 3070 ms. O perfil longo (22 min) deu o mesmo padrão.
+- **cpu-h1 (perfil simples, `results/k8s/cpu/h1`):** o HPA escalou 1→2 já no **médio** (a 0,8 req/s a CPU chegou a ~128% do request) e 2→3 só ~2,6 min depois do início do alto, quase no fim dos 3 min. Resultado frente ao baseline: erros 51% (contra 75%), vazão máxima 1,2 req/s (contra 0,8), mas **p95 no alto pior (26 s contra 23 s)**, 4 reinícios e ~16 réplica·min (contra 7). Houve um instante com 0 réplicas prontas (todos os pods fora do ar) no alto. As 3 réplicas receberam requisições (122, 43 e 25 no log do contêiner atual). **Nenhum scale-down foi observado**: com 3 réplicas a 0,3 req/s ao fim dos 6 min de descida, porque a CPU só caiu ~2 min depois do início da descida e a janela é de 300 s (o scale-down viria em ~14,3 min, depois do fim da rodada). Para ver o scale-down da h1, a descida precisaria de ~9 a 10 min; senão registrar como "ainda com 3 réplicas ao fim da rodada".
+- **Cuidado com `tempo_reacao_s` (155 s na h1):** o script mede da entrada no alto até a 1ª réplica nova pronta *em relação às réplicas daquele instante*. Como o HPA já tinha escalado para 2 no médio, os 155 s são do passo 2→3, não da 1ª reação. Interprete olhando o `painel.png` (réplicas desejadas contra prontas).
 - **HPA de memory por CPU (memory-h1):** o request de CPU da memory-app é 250m e a CPU chega a ~265% do request sob carga, então ao contrário do esperado inicialmente o H1 deve escalar. Confirmar nos dados.
 
 ---
