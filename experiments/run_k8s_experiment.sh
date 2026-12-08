@@ -79,8 +79,8 @@ fi
 
 #coletor
 vm "cat > /tmp/collect_cluster.py" < "$ROOT/experiments/collect_cluster.py"
-vm "rm -rf $REMOTE && mkdir -p $REMOTE &&
-    nohup python3 /tmp/collect_cluster.py --app $WL --out $REMOTE > $REMOTE/collect.log 2>&1 < /dev/null &
+vm "pkill -f '[c]ollect_cluster.py' || true; rm -rf $REMOTE && mkdir -p $REMOTE"
+vm "nohup python3 /tmp/collect_cluster.py --app $WL --out $REMOTE > $REMOTE/collect.log 2>&1 < /dev/null &
     echo \$! > $REMOTE/collect.pid"
 log "coletor iniciado na VM ($REMOTE)"
 
@@ -122,7 +122,7 @@ EOF
 trap finish EXIT
 
 T0="$(date +%s.%N)"; TVM="$(vm date +%s.%N)"; T1="$(date +%s.%N)"
-OFFSET="$(awk -v a="$T0" -v b="$T1" -v v="$TVM" 'BEGIN{printf "%.3f", v-(a+b)/2}')"
+OFFSET="$(LC_ALL=C awk -v a="$T0" -v b="$T1" -v v="$TVM" 'BEGIN{printf "%.3f", v-(a+b)/2}')"
 log "offset de relogio VM-notebook: ${OFFSET}s"
 
 if [ -n "$VPA_MODE" ] && [ "$PRE" -gt 0 ]; then
