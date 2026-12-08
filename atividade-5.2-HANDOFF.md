@@ -1,0 +1,239 @@
+# Atividade 5.2 (HPA e VPA): passagem de bastão
+
+Este documento permite a outra pessoa continuar a atividade em outro computador sem depender de quem começou. Ele registra **onde paramos, o que foi decidido (e por quê), como preparar a máquina e o que falta**. Branch de trabalho: `hpa-vpa`.
+
+Escrito em 2026-12-08. Se algo aqui divergir do código, vale o código; avise e corrija este arquivo.
+
+---
+
+## 1. Estado atual
+
+| Etapa | Status |
+|---|---|
+| Ajustes dos manifestos (cpu-app 500m, io-app `Parallel`) | Feito |
+| metrics-server verificado, VPA 1.8.1 instalado | Feito |
+| 12 políticas (6 HPA + 6 VPA) em `k8s/autoscaling/` | Feito |
+| Teste das políticas no cluster (H2, V1 e V2 aceitas) | Feito |
+| Calibração das 3 apps e `levels.env` | Feito |
+| **Rodadas (15)** | **0 de 15 concluídas no perfil final** (ver §6) |
+| Gráficos e análise final | Falta (só depois das rodadas) |
+| Prints do Horizon, relatório docx, demonstração, formulário | Falta |
+
+**A próxima ação é rodar `cpu baseline`** (§6). Há rodadas antigas de baseline arquivadas, que não valem para a comparação (§4.6).
+
+---
+
+## 2. Ambiente (herdado da 5.1)
+
+- **VM** `vm-poi-grupo12-k8s`: general.large, 4 vCPUs, 7,8 GiB, Ubuntu 24.04. **Minikube de um nó** (`--cpus=4 --memory=6144`), Kubernetes v1.37.0.
+- **Acesso:** Load Balancer `150.165.85.77`. SSH na porta **2212**; aplicações nas portas **8012 (cpu)**, **8112 (memory)** e **8212 (io)**.
+- **Namespace** `poi`. Chave SSH: `key-poi-grupo12-k8s.pem` (**não está no repositório**; peça por canal seguro e use `chmod 600`).
+- **metrics-server** com `--metric-resolution=60s`: uso de CPU e memória só atualiza a cada ~60 s (gráficos em degraus).
+- **VPA 1.8.1** (imagem `registry.k8s.io/autoscaling/vpa-recommender:1.8.1`). O `install-vpa.sh` imprimiu a tag `vertical-pod-autoscaler-chart-0.18.0` (tag de chart), mas a imagem instalada é a 1.8.1.
+- **Recursos de cada app:**
+
+| App | Request | Limit | Obs. |
+|---|---|---|---|
+| cpu-app | 500m / 128Mi | 1 CPU / 256Mi | 1 worker (GIL): satura em ~1 core |
+| memory-app | 250m / 256Mi | 1 CPU / 640Mi | retém memória; OOM sob carga |
+| io-app (StatefulSet) | 100m / 128Mi | 1 CPU / 256Mi | `podManagementPolicy: Parallel`, PVC 1Gi |
+
+---
+
+## 3. Preparar o novo computador
+
+1. **Repositório:**
+   ```
+   git clone git@github.com:dope-group-poi/atividade2-demanda-provisionamento-desempenho.git
+   cd atividade2-demanda-provisionamento-desempenho && git checkout hpa-vpa && git pull
+   ```
+2. **Chave SSH** em `~/.ssh/key-poi-grupo12-k8s.pem` com `chmod 600`. O `experiments/levels.env` usa `$HOME/.ssh/key-poi-grupo12-k8s.pem`; se o caminho for outro, ajuste só o `VM_SSH` desse arquivo (localmente, sem commitar).
+3. **Função `vm`** no shell (funciona em bash e zsh; **não use variável `$VM`**, que quebra no zsh):
+   ```
+   cat >> ~/.zshrc <<'EOF'      # ou ~/.bashrc
+   vm() { ssh -i ~/.ssh/key-poi-grupo12-k8s.pem -p 2212 ubuntu@150.165.85.77 "$@"; }
+   EOF
+   source ~/.zshrc
+   vm kubectl get nodes          # deve listar o nó minikube Ready
+   ```
+   Uso: `vm kubectl -n poi get pods`; com arquivo local: `vm kubectl apply -f - < k8s/arquivo.yaml`; com pipe, entre aspas: `vm "kubectl get pods | grep vpa"`. Se aparecer `localhost:8080 connection refused`, a função não está definida e o `kubectl` rodou na máquina local.
+4. **k6** (versão usada: v2.4.0): https://grafana.com/docs/k6/latest/set-up/install-k6/ (`brew install k6` no macOS). Confirme com `k6 version`.
+5. **Python** para a análise: `python3 -m venv .venv && source .venv/bin/activate && pip install pandas matplotlib numpy`. (O `requirements.txt` traz também as apps, que a análise não usa.)
+6. **Relógio** sincronizado nesta máquina e na VM (`timedatectl`). O orquestrador mede e corrige o offset, mas é melhor evitar surpresas.
+7. **Teste de ponta a ponta** (sem carga): `vm kubectl -n poi get hpa,vpa,pods`. Não deve haver HPA nem VPA; devem existir `cpu-app`, `memory-app` e `io-app-0`.
+
+**Só uma pessoa roda rodadas por vez.** O cluster tem 1 nó; duas execuções simultâneas se atrapalham e invalidam os dados.
+
+---
+
+## 4. Decisões tomadas e por quê
+
+### 4.1 Ferramenta de carga: k6
+O `loadtest/loadtest.py` (Python/httpx) da atividade anterior não serve para HPA/VPA: reusa conexões (o kube-proxy balanceia por conexão, então réplicas novas não recebem tráfego), dispara N requisições e termina em segundos (HPA reage em 15 a 60 s e o VPA em minutos) e lê `/stats` por um Service, que cai em um pod aleatório. O k6 usa taxa de chegada aberta (`ramping-arrival-rate`) e `noConnectionReuse`.
+
+### 4.2 Origem da carga: o computador local, contra o Load Balancer
+Não consome os 4 vCPUs do Minikube. Custo: ruído de rede vira limitação declarada, e acima de ~100 req/s o gerador aparece como gargalo (erros `connection reset`, `dropped_iterations`).
+
+### 4.3 Calibração e níveis de carga (`experiments/levels.env`)
+A calibração roda **1 pod** com rampa de 0,5 req/s até `*_MAX_RATE` em 5 min e sugere a capacidade **C**. Níveis: baixo ≈ 0,3·C, médio ≈ 0,7 a 1·C, alto ≈ 2,5·C.
+
+| App | Query | C | BAIXO | MEDIO | ALTO | Observações |
+|---|---|---|---|---|---|---|
+| cpu | `size=200` | **1,12 req/s** (medido) | 0,3 | **0,8** | 2,8 | `MAX_RATE` 3. Com `MAX_RATE` 10 a rampa saturava no 1º minuto e perdia resolução |
+| memory | **`mb=32`** | **~11** (medido) | 3,3 | **8,0** | 27 | Com `mb=64`: OOMKilled a ~5,7 req/s. `MAX_RATE` 12 |
+| io | `delay_ms=100&file_mb=4` | **40 (adotado)** | 12 | 40 | 100 | **Não saturou** até 150 req/s: C é uma escolha, não uma medição |
+
+- **Por que o médio é 0,8 (cpu) e 8,0 (memory), e não 1,0·C:** o roteiro exige que o Baseline sobreviva ao nível médio. Com a cpu em 1,0 req/s (89% de C) o baseline colapsou no 4º minuto do médio (pod reiniciado por liveness). Em 0,8 ficou estável 5 min sem falhas. A memory tem a mesma margem, e o ajuste foi preventivo.
+- **Por que `mb=32` na memory:** `mb=64` dava OOMKilled antes de a CPU saturar.
+- **Por que a io não tem C medido:** a requisição leva ~220 ms, com espera assíncrona (`delay_ms`). A CPU cresce linear (~4,4 m por req/s, 656m a 150 req/s) e só saturaria perto de ~220 req/s, acima do que o gerador entrega.
+
+### 4.4 Perfil de carga de cada rodada
+Definido em `loadtest/k6/profile.js`, parametrizável por variáveis de ambiente, com padrões fixados em `experiments/run_k8s_experiment.sh`:
+
+| Fase | Padrão atual | Variável | Roteiro original |
+|---|---|---|---|
+| Repouso após o reset | 20 s | `REPOUSO` | 60 s |
+| Aquecimento (baixo) | 2 min | `AQUEC` | 2 min |
+| Médio | 2 min | `MEDIO_MIN` | 5 min |
+| Alto | 3 min | `ALTO_MIN` | 5 min |
+| Descida (volta ao baixo) | 2 min (**h1: 6 min**) | `DESCIDA` | 10 min |
+| VPA: fase `Off` | 2 min | `PRE` | 3 min |
+| VPA: ciclos médio+alto | 1 | `REPEAT` | 2 |
+
+- **Origem dos tempos:** são **estimativas**, não medições. Baseiam-se no metrics-server a 60 s, no sync do HPA (15 s), na janela padrão de scale-down do HPA (300 s, por isso a descida do h1 é 6 min) e no recommender do VPA (roda a cada ~1 min). O roteiro original usava os valores da última coluna (~8 h no total). Este perfil reduz para ~3 h 10 min, **por prazo**, e é um "mínimo educacional", não o ideal.
+- **Todas as rodadas de um mesmo app devem usar o mesmo perfil** (baseline, h1, h2, v1, v2). Se mudar algum tempo, refaça as rodadas desse app.
+- A análise (`plot_k8s.py`) lê os tempos do `meta.env` de cada rodada e corta **todas no mesmo ponto da descida** (`DESCIDA_COMUM_MIN = 2`) para as métricas integradas (`replica_min`, `cpu_reservada_core_min`) e `pct_tempo_acima_slo`.
+- **Validação pendente:** a primeira rodada H (`cpu h2`) mostra se o HPA reage dentro de médio 2 min e alto 3 min. Confira o `tempo_reacao_s` no `resumo.csv`. Se a reação ficar no fim da janela ou não aparecer, aumente `MEDIO_MIN`/`ALTO_MIN` (por exemplo 3 e 4) **e refaça o baseline** desse app.
+- **VPA:** se uma rodada VPA terminar sem nenhuma mudança de request, repita **V1 e V2 do mesmo app** com `REPEAT=2` (ex.: `REPEAT=2 ./experiments/run_k8s_experiment.sh memory v1`).
+
+### 4.5 Políticas (`k8s/autoscaling/`)
+HPA: `minReplicas: 1`, `maxReplicas: 4` (nó de 4 cores). H1 é conservadora (sem bloco `behavior`: sobe livre, desce com janela de 300 s); H2 é reativa (sobe sem espera, dobrando a cada 15 s; desce com janela de 60 s, −50% a cada 30 s).
+
+| App | H1 | H2 |
+|---|---|---|
+| cpu | CPU 70% | CPU 40% + reativo |
+| memory | CPU 70% | memória 75% + reativo |
+| io | CPU 50% | CPU 30% **e** memória 70% + reativo (HPA fica com a maior) |
+
+VPA: todos com `updatePolicy.minReplicas: 1` (o padrão exige 2 e o VPA não agiria). V1 = `Recreate`, CPU e memória, `RequestsAndLimits`, teto 2 CPU/2Gi. V2 = `InPlaceOrRecreate` (aceito pelo cluster; o updater reconhece o modo), só o recurso dominante (cpu na cpu-app, memória na memory-app e na io-app), `RequestsOnly`, teto 1 CPU/1Gi. Na memory-app, só a V1 eleva o limit e deveria eliminar o OOM.
+
+**HPA e VPA nunca ficam ativos juntos no mesmo workload** (o VPA sobe o request, a utilização percentual cai e o HPA remove réplicas). O orquestrador remove todos os HPA/VPA e checkpoints no início de cada rodada.
+
+### 4.6 Rodadas arquivadas e política de dados
+- `results/k8s/cpu/_baseline-medio1.0` (médio 1,0 req/s, colapsou) e `results/k8s/cpu/_baseline-perfil-longo` (médio 0,8, perfil de 22 min, estável): ficam como **histórico**. O prefixo `_` faz o `plot_k8s.py` ignorá-las. Também `memory/calibracao-mb64` (OOM) e `io/calibracao-max30` (sem saturação).
+- **O `k6.csv` bruto não é versionado** (`.gitignore`: `results/**/k6.csv`; o da io passou de 48 MB). Fica só no disco de quem rodou. Os 5 `k6.csv` de calibração já estão no histórico do GitHub, e as rodadas novas não sobem. **Consequência:** quem não rodou não consegue regenerar gráficos de rodadas a partir do bruto. Guarde as pastas `results/` completas de cada rodada (zip) até o relatório fechar. Os painéis (`painel.png`), o `k6_summary.json`, o `resumo.csv` e os CSVs do cluster são versionados.
+
+---
+
+## 5. Correções feitas nos scripts (para entender o histórico)
+
+| Problema | Correção |
+|---|---|
+| `$VM` não funciona no zsh (o texto vira nome de comando) | Função `vm` (§3) |
+| O orquestrador travava ao iniciar o coletor: o `&` valia para a cadeia `rm && mkdir && nohup`, o `collect.pid` era gravado antes do `mkdir` e o ssh não retornava | Comandos separados e `pkill -f '[c]ollect_cluster.py'` antes de iniciar |
+| `awk printf` no locale pt-BR gravava `CLOCK_OFFSET=0,710` e o `plot_k8s.py` falhava | `LC_ALL=C awk` |
+| Perfil fixo em 2/5/5/10 min | Parametrizado (`profile.js`, `run_k8s_experiment.sh` e `plot_k8s.py` leem do `meta.env`) |
+
+**Cuidado:** nunca edite `experiments/run_k8s_experiment.sh` **enquanto uma rodada roda**. O bash lê o script aos poucos e uma edição no lugar pode quebrar a execução.
+
+---
+
+## 6. Rodadas: ordem, comandos, checagens
+
+Ordem (do que mais ensina ao que menos importa; se faltar tempo, pare no fim):
+
+| # | Comando | Duração (aprox.) | Status |
+|---|---|---|---|
+| 1 | `./experiments/run_k8s_experiment.sh cpu baseline` | ~11 min | **a fazer** |
+| 2 | `... cpu h1` | ~15 min | a fazer |
+| 3 | `... cpu h2` (**valida o perfil, ver §4.4**) | ~11 min | a fazer |
+| 4 | `... memory baseline` | ~11 min | a fazer |
+| 5 | `... memory v1` | ~13 min | a fazer |
+| 6 | `... memory v2` | ~13 min | a fazer |
+| 7 | `... cpu v1` | ~13 min | a fazer |
+| 8 | `... cpu v2` | ~13 min | a fazer |
+| 9 | `... memory h1` | ~15 min | a fazer |
+| 10 | `... memory h2` | ~11 min | a fazer |
+| 11 a 15 | `... io baseline`, `io h1`, `io h2`, `io v1`, `io v2` | ~11 a 15 min | a fazer |
+
+Total: ~3 h 10 min. Rode sempre da raiz do repositório. Se a pasta `results/k8s/<app>/<cfg>` já existir, o script exige `FORCE=1`.
+
+**O baseline de cada app tem de vir antes das outras configurações do app**: o SLO da análise é 3× o p95 do baseline no aquecimento.
+
+### Depois de cada rodada
+1. Conferir a saída final do k6 e a linha `resultados em ...`.
+2. `python analysis/plot_k8s.py` e abrir `results/k8s/<app>/<cfg>/painel.png`.
+3. **Rodadas com mais de 1 réplica (H):** ver `requests_por_pod.txt`. Se alguma réplica ficou sem requisições, a rodada **não vale** (provável conexão mantida no Load Balancer). A contagem só considera o contêiner atual: reinícios apagam os logs anteriores.
+4. Anotar anomalias em `results/k8s/<app>/<cfg>/notas.md` (OOM, timeouts, rede).
+5. Commitar só os dados leves: `git add results/k8s/<app> && git commit -m "feat: rodada <app> <cfg>"` (o `k6.csv` é ignorado automaticamente).
+6. Tirar o print (§7).
+
+### Durante a rodada (opcional, para os prints)
+Num segundo terminal: `vm kubectl -n poi get hpa -w`, `vm kubectl -n poi get vpa -w` ou `vm kubectl -n poi get pods -w`.
+
+---
+
+## 7. Prints
+
+Pasta `prints/`. Já existem: `1-ajustes-manifesto`, `2-metrics-server`, `3-inst-vpa1` (da 5.1), `5-hpa-targets`, `5a-hpa-apply`, `6-vpa-v1-aceito`, `6a-vpa-v1-apply`, `7-vpa-v2-teste`, `8-calibracao-cpu` (+ `-tentativa1`), `9-calibracao-memory` (+ `-mb64`), `10-calibracao-io` (+ `-max30`), `11-baseline-cpu-medio1.0`.
+
+**Faltam:**
+- Do final de cada rodada (resumo do k6 + `resultados em ...`), um por rodada.
+- HPA ao vivo (`get hpa -w` com réplicas subindo) e `describe vpa` com a recomendação preenchida (Figura 4, melhor na memory-app).
+- Pod `OOMKilled` (`get pods` + `describe pod`, memory-app, se ocorrer).
+- **Horizon (H1 a H7):** instância (flavor, IPs), Load Balancer (listeners 2212/8012/8112/8212, membros ONLINE), grupo de segurança, IP flutuante, topologia de rede, cotas e snapshot da VM (`Projeto → Compute → Instâncias`, `Projeto → Rede → Balanceadores de carga`, etc.). Os menus variam com a versão do Horizon.
+- Dica macOS: capturas vão para a Mesa; para a pasta do repo: `defaults write com.apple.screencapture location <pasta>/prints && killall SystemUIServer`.
+
+---
+
+## 8. O que já observamos (para análise e relatório; **confirmar com os dados das rodadas**)
+
+- **cpu-app:** 1 pod aguenta ~1,1 req/s (cada requisição ocupa ~0,93 s de 1 core: GIL). Acima disso a fila cresce e o p95 vira timeout. A saturação derruba a probe de liveness (`/health` não responde) e o pod reinicia.
+- **memory-app:** o colapso vem junto de OOMKilled (memória retida + concorrência). Capacidade proporcional a `1/mb`: `mb=64` colapsou a ~5,7 req/s e `mb=32` a ~12. O uso de CPU é ~55m por req/s.
+- **io-app:** não satura. O request de CPU é só 100m, então 142% do request já aparece a 30 req/s: o HPA por "% do request" vai escalar mesmo sem saturação (tema para a discussão: métricas de recurso não bastam; faltaria métrica customizada, RPS ou latência, via Prometheus Adapter ou KEDA).
+- **Baseline cpu, perfil longo:** estável em baixo e médio (0,8), colapsa no alto (2,8) com 4 reinícios, recupera por completo na descida.
+- **HPA de memory por CPU (memory-h1):** o request de CPU da memory-app é 250m e a CPU chega a ~265% do request sob carga, então ao contrário do esperado inicialmente o H1 deve escalar. Confirmar nos dados.
+
+---
+
+## 9. Limitações a declarar no relatório
+
+- **Uma rodada por cenário** (sem repetição estatística): ruído de rede entre o computador local e o Load Balancer.
+- **Perfil de carga encurtado por prazo** (médio 2 min, alto 3 min, descida 2 min) e tempos escolhidos por estimativa.
+- **Gerador de carga limitado a ~100 req/s** (io): o C da io é de referência, não medido.
+- **Resolução da Metrics API de 60 s:** gráficos de uso em degraus, reação de HPA/VPA com granularidade de ~1 min.
+- **Nó único de 4 vCPUs:** limita `maxReplicas` a 4 e a vazão da cpu-app a cerca de 4 cores.
+- **`pct_tempo_acima_slo` está subestimado:** janelas de 10 s sem resposta OK (serviço fora do ar) ficam fora da conta. Usar também `erros_pct` e o tempo com vazão zero.
+- **`erros_pct` considera a rodada inteira**, então a descida mais longa da h1 dilui levemente a porcentagem em relação às outras.
+- **`requests_por_pod.txt`** perde a contagem após reinícios.
+- **O modo `InPlaceOrRecreate` foi aceito e reconhecido pelo updater**, mas só as rodadas V2 provam se o redimensionamento in-place ocorre de fato.
+
+---
+
+## 10. Pendências além das rodadas
+
+- Relatório (docx) da 5.2: o rascunho da colega **não está no repositório**; peça-o. O `.docx`/`.pdf` presentes na raiz são da 5.1.
+- Seção "Metodologia" no `README.md` (pode resumir os §4 e §9 deste arquivo).
+- Gráficos finais (`python analysis/plot_k8s.py`): `painel_hpa.png` (Gráficos 1, 3, 5), `painel_vpa.png` (Gráficos 2, 4, 6), `comparativo.png` (Gráfico 7), `resumo.csv` (tabelas).
+- Perguntas que a análise deve responder: qual mecanismo serve a cada perfil de recurso; H2 contra H1 (a queda de latência compensa o custo e a oscilação?); V1 contra V2 (custo do despejo; sem elevar o limit o OOM continua?); limites do nó único e do GIL; por que métricas de recurso não bastam para a io-app. **Hipóteses só entram como conclusão se os dados confirmarem.**
+- Demonstração em sala (~10 min), formulário e ensaio.
+- Commitar e enviar (`git push`) os resultados de cada app ao terminar.
+
+---
+
+## 11. Arquivos importantes
+
+```
+k8s/10-cpu-app.yaml, 20-memory-app.yaml, 30-io-app.yaml    manifestos (cpu 500m; io Parallel)
+k8s/autoscaling/hpa/{cpu,memory,io}-{h1,h2}.yaml            políticas HPA
+k8s/autoscaling/vpa/{cpu,memory,io}-{v1,v2}.yaml            políticas VPA
+scripts/install-vpa.sh                                       instalação do VPA (já feita)
+loadtest/k6/profile.js, calibracao.js                        perfil de carga e rampa de calibração
+experiments/levels.env                                       níveis de carga e acesso à VM
+experiments/run_k8s_experiment.sh                             orquestra uma rodada
+experiments/collect_cluster.py                                coletor de métricas (roda na VM)
+analysis/plot_k8s.py                                          gráficos e resumo.csv
+results/k8s/<app>/<cfg>/                                      dados e painéis de cada rodada
+Roteiro_Atividade_5.2_Horizon_Grupo_12.pdf                    roteiro com tarefas do Horizon (os comandos de carga dele
+                                                              usam tempos ANTIGOS; vale este arquivo)
+```

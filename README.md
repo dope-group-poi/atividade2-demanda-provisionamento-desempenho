@@ -1,5 +1,7 @@
 # Demanda, Provisionamento e Desempenho
 
+> **Atividade 5.2 (HPA e VPA):** estado, decisões, preparação de outro computador e passo a passo das rodadas em [`atividade-5.2-HANDOFF.md`](atividade-5.2-HANDOFF.md).
+
 ## Aplicacoes
 
 | App                                   | Perfil       | Porta | `/work` (demanda)                  |
