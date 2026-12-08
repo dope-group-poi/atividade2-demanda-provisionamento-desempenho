@@ -11,3 +11,6 @@ apps/io_app/data/
 results/tmp/
 
 .env
+
+# dados brutos do k6 (grandes); ficam so no disco, geramos os graficos a partir deles
+results/**/k6.csv
