@@ -1,0 +1,14 @@
+NAME                                          REFERENCE            TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/cpu-app   Deployment/cpu-app   cpu: 17%/70%   1         4         3          13m
+
+NAME                              READY   STATUS    RESTARTS        AGE     IP            NODE       NOMINATED NODE   READINESS GATES
+pod/cpu-app-5dd6c87b6c-6wrs8      1/1     Running   1 (5m58s ago)   8m10s   10.244.0.25   minikube   <none>           <none>
+pod/cpu-app-5dd6c87b6c-76kp6      1/1     Running   2 (5m49s ago)   10m     10.244.0.24   minikube   <none>           <none>
+pod/cpu-app-5dd6c87b6c-wdrrp      1/1     Running   1 (7m22s ago)   14m     10.244.0.23   minikube   <none>           <none>
+pod/io-app-0                      1/1     Running   0               104m    10.244.0.19   minikube   <none>           <none>
+pod/memory-app-86469477b8-f29wj   1/1     Running   2 (122m ago)    129m    10.244.0.17   minikube   <none>           <none>
+apiVersion: v1
+items: []
+kind: List
+metadata:
+  resourceVersion: ""

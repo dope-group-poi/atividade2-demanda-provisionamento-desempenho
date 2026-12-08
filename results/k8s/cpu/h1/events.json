@@ -1,0 +1,2104 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:43:27Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "cpu-app-5dd6c87b6c-6wrs8",
+                "namespace": "poi",
+                "resourceVersion": "1022620",
+                "uid": "ab05827d-022a-4d90-8e1b-b6c931a3e9df"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:43:27Z",
+            "message": "Successfully assigned poi/cpu-app-5dd6c87b6c-6wrs8 to minikube",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:43:27Z",
+                "name": "cpu-app-5dd6c87b6c-6wrs8.18ef689ecb8f62dd",
+                "namespace": "poi",
+                "resourceVersion": "1022626",
+                "uid": "b612ef67-97da-48d9-8a5a-a19685732efc"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:43:28Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-5dd6c87b6c-6wrs8",
+                "namespace": "poi",
+                "resourceVersion": "1022624",
+                "uid": "ab05827d-022a-4d90-8e1b-b6c931a3e9df"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:45:39Z",
+            "message": "Container image \"pedrobraz/poi-cpu-app:1.0\" already present on machine and can be accessed by the pod",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:43:28Z",
+                "name": "cpu-app-5dd6c87b6c-6wrs8.18ef689efd7ea3df",
+                "namespace": "poi",
+                "resourceVersion": "1022901",
+                "uid": "7a298bcc-25c2-4bb5-aa7b-d50e8259da6d"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:43:28Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-5dd6c87b6c-6wrs8",
+                "namespace": "poi",
+                "resourceVersion": "1022624",
+                "uid": "ab05827d-022a-4d90-8e1b-b6c931a3e9df"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:45:39Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:43:28Z",
+                "name": "cpu-app-5dd6c87b6c-6wrs8.18ef689f078558df",
+                "namespace": "poi",
+                "resourceVersion": "1022903",
+                "uid": "4e3fec85-8210-4457-9717-37dd55809e1c"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:43:28Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-5dd6c87b6c-6wrs8",
+                "namespace": "poi",
+                "resourceVersion": "1022624",
+                "uid": "ab05827d-022a-4d90-8e1b-b6c931a3e9df"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:45:39Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:43:28Z",
+                "name": "cpu-app-5dd6c87b6c-6wrs8.18ef689f11df7171",
+                "namespace": "poi",
+                "resourceVersion": "1022904",
+                "uid": "acebe68f-2465-4fa6-a6a5-b6e8142ab5a3"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 13,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:44:00Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-5dd6c87b6c-6wrs8",
+                "namespace": "poi",
+                "resourceVersion": "1022624",
+                "uid": "ab05827d-022a-4d90-8e1b-b6c931a3e9df"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:45:26Z",
+            "message": "Readiness probe failed: Get \"http://10.244.0.25:8001/health\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:44:00Z",
+                "name": "cpu-app-5dd6c87b6c-6wrs8.18ef68a6884a70aa",
+                "namespace": "poi",
+                "resourceVersion": "1022876",
+                "uid": "00ef5d68-e3fc-4253-92cd-bfb7693c41bb"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 5,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:44:18Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-5dd6c87b6c-6wrs8",
+                "namespace": "poi",
+                "resourceVersion": "1022624",
+                "uid": "ab05827d-022a-4d90-8e1b-b6c931a3e9df"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:45:08Z",
+            "message": "Liveness probe failed: Get \"http://10.244.0.25:8001/health\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:44:18Z",
+                "name": "cpu-app-5dd6c87b6c-6wrs8.18ef68aac297a31b",
+                "namespace": "poi",
+                "resourceVersion": "1022841",
+                "uid": "565b5bf4-10f2-4fa1-b096-94b66b19c012"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:45:08Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-5dd6c87b6c-6wrs8",
+                "namespace": "poi",
+                "resourceVersion": "1022624",
+                "uid": "ab05827d-022a-4d90-8e1b-b6c931a3e9df"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:45:08Z",
+            "message": "Container cpu-app failed liveness probe, will be restarted",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:45:08Z",
+                "name": "cpu-app-5dd6c87b6c-6wrs8.18ef68b666e0ecd9",
+                "namespace": "poi",
+                "resourceVersion": "1022842",
+                "uid": "e2ca191b-47b3-459a-ba87-01f0527748e6"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:41:27Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "cpu-app-5dd6c87b6c-76kp6",
+                "namespace": "poi",
+                "resourceVersion": "1022435",
+                "uid": "4e7f13f6-2b77-4aec-bfcd-2a662fff735d"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:41:27Z",
+            "message": "Successfully assigned poi/cpu-app-5dd6c87b6c-76kp6 to minikube",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:41:27Z",
+                "name": "cpu-app-5dd6c87b6c-76kp6.18ef6882c6239d43",
+                "namespace": "poi",
+                "resourceVersion": "1022440",
+                "uid": "8b19e09f-f506-4450-bb5e-8d79e1f793b4"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 3,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:41:28Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-5dd6c87b6c-76kp6",
+                "namespace": "poi",
+                "resourceVersion": "1022438",
+                "uid": "4e7f13f6-2b77-4aec-bfcd-2a662fff735d"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:45:48Z",
+            "message": "Container image \"pedrobraz/poi-cpu-app:1.0\" already present on machine and can be accessed by the pod",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:41:28Z",
+                "name": "cpu-app-5dd6c87b6c-76kp6.18ef6882f93a37b6",
+                "namespace": "poi",
+                "resourceVersion": "1022924",
+                "uid": "9c5ab44a-84af-432f-8bcb-cb2dde821c0a"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 3,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:41:28Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-5dd6c87b6c-76kp6",
+                "namespace": "poi",
+                "resourceVersion": "1022438",
+                "uid": "4e7f13f6-2b77-4aec-bfcd-2a662fff735d"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:45:49Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:41:28Z",
+                "name": "cpu-app-5dd6c87b6c-76kp6.18ef688305a008d7",
+                "namespace": "poi",
+                "resourceVersion": "1022925",
+                "uid": "5ee77d35-419a-40ca-9d8a-6110a0cded57"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 3,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:41:28Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-5dd6c87b6c-76kp6",
+                "namespace": "poi",
+                "resourceVersion": "1022438",
+                "uid": "4e7f13f6-2b77-4aec-bfcd-2a662fff735d"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:45:49Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:41:28Z",
+                "name": "cpu-app-5dd6c87b6c-76kp6.18ef68830e2f545d",
+                "namespace": "poi",
+                "resourceVersion": "1022926",
+                "uid": "1d9b602a-9cf6-4865-bead-0049d2b6075a"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 7,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:42:48Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-5dd6c87b6c-76kp6",
+                "namespace": "poi",
+                "resourceVersion": "1022438",
+                "uid": "4e7f13f6-2b77-4aec-bfcd-2a662fff735d"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:44:58Z",
+            "message": "Liveness probe failed: Get \"http://10.244.0.24:8001/health\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:42:48Z",
+                "name": "cpu-app-5dd6c87b6c-76kp6.18ef6895b9c6d302",
+                "namespace": "poi",
+                "resourceVersion": "1022826",
+                "uid": "3041022c-d4f2-4830-a999-882d91f73219"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 16,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:42:50Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-5dd6c87b6c-76kp6",
+                "namespace": "poi",
+                "resourceVersion": "1022438",
+                "uid": "4e7f13f6-2b77-4aec-bfcd-2a662fff735d"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:45:07Z",
+            "message": "Readiness probe failed: Get \"http://10.244.0.24:8001/health\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:42:50Z",
+                "name": "cpu-app-5dd6c87b6c-76kp6.18ef6896153be58e",
+                "namespace": "poi",
+                "resourceVersion": "1022839",
+                "uid": "c5e74e25-dc12-4fd3-8a0c-1fd9d8f6104a"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:43:08Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-5dd6c87b6c-76kp6",
+                "namespace": "poi",
+                "resourceVersion": "1022438",
+                "uid": "4e7f13f6-2b77-4aec-bfcd-2a662fff735d"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:45:18Z",
+            "message": "Container cpu-app failed liveness probe, will be restarted",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:43:08Z",
+                "name": "cpu-app-5dd6c87b6c-76kp6.18ef689a61e62f9f",
+                "namespace": "poi",
+                "resourceVersion": "1022865",
+                "uid": "70306003-1c49-4f7e-bfad-d50cb768d3ab"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:43:39Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-5dd6c87b6c-76kp6",
+                "namespace": "poi",
+                "resourceVersion": "1022438",
+                "uid": "4e7f13f6-2b77-4aec-bfcd-2a662fff735d"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:43:39Z",
+            "message": "Readiness probe failed: Get \"http://10.244.0.24:8001/health\": dial tcp 10.244.0.24:8001: connect: connection refused",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:43:39Z",
+                "name": "cpu-app-5dd6c87b6c-76kp6.18ef68a17b4806c2",
+                "namespace": "poi",
+                "resourceVersion": "1022674",
+                "uid": "4ee0dc0f-af2d-4377-9a0e-1f23dce10332"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:36:53Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "cpu-app-5dd6c87b6c-wdrrp",
+                "namespace": "poi",
+                "resourceVersion": "1022108",
+                "uid": "8ece606b-0d45-4f15-b2ff-34dd7d26a96a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:36:53Z",
+            "message": "Successfully assigned poi/cpu-app-5dd6c87b6c-wdrrp to minikube",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:36:53Z",
+                "name": "cpu-app-5dd6c87b6c-wdrrp.18ef68431d5cc5ff",
+                "namespace": "poi",
+                "resourceVersion": "1022112",
+                "uid": "f889dd18-a9a0-4472-868f-8d1386496e50"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:36:54Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-5dd6c87b6c-wdrrp",
+                "namespace": "poi",
+                "resourceVersion": "1022111",
+                "uid": "8ece606b-0d45-4f15-b2ff-34dd7d26a96a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:44:15Z",
+            "message": "Container image \"pedrobraz/poi-cpu-app:1.0\" already present on machine and can be accessed by the pod",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:36:54Z",
+                "name": "cpu-app-5dd6c87b6c-wdrrp.18ef684351364337",
+                "namespace": "poi",
+                "resourceVersion": "1022737",
+                "uid": "e77b2ea2-3107-4bec-9391-cdff97de3c9e"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:36:54Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-5dd6c87b6c-wdrrp",
+                "namespace": "poi",
+                "resourceVersion": "1022111",
+                "uid": "8ece606b-0d45-4f15-b2ff-34dd7d26a96a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:44:15Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:36:54Z",
+                "name": "cpu-app-5dd6c87b6c-wdrrp.18ef68435a6ac783",
+                "namespace": "poi",
+                "resourceVersion": "1022739",
+                "uid": "112ad0f6-f79b-4223-bc8a-1f3aced759c2"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:36:55Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-5dd6c87b6c-wdrrp",
+                "namespace": "poi",
+                "resourceVersion": "1022111",
+                "uid": "8ece606b-0d45-4f15-b2ff-34dd7d26a96a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:44:15Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:36:55Z",
+                "name": "cpu-app-5dd6c87b6c-wdrrp.18ef684364a46e2f",
+                "namespace": "poi",
+                "resourceVersion": "1022740",
+                "uid": "cb2d4316-8712-4caf-82c7-28ae1f81411f"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 18,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:42:31Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-5dd6c87b6c-wdrrp",
+                "namespace": "poi",
+                "resourceVersion": "1022111",
+                "uid": "8ece606b-0d45-4f15-b2ff-34dd7d26a96a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:44:11Z",
+            "message": "Readiness probe failed: Get \"http://10.244.0.23:8001/health\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:42:31Z",
+                "name": "cpu-app-5dd6c87b6c-wdrrp.18ef6891ceb5678d",
+                "namespace": "poi",
+                "resourceVersion": "1022730",
+                "uid": "bfa2bca9-6902-4459-9580-625813658327"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 6,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:42:55Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-5dd6c87b6c-wdrrp",
+                "namespace": "poi",
+                "resourceVersion": "1022111",
+                "uid": "8ece606b-0d45-4f15-b2ff-34dd7d26a96a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:45:25Z",
+            "message": "Liveness probe failed: Get \"http://10.244.0.23:8001/health\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:42:55Z",
+                "name": "cpu-app-5dd6c87b6c-wdrrp.18ef689742c495c4",
+                "namespace": "poi",
+                "resourceVersion": "1022874",
+                "uid": "56bfdc8b-8c1f-4bbf-8479-a579fa0e71dd"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:43:45Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-5dd6c87b6c-wdrrp",
+                "namespace": "poi",
+                "resourceVersion": "1022111",
+                "uid": "8ece606b-0d45-4f15-b2ff-34dd7d26a96a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:43:45Z",
+            "message": "Container cpu-app failed liveness probe, will be restarted",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:43:45Z",
+                "name": "cpu-app-5dd6c87b6c-wdrrp.18ef68a2e70480d6",
+                "namespace": "poi",
+                "resourceVersion": "1022691",
+                "uid": "0adea123-4555-42a9-8ec9-69ec75aca6e7"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:44:15Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-5dd6c87b6c-wdrrp",
+                "namespace": "poi",
+                "resourceVersion": "1022111",
+                "uid": "8ece606b-0d45-4f15-b2ff-34dd7d26a96a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:44:15Z",
+            "message": "Readiness probe failed: Get \"http://10.244.0.23:8001/health\": read tcp 10.244.0.1:37472-\u003e10.244.0.23:8001: read: connection reset by peer",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:44:15Z",
+                "name": "cpu-app-5dd6c87b6c-wdrrp.18ef68a9e7a0faa0",
+                "namespace": "poi",
+                "resourceVersion": "1022735",
+                "uid": "a880e5ca-237a-4b18-a1b0-fdb0f912a344"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:36:53Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "cpu-app-5dd6c87b6c",
+                "namespace": "poi",
+                "resourceVersion": "1022104",
+                "uid": "c7af5afe-6651-4e5d-82f9-2039517ef94d"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:36:53Z",
+            "message": "Created pod: cpu-app-5dd6c87b6c-wdrrp",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:36:53Z",
+                "name": "cpu-app-5dd6c87b6c.18ef68431ba38998",
+                "namespace": "poi",
+                "resourceVersion": "1022109",
+                "uid": "06289133-ff9f-49fc-ba95-c989f8c8035b"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:41:27Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "cpu-app-5dd6c87b6c",
+                "namespace": "poi",
+                "resourceVersion": "1022430",
+                "uid": "c7af5afe-6651-4e5d-82f9-2039517ef94d"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:41:27Z",
+            "message": "Created pod: cpu-app-5dd6c87b6c-76kp6",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:41:27Z",
+                "name": "cpu-app-5dd6c87b6c.18ef6882c4419a9f",
+                "namespace": "poi",
+                "resourceVersion": "1022436",
+                "uid": "de88775a-8a09-43be-88bb-0bafab3162d6"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:43:27Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "cpu-app-5dd6c87b6c",
+                "namespace": "poi",
+                "resourceVersion": "1022616",
+                "uid": "c7af5afe-6651-4e5d-82f9-2039517ef94d"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:43:27Z",
+            "message": "Created pod: cpu-app-5dd6c87b6c-6wrs8",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:43:27Z",
+                "name": "cpu-app-5dd6c87b6c.18ef689ec732dfc8",
+                "namespace": "poi",
+                "resourceVersion": "1022621",
+                "uid": "4d1380e4-6a80-4abb-8ef6-768ee80207e6"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T21:52:39Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "cpu-app-678f9f6655-tgjd8",
+                "namespace": "poi",
+                "resourceVersion": "1019209",
+                "uid": "83e038d2-94a8-4c20-a55e-9d4cdf229f43"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T21:52:39Z",
+            "message": "Successfully assigned poi/cpu-app-678f9f6655-tgjd8 to minikube",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T21:52:39Z",
+                "name": "cpu-app-678f9f6655-tgjd8.18ef65d9024988d0",
+                "namespace": "poi",
+                "resourceVersion": "1019215",
+                "uid": "bf51516c-be6c-4a21-bb92-4223887f298e"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 5,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T21:52:39Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-678f9f6655-tgjd8",
+                "namespace": "poi",
+                "resourceVersion": "1019212",
+                "uid": "83e038d2-94a8-4c20-a55e-9d4cdf229f43"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:06:50Z",
+            "message": "Container image \"pedrobraz/poi-cpu-app:1.0\" already present on machine and can be accessed by the pod",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T21:52:39Z",
+                "name": "cpu-app-678f9f6655-tgjd8.18ef65d934aca58c",
+                "namespace": "poi",
+                "resourceVersion": "1020179",
+                "uid": "787cb6cb-b1d2-4fb8-8689-512ebfed5d4e"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 5,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T21:52:40Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-678f9f6655-tgjd8",
+                "namespace": "poi",
+                "resourceVersion": "1019212",
+                "uid": "83e038d2-94a8-4c20-a55e-9d4cdf229f43"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:06:50Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T21:52:40Z",
+                "name": "cpu-app-678f9f6655-tgjd8.18ef65d93ce393e5",
+                "namespace": "poi",
+                "resourceVersion": "1020180",
+                "uid": "09196b32-bbba-42f0-94ee-9a5b02451d2f"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 5,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T21:52:40Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-678f9f6655-tgjd8",
+                "namespace": "poi",
+                "resourceVersion": "1019212",
+                "uid": "83e038d2-94a8-4c20-a55e-9d4cdf229f43"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:06:51Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T21:52:40Z",
+                "name": "cpu-app-678f9f6655-tgjd8.18ef65d945929586",
+                "namespace": "poi",
+                "resourceVersion": "1020181",
+                "uid": "9b0a70ad-1bee-4092-904e-5780824d8417"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 6,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:01:50Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-678f9f6655-tgjd8",
+                "namespace": "poi",
+                "resourceVersion": "1019212",
+                "uid": "83e038d2-94a8-4c20-a55e-9d4cdf229f43"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:03:30Z",
+            "message": "Liveness probe failed: Get \"http://10.244.0.21:8001/health\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:01:50Z",
+                "name": "cpu-app-678f9f6655-tgjd8.18ef665962b6b51d",
+                "namespace": "poi",
+                "resourceVersion": "1019945",
+                "uid": "f9282a53-66c4-4540-84ea-f5f3faf4dd7f"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 18,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:01:51Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-678f9f6655-tgjd8",
+                "namespace": "poi",
+                "resourceVersion": "1019212",
+                "uid": "83e038d2-94a8-4c20-a55e-9d4cdf229f43"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:03:31Z",
+            "message": "Readiness probe failed: Get \"http://10.244.0.21:8001/health\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:01:51Z",
+                "name": "cpu-app-678f9f6655-tgjd8.18ef6659bad3816f",
+                "namespace": "poi",
+                "resourceVersion": "1019947",
+                "uid": "c32da419-1842-43b4-b7aa-4c0fd39a50c9"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 4,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:02:10Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-678f9f6655-tgjd8",
+                "namespace": "poi",
+                "resourceVersion": "1019212",
+                "uid": "83e038d2-94a8-4c20-a55e-9d4cdf229f43"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:06:20Z",
+            "message": "Container cpu-app failed liveness probe, will be restarted",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:02:10Z",
+                "name": "cpu-app-678f9f6655-tgjd8.18ef665e0d501b49",
+                "namespace": "poi",
+                "resourceVersion": "1020147",
+                "uid": "9ebebb27-a986-4b09-a998-e6ff9146adb2"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:02:40Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-678f9f6655-tgjd8",
+                "namespace": "poi",
+                "resourceVersion": "1019212",
+                "uid": "83e038d2-94a8-4c20-a55e-9d4cdf229f43"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:02:40Z",
+            "message": "Readiness probe failed: Get \"http://10.244.0.21:8001/health\": read tcp 10.244.0.1:52676-\u003e10.244.0.21:8001: read: connection reset by peer",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:02:40Z",
+                "name": "cpu-app-678f9f6655-tgjd8.18ef66650f7e11f5",
+                "namespace": "poi",
+                "resourceVersion": "1019871",
+                "uid": "7ac29b38-0757-425a-b875-43c0a71cbb81"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:06:50Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-678f9f6655-tgjd8",
+                "namespace": "poi",
+                "resourceVersion": "1019212",
+                "uid": "83e038d2-94a8-4c20-a55e-9d4cdf229f43"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:06:50Z",
+            "message": "Readiness probe failed: Get \"http://10.244.0.21:8001/health\": read tcp 10.244.0.1:45316-\u003e10.244.0.21:8001: read: connection reset by peer",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:06:50Z",
+                "name": "cpu-app-678f9f6655-tgjd8.18ef669f45809c53",
+                "namespace": "poi",
+                "resourceVersion": "1020178",
+                "uid": "de45228f-336b-4513-ba07-6d13cafd112c"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:22:05Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-678f9f6655-tgjd8",
+                "namespace": "poi",
+                "resourceVersion": "1019212",
+                "uid": "83e038d2-94a8-4c20-a55e-9d4cdf229f43"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:22:05Z",
+            "message": "Stopping container cpu-app",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:22:05Z",
+                "name": "cpu-app-678f9f6655-tgjd8.18ef6774384ca80d",
+                "namespace": "poi",
+                "resourceVersion": "1021131",
+                "uid": "ff40329d-e05f-422b-b803-0b0ce27c0832"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T21:52:38Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "cpu-app-678f9f6655",
+                "namespace": "poi",
+                "resourceVersion": "1019206",
+                "uid": "5a417a0c-f379-407a-b6ea-6865e81d3c4c"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T21:52:38Z",
+            "message": "Created pod: cpu-app-678f9f6655-tgjd8",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T21:52:39Z",
+                "name": "cpu-app-678f9f6655.18ef65d8fe471043",
+                "namespace": "poi",
+                "resourceVersion": "1019210",
+                "uid": "780eafda-b510-468c-a8cb-1e28a282710d"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:22:05Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "cpu-app-678f9f6655",
+                "namespace": "poi",
+                "resourceVersion": "1021125",
+                "uid": "5a417a0c-f379-407a-b6ea-6865e81d3c4c"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:22:05Z",
+            "message": "Deleted pod: cpu-app-678f9f6655-tgjd8",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:22:05Z",
+                "name": "cpu-app-678f9f6655.18ef677438400e76",
+                "namespace": "poi",
+                "resourceVersion": "1021129",
+                "uid": "163a54af-7ea7-4703-a803-5adcdb1ffd69"
+            },
+            "reason": "SuccessfulDelete",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:21:58Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "cpu-app-69b78ddff8-qs6db",
+                "namespace": "poi",
+                "resourceVersion": "1021098",
+                "uid": "898ff5bc-c88f-4d52-b665-0eaacfbf5eb0"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:21:58Z",
+            "message": "Successfully assigned poi/cpu-app-69b78ddff8-qs6db to minikube",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:21:58Z",
+                "name": "cpu-app-69b78ddff8-qs6db.18ef6772b335f87c",
+                "namespace": "poi",
+                "resourceVersion": "1021102",
+                "uid": "bc5b5568-2b6f-42cf-8def-433ba38394cd"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 4,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:21:59Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-69b78ddff8-qs6db",
+                "namespace": "poi",
+                "resourceVersion": "1021101",
+                "uid": "898ff5bc-c88f-4d52-b665-0eaacfbf5eb0"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:31:00Z",
+            "message": "Container image \"pedrobraz/poi-cpu-app:1.0\" already present on machine and can be accessed by the pod",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:21:59Z",
+                "name": "cpu-app-69b78ddff8-qs6db.18ef6772e677534a",
+                "namespace": "poi",
+                "resourceVersion": "1021740",
+                "uid": "747e8355-5ca1-422a-b76c-a8e9f21e47cb"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 4,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:21:59Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-69b78ddff8-qs6db",
+                "namespace": "poi",
+                "resourceVersion": "1021101",
+                "uid": "898ff5bc-c88f-4d52-b665-0eaacfbf5eb0"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:31:00Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:21:59Z",
+                "name": "cpu-app-69b78ddff8-qs6db.18ef6772f01dba8d",
+                "namespace": "poi",
+                "resourceVersion": "1021741",
+                "uid": "c086e6b8-b4c2-463e-813b-d2ed3c464933"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 4,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:21:59Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-69b78ddff8-qs6db",
+                "namespace": "poi",
+                "resourceVersion": "1021101",
+                "uid": "898ff5bc-c88f-4d52-b665-0eaacfbf5eb0"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:31:00Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:21:59Z",
+                "name": "cpu-app-69b78ddff8-qs6db.18ef6772f9ef6737",
+                "namespace": "poi",
+                "resourceVersion": "1021742",
+                "uid": "f4d5c684-4d53-4c14-a7e2-4133cff03f10"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 6,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:27:30Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-69b78ddff8-qs6db",
+                "namespace": "poi",
+                "resourceVersion": "1021101",
+                "uid": "898ff5bc-c88f-4d52-b665-0eaacfbf5eb0"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:29:10Z",
+            "message": "Liveness probe failed: Get \"http://10.244.0.22:8001/health\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:27:30Z",
+                "name": "cpu-app-69b78ddff8-qs6db.18ef67bfdb72ee50",
+                "namespace": "poi",
+                "resourceVersion": "1021612",
+                "uid": "4577b8b2-60ed-49b6-95f5-0d0b2d160cca"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 18,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:27:31Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-69b78ddff8-qs6db",
+                "namespace": "poi",
+                "resourceVersion": "1021101",
+                "uid": "898ff5bc-c88f-4d52-b665-0eaacfbf5eb0"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:29:11Z",
+            "message": "Readiness probe failed: Get \"http://10.244.0.22:8001/health\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:27:31Z",
+                "name": "cpu-app-69b78ddff8-qs6db.18ef67c018264ade",
+                "namespace": "poi",
+                "resourceVersion": "1021614",
+                "uid": "7d58a696-eee4-4a0b-89aa-109dd21193ef"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 3,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:27:50Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-69b78ddff8-qs6db",
+                "namespace": "poi",
+                "resourceVersion": "1021101",
+                "uid": "898ff5bc-c88f-4d52-b665-0eaacfbf5eb0"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:30:30Z",
+            "message": "Container cpu-app failed liveness probe, will be restarted",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:27:50Z",
+                "name": "cpu-app-69b78ddff8-qs6db.18ef67c483abb444",
+                "namespace": "poi",
+                "resourceVersion": "1021708",
+                "uid": "e7c04c65-b5b6-4722-b1e0-5dc5eb7bb51f"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:28:20Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-69b78ddff8-qs6db",
+                "namespace": "poi",
+                "resourceVersion": "1021101",
+                "uid": "898ff5bc-c88f-4d52-b665-0eaacfbf5eb0"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:28:20Z",
+            "message": "Readiness probe failed: Get \"http://10.244.0.22:8001/health\": read tcp 10.244.0.1:37934-\u003e10.244.0.22:8001: read: connection reset by peer",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:28:20Z",
+                "name": "cpu-app-69b78ddff8-qs6db.18ef67cb858bc6be",
+                "namespace": "poi",
+                "resourceVersion": "1021538",
+                "uid": "5aeaf15c-356f-46ff-b3fd-cb5afe9c0e9e"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:37:00Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-69b78ddff8-qs6db",
+                "namespace": "poi",
+                "resourceVersion": "1021101",
+                "uid": "898ff5bc-c88f-4d52-b665-0eaacfbf5eb0"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:37:00Z",
+            "message": "Stopping container cpu-app",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:37:00Z",
+                "name": "cpu-app-69b78ddff8-qs6db.18ef6844c5647918",
+                "namespace": "poi",
+                "resourceVersion": "1022139",
+                "uid": "28ce958d-58c5-4938-b285-e26e9ef93acb"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:37:30Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-69b78ddff8-qs6db",
+                "namespace": "poi",
+                "resourceVersion": "1021101",
+                "uid": "898ff5bc-c88f-4d52-b665-0eaacfbf5eb0"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:37:30Z",
+            "message": "Readiness probe failed: Get \"http://10.244.0.22:8001/health\": dial tcp 10.244.0.22:8001: connect: connection refused",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:37:30Z",
+                "name": "cpu-app-69b78ddff8-qs6db.18ef684bc539fc42",
+                "namespace": "poi",
+                "resourceVersion": "1022177",
+                "uid": "6ce5e658-5e8a-45a6-a494-77d728c00dff"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:21:58Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "cpu-app-69b78ddff8",
+                "namespace": "poi",
+                "resourceVersion": "1021094",
+                "uid": "91385ad4-437a-4ace-8065-0da4c7bb270b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:21:58Z",
+            "message": "Created pod: cpu-app-69b78ddff8-qs6db",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:21:58Z",
+                "name": "cpu-app-69b78ddff8.18ef6772b00ec414",
+                "namespace": "poi",
+                "resourceVersion": "1021099",
+                "uid": "edb632e1-c232-4ac9-af41-ff6e077cffd7"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:37:00Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "cpu-app-69b78ddff8",
+                "namespace": "poi",
+                "resourceVersion": "1022135",
+                "uid": "91385ad4-437a-4ace-8065-0da4c7bb270b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:37:00Z",
+            "message": "Deleted pod: cpu-app-69b78ddff8-qs6db",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:37:00Z",
+                "name": "cpu-app-69b78ddff8.18ef6844c554a7c6",
+                "namespace": "poi",
+                "resourceVersion": "1022141",
+                "uid": "ac581001-51bb-480e-8b8f-050640b4c0af"
+            },
+            "reason": "SuccessfulDelete",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T21:52:46Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-75885fdf6-sw2rm",
+                "namespace": "poi",
+                "resourceVersion": "1017296",
+                "uid": "ba517326-65a0-47c6-9b94-81b5501bd9db"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T21:52:46Z",
+            "message": "Stopping container cpu-app",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T21:52:46Z",
+                "name": "cpu-app-75885fdf6-sw2rm.18ef65daa0ea450d",
+                "namespace": "poi",
+                "resourceVersion": "1019242",
+                "uid": "9baeccd5-f83d-4a91-8587-cbc4960a8e96"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T21:53:16Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{cpu-app}",
+                "kind": "Pod",
+                "name": "cpu-app-75885fdf6-sw2rm",
+                "namespace": "poi",
+                "resourceVersion": "1017296",
+                "uid": "ba517326-65a0-47c6-9b94-81b5501bd9db"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T21:53:16Z",
+            "message": "Readiness probe failed: Get \"http://10.244.0.20:8001/health\": dial tcp 10.244.0.20:8001: connect: connection refused",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T21:53:16Z",
+                "name": "cpu-app-75885fdf6-sw2rm.18ef65e1a9bb72e5",
+                "namespace": "poi",
+                "resourceVersion": "1019281",
+                "uid": "17f1f29b-caa7-4826-ba1b-46561d4eaefd"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T21:52:46Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "cpu-app-75885fdf6",
+                "namespace": "poi",
+                "resourceVersion": "1019238",
+                "uid": "9e4db124-4219-4fe6-ac66-8ecf058745cd"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T21:52:46Z",
+            "message": "Deleted pod: cpu-app-75885fdf6-sw2rm",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T21:52:46Z",
+                "name": "cpu-app-75885fdf6.18ef65daa0b87493",
+                "namespace": "poi",
+                "resourceVersion": "1019245",
+                "uid": "90c24085-5ed6-48ed-bb5a-7f8313af2a37"
+            },
+            "reason": "SuccessfulDelete",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T21:52:38Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "Deployment",
+                "name": "cpu-app",
+                "namespace": "poi",
+                "resourceVersion": "1019205",
+                "uid": "8937dfd0-9e35-4b13-88b8-f62f4ded6317"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T21:52:38Z",
+            "message": "Scaled up replica set cpu-app-678f9f6655 from 0 to 1",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T21:52:38Z",
+                "name": "cpu-app.18ef65d8fbb2966a",
+                "namespace": "poi",
+                "resourceVersion": "1019208",
+                "uid": "d23fa996-e8bf-4e7d-a790-4aef48cd6164"
+            },
+            "reason": "ScalingReplicaSet",
+            "reportingComponent": "deployment-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "deployment-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T21:52:45Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "Deployment",
+                "name": "cpu-app",
+                "namespace": "poi",
+                "resourceVersion": "1019216",
+                "uid": "8937dfd0-9e35-4b13-88b8-f62f4ded6317"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T21:52:45Z",
+            "message": "Scaled down replica set cpu-app-75885fdf6 from 1 to 0",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T21:52:46Z",
+                "name": "cpu-app.18ef65da9f84d42e",
+                "namespace": "poi",
+                "resourceVersion": "1019241",
+                "uid": "dbf58786-77a3-46c5-88cc-a9937d80427c"
+            },
+            "reason": "ScalingReplicaSet",
+            "reportingComponent": "deployment-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "deployment-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:21:58Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "Deployment",
+                "name": "cpu-app",
+                "namespace": "poi",
+                "resourceVersion": "1021093",
+                "uid": "8937dfd0-9e35-4b13-88b8-f62f4ded6317"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:21:58Z",
+            "message": "Scaled up replica set cpu-app-69b78ddff8 from 0 to 1",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:21:58Z",
+                "name": "cpu-app.18ef6772a9bccbaf",
+                "namespace": "poi",
+                "resourceVersion": "1021096",
+                "uid": "b6e91bfc-bb75-4d8b-88bc-f26304e5c98a"
+            },
+            "reason": "ScalingReplicaSet",
+            "reportingComponent": "deployment-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "deployment-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:22:05Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "Deployment",
+                "name": "cpu-app",
+                "namespace": "poi",
+                "resourceVersion": "1021105",
+                "uid": "8937dfd0-9e35-4b13-88b8-f62f4ded6317"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:22:05Z",
+            "message": "Scaled down replica set cpu-app-678f9f6655 from 1 to 0",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:22:05Z",
+                "name": "cpu-app.18ef677436d2c2fc",
+                "namespace": "poi",
+                "resourceVersion": "1021127",
+                "uid": "8de019c0-4749-4ce3-aecd-82e0b0ae386e"
+            },
+            "reason": "ScalingReplicaSet",
+            "reportingComponent": "deployment-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "deployment-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:36:53Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "Deployment",
+                "name": "cpu-app",
+                "namespace": "poi",
+                "resourceVersion": "1022103",
+                "uid": "8937dfd0-9e35-4b13-88b8-f62f4ded6317"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:36:53Z",
+            "message": "Scaled up replica set cpu-app-5dd6c87b6c from 0 to 1",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:36:53Z",
+                "name": "cpu-app.18ef6843172f6d4a",
+                "namespace": "poi",
+                "resourceVersion": "1022105",
+                "uid": "09d66811-78ef-445f-827e-a18d0a5e720a"
+            },
+            "reason": "ScalingReplicaSet",
+            "reportingComponent": "deployment-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "deployment-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:37:00Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "Deployment",
+                "name": "cpu-app",
+                "namespace": "poi",
+                "resourceVersion": "1022115",
+                "uid": "8937dfd0-9e35-4b13-88b8-f62f4ded6317"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:37:00Z",
+            "message": "Scaled down replica set cpu-app-69b78ddff8 from 1 to 0",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:37:00Z",
+                "name": "cpu-app.18ef6844c3653677",
+                "namespace": "poi",
+                "resourceVersion": "1022137",
+                "uid": "7e62339d-b82d-4850-a54b-75233001eb98"
+            },
+            "reason": "ScalingReplicaSet",
+            "reportingComponent": "deployment-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "deployment-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:37:56Z",
+            "involvedObject": {
+                "apiVersion": "autoscaling/v2",
+                "kind": "HorizontalPodAutoscaler",
+                "name": "cpu-app",
+                "namespace": "poi",
+                "resourceVersion": "1022208",
+                "uid": "914a9de9-ff4b-4db8-b464-1a7f6f3f2b61"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:38:11Z",
+            "message": "failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:37:56Z",
+                "name": "cpu-app.18ef6851c08deddf",
+                "namespace": "poi",
+                "resourceVersion": "1022228",
+                "uid": "f1368b96-341e-4ecb-8c78-bdb91beadc33"
+            },
+            "reason": "FailedGetResourceMetric",
+            "reportingComponent": "horizontal-pod-autoscaler",
+            "reportingInstance": "",
+            "source": {
+                "component": "horizontal-pod-autoscaler"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:37:56Z",
+            "involvedObject": {
+                "apiVersion": "autoscaling/v2",
+                "kind": "HorizontalPodAutoscaler",
+                "name": "cpu-app",
+                "namespace": "poi",
+                "resourceVersion": "1022208",
+                "uid": "914a9de9-ff4b-4db8-b464-1a7f6f3f2b61"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:38:11Z",
+            "message": "invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:37:56Z",
+                "name": "cpu-app.18ef6851c1a74687",
+                "namespace": "poi",
+                "resourceVersion": "1022229",
+                "uid": "776609b0-73eb-4094-b5f4-a4a036e36fa5"
+            },
+            "reason": "FailedComputeMetricsReplicas",
+            "reportingComponent": "horizontal-pod-autoscaler",
+            "reportingInstance": "",
+            "source": {
+                "component": "horizontal-pod-autoscaler"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:41:27Z",
+            "involvedObject": {
+                "apiVersion": "autoscaling/v2",
+                "kind": "HorizontalPodAutoscaler",
+                "name": "cpu-app",
+                "namespace": "poi",
+                "resourceVersion": "1022367",
+                "uid": "914a9de9-ff4b-4db8-b464-1a7f6f3f2b61"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:41:27Z",
+            "message": "New size: 2; reason: cpu resource utilization (percentage of request) above target",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:41:27Z",
+                "name": "cpu-app.18ef6882be985f71",
+                "namespace": "poi",
+                "resourceVersion": "1022431",
+                "uid": "4699f6b5-42d9-43e0-8705-98831721c9ff"
+            },
+            "reason": "SuccessfulRescale",
+            "reportingComponent": "horizontal-pod-autoscaler",
+            "reportingInstance": "",
+            "source": {
+                "component": "horizontal-pod-autoscaler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:41:27Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "Deployment",
+                "name": "cpu-app",
+                "namespace": "poi",
+                "resourceVersion": "1022428",
+                "uid": "8937dfd0-9e35-4b13-88b8-f62f4ded6317"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:41:27Z",
+            "message": "Scaled up replica set cpu-app-5dd6c87b6c from 1 to 2",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:41:27Z",
+                "name": "cpu-app.18ef6882c08a9ec7",
+                "namespace": "poi",
+                "resourceVersion": "1022432",
+                "uid": "e7e5df29-93ec-4b47-b01b-d6b6b3879c8c"
+            },
+            "reason": "ScalingReplicaSet",
+            "reportingComponent": "deployment-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "deployment-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:43:27Z",
+            "involvedObject": {
+                "apiVersion": "autoscaling/v2",
+                "kind": "HorizontalPodAutoscaler",
+                "name": "cpu-app",
+                "namespace": "poi",
+                "resourceVersion": "1022517",
+                "uid": "914a9de9-ff4b-4db8-b464-1a7f6f3f2b61"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:43:27Z",
+            "message": "New size: 3; reason: cpu resource utilization (percentage of request) above target",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:43:27Z",
+                "name": "cpu-app.18ef689ec0e44118",
+                "namespace": "poi",
+                "resourceVersion": "1022615",
+                "uid": "e08bcc35-48b2-40a1-9073-1157160dcfe4"
+            },
+            "reason": "SuccessfulRescale",
+            "reportingComponent": "horizontal-pod-autoscaler",
+            "reportingInstance": "",
+            "source": {
+                "component": "horizontal-pod-autoscaler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T22:43:27Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "Deployment",
+                "name": "cpu-app",
+                "namespace": "poi",
+                "resourceVersion": "1022614",
+                "uid": "8937dfd0-9e35-4b13-88b8-f62f4ded6317"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-08T22:43:27Z",
+            "message": "Scaled up replica set cpu-app-5dd6c87b6c from 2 to 3",
+            "metadata": {
+                "creationTimestamp": "2026-12-08T22:43:27Z",
+                "name": "cpu-app.18ef689ec42b7d83",
+                "namespace": "poi",
+                "resourceVersion": "1022618",
+                "uid": "268a8db4-a145-4372-a89b-912d3fa7a612"
+            },
+            "reason": "ScalingReplicaSet",
+            "reportingComponent": "deployment-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "deployment-controller"
+            },
+            "type": "Normal"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
