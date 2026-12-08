@@ -24,10 +24,13 @@ case "$CFG" in
   h1|h2) POLICY="k8s/autoscaling/hpa/$APP-$CFG.yaml" ;;
   v1|v2) POLICY="k8s/autoscaling/vpa/$APP-$CFG.yaml"
          VPA_MODE="$(sed -n 's/^ *updateMode: *\([A-Za-z]*\).*/\1/p' "$ROOT/$POLICY")"
-         PRE="${PRE:-3}"; REPEAT="${REPEAT:-2}" ;;
+         PRE="${PRE:-2}"; REPEAT="${REPEAT:-1}" ;;
   *) echo "configuracao invalida: $CFG"; exit 1 ;;
 esac
-PRE="${PRE:-0}"; REPEAT="${REPEAT:-1}"; REPOUSO="${REPOUSO:-60}"
+PRE="${PRE:-0}"; REPEAT="${REPEAT:-1}"; REPOUSO="${REPOUSO:-20}"
+AQUEC="${AQUEC:-2}"; MEDIO_MIN="${MEDIO_MIN:-2}"; ALTO_MIN="${ALTO_MIN:-3}"
+# h1 precisa de >5 min na descida: a janela padrao de scale-down do HPA e de 300 s
+DESCIDA="${DESCIDA:-$([ "$CFG" = h1 ] && echo 6 || echo 2)}"
 
 if [ "$CFG" = calibracao ]; then
   [ -n "$(var MAX_RATE)" ] || { echo "defina ${P}_MAX_RATE em experiments/levels.env"; exit 1; }
@@ -110,6 +113,10 @@ ALTO=$(var ALTO)
 MAX_RATE=$(var MAX_RATE)
 PRE=$PRE
 REPEAT=$REPEAT
+AQUEC=$AQUEC
+MEDIO_MIN=$MEDIO_MIN
+ALTO_MIN=$ALTO_MIN
+DESCIDA=$DESCIDA
 START_LOCAL=${START_LOCAL:-}
 END_LOCAL=$END_LOCAL
 CLOCK_OFFSET=${OFFSET:-0}
@@ -142,11 +149,11 @@ if [ "$CFG" = calibracao ]; then
     --out csv="$OUT/k6.csv" --summary-export="$OUT/k6_summary.json" \
     "$ROOT/loadtest/k6/calibracao.js" 2>&1 | tee "$OUT/k6.log"
 else
-  DUR=$(( (PRE + 2 + REPEAT * 10 + 10) * 60 + 120 ))
+  DUR=$(( (PRE + AQUEC + REPEAT * (MEDIO_MIN + ALTO_MIN) + DESCIDA) * 60 + 120 ))
   log "perfil: baixo=$(var BAIXO) medio=$(var MEDIO) alto=$(var ALTO) req/s, PRE=${PRE}m REPEAT=$REPEAT (~$((DUR / 60)) min)"
   k6 run -e BASE_URL="$BASE_URL" -e QUERY="$QUERY" \
     -e BAIXO="$(var BAIXO)" -e MEDIO="$(var MEDIO)" -e ALTO="$(var ALTO)" \
-    -e PRE="$PRE" -e REPEAT="$REPEAT" \
+    -e PRE="$PRE" -e REPEAT="$REPEAT" -e AQUEC="$AQUEC" -e MEDIO_MIN="$MEDIO_MIN" -e ALTO_MIN="$ALTO_MIN" -e DESCIDA="$DESCIDA" \
     --out csv="$OUT/k6.csv" --summary-export="$OUT/k6_summary.json" \
     "$ROOT/loadtest/k6/profile.js" 2>&1 | tee "$OUT/k6.log"
 fi

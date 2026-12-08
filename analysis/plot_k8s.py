@@ -35,20 +35,28 @@ def ler_meta(d):
                 meta[k] = v.strip('"')
     for k in ("PRE", "REPEAT"):
         meta[k] = int(meta.get(k) or 0)
+    # rodadas antigas nao tem estes campos: valem os tempos do perfil original
+    for k, v in (("AQUEC", 2), ("MEDIO_MIN", 5), ("ALTO_MIN", 5), ("DESCIDA", 10)):
+        meta[k] = int(meta.get(k) or v)
     for k in ("START_LOCAL", "END_LOCAL", "CLOCK_OFFSET"):
         meta[k] = float(meta.get(k) or 0)
     return meta
+
+
+DESCIDA_COMUM_MIN = 2   # metricas integradas e % de tempo: todas as rodadas cortadas neste ponto da descida
 
 
 def fases(meta):
     out, t = [], 0
     if meta["PRE"]:
         out.append(("pre", t, t + meta["PRE"] * 60)); t += meta["PRE"] * 60
-    out.append(("aquecimento", t, t + 120)); t += 120
+    out.append(("aquecimento", t, t + meta["AQUEC"] * 60)); t += meta["AQUEC"] * 60
     for i in range(1, meta["REPEAT"] + 1):
-        out.append((f"medio{i}", t, t + 310)); t += 310
-        out.append((f"alto{i}", t, t + 310)); t += 310
-    out.append(("descida", t, t + 610))
+        d = meta["MEDIO_MIN"] * 60 + 10
+        out.append((f"medio{i}", t, t + d)); t += d
+        d = meta["ALTO_MIN"] * 60 + 10
+        out.append((f"alto{i}", t, t + d)); t += d
+    out.append(("descida", t, t + meta["DESCIDA"] * 60 + 10))
     return out
 
 
@@ -154,11 +162,11 @@ def integral_min(serie, col, t_fim):
 
 def metricas(r, slo):
     m, fs, win, se = r["meta"], r["fases"], r["win"], r["serie"]
-    t_fim = fs[-1][2]
+    t_fim = min(fs[-1][2], fs[-1][1] + DESCIDA_COMUM_MIN * 60 + 10)   # mesmo ponto final em todas as rodadas
     altos = [(a, b) for n, a, b in fs if n.startswith("alto")]
     ok = r["ok"]
     em_alto = ok[np.logical_or.reduce([(ok.t >= a) & (ok.t < b) for a, b in altos])] if altos else ok.iloc[0:0]
-    w = win[win.index >= (fs[0][2] if fs[0][0] == "pre" else 0)]
+    w = win[(win.index >= (fs[0][2] if fs[0][0] == "pre" else 0)) & (win.index <= t_fim)]
     res = {
         "app": m["APP"], "cfg": m["CFG"],
         "p95_alto_ms": round(em_alto.metric_value.quantile(0.95), 1) if len(em_alto) else np.nan,
@@ -390,7 +398,7 @@ def main():
             continue
         for cfg in sorted(os.listdir(base)):
             d = os.path.join(base, cfg)
-            if cfg.startswith("calibracao") or not os.path.exists(os.path.join(d, "meta.env")):
+            if cfg.startswith(("calibracao", "_")) or not os.path.exists(os.path.join(d, "meta.env")):
                 continue
             print(f"[load] {d}")
             rodadas.append(carregar(d))
