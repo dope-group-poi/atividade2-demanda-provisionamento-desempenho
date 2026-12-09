@@ -1,0 +1,61 @@
+NAME                            READY   STATUS    RESTARTS      AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+pod/cpu-app-75b7cd8d46-sll77    1/1     Running   3 (13h ago)   13h   10.244.0.40   minikube   <none>           <none>
+pod/io-app-0                    1/1     Running   0             12m   10.244.0.57   minikube   <none>           <none>
+pod/memory-app-c95869bb-4dh4w   1/1     Running   4 (13h ago)   13h   10.244.0.44   minikube   <none>           <none>
+pod/memory-app-c95869bb-6r72s   1/1     Running   0             13h   10.244.0.45   minikube   <none>           <none>
+apiVersion: v1
+items:
+- apiVersion: autoscaling.k8s.io/v1
+  kind: VerticalPodAutoscaler
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"autoscaling.k8s.io/v1","kind":"VerticalPodAutoscaler","metadata":{"annotations":{},"labels":{"politica":"io-v2"},"name":"io-app","namespace":"poi"},"spec":{"resourcePolicy":{"containerPolicies":[{"containerName":"*","controlledResources":["memory"],"controlledValues":"RequestsOnly","maxAllowed":{"cpu":"1","memory":"1Gi"},"minAllowed":{"cpu":"100m","memory":"128Mi"}}]},"targetRef":{"apiVersion":"apps/v1","kind":"StatefulSet","name":"io-app"},"updatePolicy":{"minReplicas":1,"updateMode":"InPlaceOrRecreate"}}}
+    creationTimestamp: "2026-12-09T16:20:47Z"
+    generation: 2
+    labels:
+      politica: io-v2
+    name: io-app
+    namespace: poi
+    resourceVersion: "1088977"
+    uid: 57741f54-c63a-4e2d-9980-7e440630d91f
+  spec:
+    resourcePolicy:
+      containerPolicies:
+      - containerName: '*'
+        controlledResources:
+        - memory
+        controlledValues: RequestsOnly
+        maxAllowed:
+          cpu: "1"
+          memory: 1Gi
+        minAllowed:
+          cpu: 100m
+          memory: 128Mi
+    targetRef:
+      apiVersion: apps/v1
+      kind: StatefulSet
+      name: io-app
+    updatePolicy:
+      minReplicas: 1
+      updateMode: InPlaceOrRecreate
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-09T16:21:38Z"
+      status: "True"
+      type: RecommendationProvided
+    observedGeneration: 2
+    recommendation:
+      containerRecommendations:
+      - containerName: io-app
+        lowerBound:
+          memory: 250Mi
+        target:
+          memory: 250Mi
+        uncappedTarget:
+          memory: 250Mi
+        upperBound:
+          memory: 250Mi
+kind: List
+metadata:
+  resourceVersion: ""

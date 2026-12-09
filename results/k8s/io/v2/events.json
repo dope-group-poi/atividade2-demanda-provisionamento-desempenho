@@ -1,0 +1,909 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-09T15:57:02Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{io-app}",
+                "kind": "Pod",
+                "name": "io-app-0",
+                "namespace": "poi",
+                "resourceVersion": "1083290",
+                "uid": "08eaa4c1-220e-4443-bc5e-1d238f01d5ff"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T15:57:02Z",
+            "message": "Stopping container io-app",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T15:57:02Z",
+                "name": "io-app-0.18efa105c641732e",
+                "namespace": "poi",
+                "resourceVersion": "1087200",
+                "uid": "b6f0a0d3-f904-4750-8d96-74e7f9a6c671"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-09T15:57:33Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "io-app-0",
+                "namespace": "poi",
+                "resourceVersion": "1087269",
+                "uid": "5a24cade-0e74-4334-aa08-79bd8a5d0594"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T15:57:33Z",
+            "message": "Successfully assigned poi/io-app-0 to minikube",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T15:57:33Z",
+                "name": "io-app-0.18efa10d0c9ea97f",
+                "namespace": "poi",
+                "resourceVersion": "1087274",
+                "uid": "c5f82195-8031-44ea-b779-6ef3d548ae6a"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-09T15:57:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{io-app}",
+                "kind": "Pod",
+                "name": "io-app-0",
+                "namespace": "poi",
+                "resourceVersion": "1087272",
+                "uid": "5a24cade-0e74-4334-aa08-79bd8a5d0594"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T15:57:34Z",
+            "message": "Container image \"pedrobraz/poi-io-app:1.0\" already present on machine and can be accessed by the pod",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T15:57:34Z",
+                "name": "io-app-0.18efa10d3d5777f7",
+                "namespace": "poi",
+                "resourceVersion": "1087277",
+                "uid": "96173d91-fa54-49a7-ac4d-f508b8861955"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-09T15:57:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{io-app}",
+                "kind": "Pod",
+                "name": "io-app-0",
+                "namespace": "poi",
+                "resourceVersion": "1087272",
+                "uid": "5a24cade-0e74-4334-aa08-79bd8a5d0594"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T15:57:34Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T15:57:34Z",
+                "name": "io-app-0.18efa10d4829adb6",
+                "namespace": "poi",
+                "resourceVersion": "1087279",
+                "uid": "2f235c51-a2fd-42db-951e-62d4f0375ddc"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-09T15:57:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{io-app}",
+                "kind": "Pod",
+                "name": "io-app-0",
+                "namespace": "poi",
+                "resourceVersion": "1087272",
+                "uid": "5a24cade-0e74-4334-aa08-79bd8a5d0594"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T15:57:34Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T15:57:34Z",
+                "name": "io-app-0.18efa10d527c81a3",
+                "namespace": "poi",
+                "resourceVersion": "1087280",
+                "uid": "f34668a4-64f9-44f8-ada1-62f3689e32da"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-09T16:00:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{io-app}",
+                "kind": "Pod",
+                "name": "io-app-0",
+                "namespace": "poi",
+                "resourceVersion": "1087272",
+                "uid": "5a24cade-0e74-4334-aa08-79bd8a5d0594"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T16:00:34Z",
+            "message": "Stopping container io-app",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T16:00:34Z",
+                "name": "io-app-0.18efa1372188a242",
+                "namespace": "poi",
+                "resourceVersion": "1087485",
+                "uid": "2af29086-dd50-4904-9b82-140f55762038"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-09T16:00:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "io-app-0",
+                "namespace": "poi",
+                "resourceVersion": "1087296",
+                "uid": "5a24cade-0e74-4334-aa08-79bd8a5d0594"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T16:00:34Z",
+            "message": "Pod was evicted by VPA Updater to apply resource recommendation.",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T16:00:34Z",
+                "name": "io-app-0.18efa13721ca3167",
+                "namespace": "poi",
+                "resourceVersion": "1087486",
+                "uid": "fffc5331-41bb-4f24-85c1-fe8f316ac09a"
+            },
+            "reason": "EvictedByVPA",
+            "reportingComponent": "vpa-updater",
+            "reportingInstance": "",
+            "source": {
+                "component": "vpa-updater"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-09T16:01:05Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "io-app-0",
+                "namespace": "poi",
+                "resourceVersion": "1087530",
+                "uid": "6b4a79ee-6cc6-4ece-ba25-6225536011d1"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T16:01:05Z",
+            "message": "Successfully assigned poi/io-app-0 to minikube",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T16:01:05Z",
+                "name": "io-app-0.18efa13e75d595ee",
+                "namespace": "poi",
+                "resourceVersion": "1087536",
+                "uid": "1ab7160d-0137-4649-b0e2-30e619de8cfe"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-09T16:01:06Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{io-app}",
+                "kind": "Pod",
+                "name": "io-app-0",
+                "namespace": "poi",
+                "resourceVersion": "1087534",
+                "uid": "6b4a79ee-6cc6-4ece-ba25-6225536011d1"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T16:01:06Z",
+            "message": "Container image \"pedrobraz/poi-io-app:1.0\" already present on machine and can be accessed by the pod",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T16:01:06Z",
+                "name": "io-app-0.18efa13ea7a72356",
+                "namespace": "poi",
+                "resourceVersion": "1087538",
+                "uid": "27fb6e9b-a8f9-4450-a740-021e871acd36"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-09T16:01:06Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{io-app}",
+                "kind": "Pod",
+                "name": "io-app-0",
+                "namespace": "poi",
+                "resourceVersion": "1087534",
+                "uid": "6b4a79ee-6cc6-4ece-ba25-6225536011d1"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T16:01:06Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T16:01:06Z",
+                "name": "io-app-0.18efa13eb22a879a",
+                "namespace": "poi",
+                "resourceVersion": "1087540",
+                "uid": "ceac770c-6c4f-4f86-8085-5fca0b74d781"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-09T16:01:07Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{io-app}",
+                "kind": "Pod",
+                "name": "io-app-0",
+                "namespace": "poi",
+                "resourceVersion": "1087534",
+                "uid": "6b4a79ee-6cc6-4ece-ba25-6225536011d1"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T16:01:07Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T16:01:07Z",
+                "name": "io-app-0.18efa13ebb625fe4",
+                "namespace": "poi",
+                "resourceVersion": "1087541",
+                "uid": "8bcfc11a-565c-4cee-aa32-8c4704796187"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-09T16:19:44Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{io-app}",
+                "kind": "Pod",
+                "name": "io-app-0",
+                "namespace": "poi",
+                "resourceVersion": "1087534",
+                "uid": "6b4a79ee-6cc6-4ece-ba25-6225536011d1"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T16:19:44Z",
+            "message": "Stopping container io-app",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T16:19:44Z",
+                "name": "io-app-0.18efa242f99baa57",
+                "namespace": "poi",
+                "resourceVersion": "1088695",
+                "uid": "8ff2e029-5869-439e-a159-01a4494781f7"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-09T16:20:16Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "io-app-0",
+                "namespace": "poi",
+                "resourceVersion": "1088740",
+                "uid": "d60fd326-edaf-4146-a52e-9a8459b2e907"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T16:20:16Z",
+            "message": "Successfully assigned poi/io-app-0 to minikube",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T16:20:16Z",
+                "name": "io-app-0.18efa24a533c4d70",
+                "namespace": "poi",
+                "resourceVersion": "1088745",
+                "uid": "743e0235-304c-4924-b957-028dc52e4047"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-09T16:20:17Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{io-app}",
+                "kind": "Pod",
+                "name": "io-app-0",
+                "namespace": "poi",
+                "resourceVersion": "1088741",
+                "uid": "d60fd326-edaf-4146-a52e-9a8459b2e907"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T16:20:17Z",
+            "message": "Container image \"pedrobraz/poi-io-app:1.0\" already present on machine and can be accessed by the pod",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T16:20:17Z",
+                "name": "io-app-0.18efa24a859cee53",
+                "namespace": "poi",
+                "resourceVersion": "1088749",
+                "uid": "23e4e0a8-26f6-4396-8572-58507ce2c2d9"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-09T16:20:17Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{io-app}",
+                "kind": "Pod",
+                "name": "io-app-0",
+                "namespace": "poi",
+                "resourceVersion": "1088741",
+                "uid": "d60fd326-edaf-4146-a52e-9a8459b2e907"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T16:20:17Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T16:20:17Z",
+                "name": "io-app-0.18efa24a8e3c7aa0",
+                "namespace": "poi",
+                "resourceVersion": "1088751",
+                "uid": "1939e3d9-e7cd-4a51-99d5-715fd3594afc"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-09T16:20:17Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{io-app}",
+                "kind": "Pod",
+                "name": "io-app-0",
+                "namespace": "poi",
+                "resourceVersion": "1088741",
+                "uid": "d60fd326-edaf-4146-a52e-9a8459b2e907"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T16:20:17Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T16:20:17Z",
+                "name": "io-app-0.18efa24a99293871",
+                "namespace": "poi",
+                "resourceVersion": "1088752",
+                "uid": "5bbf6894-42b3-4f8d-b5bb-d6fcaf7cf102"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-09T16:23:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "io-app-0",
+                "namespace": "poi",
+                "resourceVersion": "1088741",
+                "uid": "d60fd326-edaf-4146-a52e-9a8459b2e907"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T16:23:34Z",
+            "message": "Pod resize started: {\"containers\":[{\"name\":\"io-app\",\"resources\":{\"limits\":{\"cpu\":\"1\",\"memory\":\"256Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"250Mi\"}}}],\"generation\":2}",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T16:23:34Z",
+                "name": "io-app-0.18efa2786ff16e51",
+                "namespace": "poi",
+                "resourceVersion": "1088969",
+                "uid": "77adee74-c80d-4d49-a5c8-d2b579c2bd6f"
+            },
+            "reason": "ResizeStarted",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-09T16:23:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "io-app-0",
+                "namespace": "poi",
+                "resourceVersion": "1088770",
+                "uid": "d60fd326-edaf-4146-a52e-9a8459b2e907"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T16:23:34Z",
+            "message": "Pod was resized in place by VPA Updater.",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T16:23:34Z",
+                "name": "io-app-0.18efa27874c31118",
+                "namespace": "poi",
+                "resourceVersion": "1088970",
+                "uid": "35bba2f9-a7e7-4b43-81b2-58db7607fdec"
+            },
+            "reason": "InPlaceResizedByVPA",
+            "reportingComponent": "vpa-updater",
+            "reportingInstance": "",
+            "source": {
+                "component": "vpa-updater"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-09T16:23:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "io-app-0",
+                "namespace": "poi",
+                "resourceVersion": "1088741",
+                "uid": "d60fd326-edaf-4146-a52e-9a8459b2e907"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T16:23:34Z",
+            "message": "Pod resize completed: {\"containers\":[{\"name\":\"io-app\",\"resources\":{\"limits\":{\"cpu\":\"1\",\"memory\":\"256Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"250Mi\"}}}],\"generation\":2}",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T16:23:34Z",
+                "name": "io-app-0.18efa27877db322c",
+                "namespace": "poi",
+                "resourceVersion": "1088972",
+                "uid": "70c2d508-31b8-4d90-932d-3b138838e32d"
+            },
+            "reason": "ResizeCompleted",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-09T15:57:00Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{io-app}",
+                "kind": "Pod",
+                "name": "io-app-1",
+                "namespace": "poi",
+                "resourceVersion": "1083441",
+                "uid": "6283d573-db8f-44dc-b379-9da6a5796010"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T15:57:00Z",
+            "message": "Stopping container io-app",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T15:57:00Z",
+                "name": "io-app-1.18efa1054958d01c",
+                "namespace": "poi",
+                "resourceVersion": "1087185",
+                "uid": "0b0103ec-3652-465d-bf41-1293d73a56b8"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-09T15:57:00Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{io-app}",
+                "kind": "Pod",
+                "name": "io-app-2",
+                "namespace": "poi",
+                "resourceVersion": "1083486",
+                "uid": "a5948ed1-968e-4c4c-b9be-08cae971cfc0"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T15:57:00Z",
+            "message": "Stopping container io-app",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T15:57:00Z",
+                "name": "io-app-2.18efa10548c470d6",
+                "namespace": "poi",
+                "resourceVersion": "1087178",
+                "uid": "b2752cec-4af4-4db0-b31d-6cfa2de640b2"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-09T15:57:00Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{io-app}",
+                "kind": "Pod",
+                "name": "io-app-3",
+                "namespace": "poi",
+                "resourceVersion": "1083618",
+                "uid": "3d74b2a6-9027-4e00-84ea-bde7f54f59a5"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T15:57:00Z",
+            "message": "Stopping container io-app",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T15:57:00Z",
+                "name": "io-app-3.18efa10543a25c7a",
+                "namespace": "poi",
+                "resourceVersion": "1087168",
+                "uid": "39413b9a-2c84-4d96-bf79-88daba836820"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "minikube",
+            "source": {
+                "component": "kubelet",
+                "host": "minikube"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 7,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T20:57:00Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "StatefulSet",
+                "name": "io-app",
+                "namespace": "poi",
+                "resourceVersion": "1087193",
+                "uid": "a521f8c3-3b4f-439c-8222-a8e29c39ab30"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T16:19:44Z",
+            "message": "Delete Pod io-app-0 in StatefulSet io-app successful",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T15:57:02Z",
+                "name": "io-app.18ef62cfcd0f66e0",
+                "namespace": "poi",
+                "resourceVersion": "1088700",
+                "uid": "38f86803-aa9e-4804-9cdc-93b6d2b18977"
+            },
+            "reason": "SuccessfulDelete",
+            "reportingComponent": "statefulset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "statefulset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 8,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-08T20:57:32Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "StatefulSet",
+                "name": "io-app",
+                "namespace": "poi",
+                "resourceVersion": "1087262",
+                "uid": "a521f8c3-3b4f-439c-8222-a8e29c39ab30"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T16:20:16Z",
+            "message": "Create Pod io-app-0 in StatefulSet io-app successful",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T15:57:33Z",
+                "name": "io-app.18ef62d71edcbbb5",
+                "namespace": "poi",
+                "resourceVersion": "1088744",
+                "uid": "38c79e5a-3f43-4824-ade1-4a0088a2bcf4"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "statefulset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "statefulset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-09T14:39:26Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "StatefulSet",
+                "name": "io-app",
+                "namespace": "poi",
+                "resourceVersion": "1087166",
+                "uid": "a521f8c3-3b4f-439c-8222-a8e29c39ab30"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T15:57:00Z",
+            "message": "Delete Pod io-app-3 in StatefulSet io-app successful",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T15:57:00Z",
+                "name": "io-app.18ef9cc9a08f4589",
+                "namespace": "poi",
+                "resourceVersion": "1087169",
+                "uid": "7c63ec0f-5b2e-44df-aeec-1caadef303fe"
+            },
+            "reason": "SuccessfulDelete",
+            "reportingComponent": "statefulset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "statefulset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-09T14:39:26Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "StatefulSet",
+                "name": "io-app",
+                "namespace": "poi",
+                "resourceVersion": "1087166",
+                "uid": "a521f8c3-3b4f-439c-8222-a8e29c39ab30"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T15:57:00Z",
+            "message": "Delete Pod io-app-2 in StatefulSet io-app successful",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T15:57:00Z",
+                "name": "io-app.18ef9cc9a4ed463d",
+                "namespace": "poi",
+                "resourceVersion": "1087184",
+                "uid": "9b393a8a-6748-489b-926b-7e0408b171e7"
+            },
+            "reason": "SuccessfulDelete",
+            "reportingComponent": "statefulset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "statefulset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-09T14:44:26Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "StatefulSet",
+                "name": "io-app",
+                "namespace": "poi",
+                "resourceVersion": "1087166",
+                "uid": "a521f8c3-3b4f-439c-8222-a8e29c39ab30"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T15:57:00Z",
+            "message": "Delete Pod io-app-1 in StatefulSet io-app successful",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T15:57:00Z",
+                "name": "io-app.18ef9d0f9ed45bec",
+                "namespace": "poi",
+                "resourceVersion": "1087187",
+                "uid": "02911dd2-d925-433e-a3c3-4612e7c7381c"
+            },
+            "reason": "SuccessfulDelete",
+            "reportingComponent": "statefulset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "statefulset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-09T16:00:34Z",
+            "involvedObject": {
+                "apiVersion": "autoscaling.k8s.io/v1",
+                "kind": "VerticalPodAutoscaler",
+                "name": "io-app",
+                "namespace": "poi",
+                "resourceVersion": "1087454",
+                "uid": "542f3874-d367-4199-a69a-3541b42820eb"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-09T16:00:34Z",
+            "message": "VPA Updater evicted Pod io-app-0 to apply resource recommendation.",
+            "metadata": {
+                "creationTimestamp": "2026-12-09T16:00:34Z",
+                "name": "io-app.18efa13721d320f4",
+                "namespace": "poi",
+                "resourceVersion": "1087488",
+                "uid": "8765b47e-b0fa-43af-9381-10250822afaa"
+            },
+            "reason": "EvictedPod",
+            "reportingComponent": "vpa-updater",
+            "reportingInstance": "",
+            "source": {
+                "component": "vpa-updater"
+            },
+            "type": "Normal"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
