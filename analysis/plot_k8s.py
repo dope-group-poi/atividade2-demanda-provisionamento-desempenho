@@ -322,8 +322,8 @@ def painel_app(rods, cfgs, linhas, slo, path, titulo):
 
 
 def comparativo(resumo, path):
-    mets = [("p95_alto_ms", "p95 nos degraus altos (ms)"), ("replica_min", "réplica·min"),
-            ("pct_tempo_acima_slo", "% do tempo com p95 > SLO")]
+    mets = [("erros_pct", "% de requisições com erro"), ("p95_alto_ms", "p95 nos degraus altos (ms)"),
+            ("replica_min", "réplica·min"), ("pct_tempo_acima_slo", "% do tempo com p95 > SLO")]
     apps = [a for a in APPS if a in set(resumo.app)]
     if not apps:
         return
