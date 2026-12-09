@@ -1,0 +1,65 @@
+NAME                             READY   STATUS    RESTARTS      AGE     IP            NODE       NOMINATED NODE   READINESS GATES
+pod/cpu-app-5794cb6d88-dlvrq     1/1     Running   0             68m     10.244.0.26   minikube   <none>           <none>
+pod/io-app-0                     1/1     Running   0             5h12m   10.244.0.19   minikube   <none>           <none>
+pod/memory-app-7c56b7785-p4r7c   1/1     Running   2 (43s ago)   5m25s   10.244.0.36   minikube   <none>           <none>
+apiVersion: v1
+items:
+- apiVersion: autoscaling.k8s.io/v1
+  kind: VerticalPodAutoscaler
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"autoscaling.k8s.io/v1","kind":"VerticalPodAutoscaler","metadata":{"annotations":{},"labels":{"politica":"memory-v1"},"name":"memory-app","namespace":"poi"},"spec":{"resourcePolicy":{"containerPolicies":[{"containerName":"*","controlledResources":["cpu","memory"],"controlledValues":"RequestsAndLimits","maxAllowed":{"cpu":"2","memory":"2Gi"},"minAllowed":{"cpu":"100m","memory":"128Mi"}}]},"targetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"memory-app"},"updatePolicy":{"minReplicas":1,"updateMode":"Recreate"}}}
+    creationTimestamp: "2026-12-09T02:08:13Z"
+    generation: 2
+    labels:
+      politica: memory-v1
+    name: memory-app
+    namespace: poi
+    resourceVersion: "1036544"
+    uid: 5c99fb6e-d11a-4fef-916e-fdbb59888b4f
+  spec:
+    resourcePolicy:
+      containerPolicies:
+      - containerName: '*'
+        controlledResources:
+        - cpu
+        - memory
+        controlledValues: RequestsAndLimits
+        maxAllowed:
+          cpu: "2"
+          memory: 2Gi
+        minAllowed:
+          cpu: 100m
+          memory: 128Mi
+    targetRef:
+      apiVersion: apps/v1
+      kind: Deployment
+      name: memory-app
+    updatePolicy:
+      minReplicas: 1
+      updateMode: Recreate
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-09T02:08:38Z"
+      status: "True"
+      type: RecommendationProvided
+    observedGeneration: 2
+    recommendation:
+      containerRecommendations:
+      - containerName: memory-app
+        lowerBound:
+          cpu: 100m
+          memory: "440692103"
+        target:
+          cpu: 100m
+          memory: "1738144563"
+        uncappedTarget:
+          cpu: 25m
+          memory: "1738144563"
+        upperBound:
+          cpu: 1006m
+          memory: 2Gi
+kind: List
+metadata:
+  resourceVersion: ""
