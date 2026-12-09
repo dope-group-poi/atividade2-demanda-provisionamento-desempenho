@@ -15,11 +15,11 @@ Escrito em 2026-12-08. Se algo aqui divergir do código, vale o código; avise e
 | 12 políticas (6 HPA + 6 VPA) em `k8s/autoscaling/` | Feito |
 | Teste das políticas no cluster (H2, V1 e V2 aceitas) | Feito |
 | Calibração das 3 apps e `levels.env` | Feito |
-| **Rodadas (15)** | **5 de 15 concluídas** (`cpu baseline`, `cpu h1`, `cpu h2`, `memory baseline`, `memory v1`, perfil final). Próxima: `memory v2` (ver §6) |
+| **Rodadas (15)** | **6 de 15 concluídas** (`cpu baseline`, `cpu h1`, `cpu h2`, `memory baseline`, `memory v1`, `memory v2`, perfil final). Próxima: `cpu v1` (ver §6) |
 | Gráficos e análise final | Falta (só depois das rodadas) |
 | Prints do Horizon, relatório docx, demonstração, formulário | Falta |
 
-**A próxima ação é rodar `memory v2`** (§6). A V1 e a V2 da mesma app precisam ter o mesmo perfil (ver o achado da `memory v1` em §8). O perfil encurtado foi validado pela `cpu h2` (§4.4). O baseline da cpu já está em `results/k8s/cpu/baseline`; os baselines com `_` no nome são históricos e não valem para a comparação (§4.6).
+**A próxima ação é rodar `cpu v1`** (§6). A V1 e a V2 da mesma app precisam ter o mesmo perfil (ver os achados da `memory v1` e `memory v2` em §8). O perfil encurtado foi validado pela `cpu h2` (§4.4). O baseline da cpu já está em `results/k8s/cpu/baseline`; os baselines com `_` no nome são históricos e não valem para a comparação (§4.6).
 
 ---
 
@@ -149,8 +149,8 @@ Ordem (do que mais ensina ao que menos importa; se faltar tempo, pare no fim):
 | 3 | `... cpu h2` (valida o perfil, ver §4.4) | ~11 min | **feito** |
 | 4 | `... memory baseline` | ~11 min | **feito** |
 | 5 | `... memory v1` | ~13 min | **feito** |
-| 6 | `... memory v2` | ~13 min | **a fazer (próxima)** |
-| 7 | `... cpu v1` | ~13 min | a fazer |
+| 6 | `... memory v2` | ~13 min | **feito** |
+| 7 | `... cpu v1` | ~13 min | **a fazer (próxima)** |
 | 8 | `... cpu v2` | ~13 min | a fazer |
 | 9 | `... memory h1` | ~15 min | a fazer |
 | 10 | `... memory h2` | ~11 min | a fazer |
@@ -197,6 +197,8 @@ Pasta `prints/`. Já existem: `1-ajustes-manifesto`, `2-metrics-server`, `3-inst
 - **memory baseline (`results/k8s/memory/baseline`, médio 5,5):** médio estável (0 falhas, 5,5 req/s exatos); no alto (27 req/s) o pod leva OOMKilled (~4,4 min), volta em ~30 s e passa a atender só ~3 a 6 req/s dos 27 (erros 64%, 2 reinícios, 282 iterações descartadas); a descida recupera por completo. Com o médio em **8,0** a rodada anterior (`_baseline-medio8`) colapsou ainda no médio, teve 5 OOMKilled e **não recuperou na descida** (o CrashLoopBackOff cresce com os reinícios). Memória medida só chega a ~450 MiB de 640, porque a Metrics API (60 s) perde os picos que causam o OOM.
 - **memory v1 (`results/k8s/memory/v1`, VPA Recreate, `PRE=2`, `REPEAT=1`): o VPA agiu, mas piorou o resultado nesta configuração.** Erros 70,4% (baseline 63,9%), vazão máxima 3,8 req/s (baseline 5,8), 4 reinícios (1 OOMKilled + saídas com erro) e 2 despejos pelo VPA (4 eventos `Evict*`). O que aconteceu, pelo `pods.csv` e `vpa.csv`: (1) durante a fase `Off` (2 min a 3,3 req/s) o recommender só viu carga baixa; (2) ao trocar para `Recreate` (t=120 s) o VPA despejou o pod em ~15 s e o recriou com **CPU request 100m (o mínimo) e limit 400m** (a V1 escala o limit na mesma proporção, 4×) e memória 683,5Mi/limit 1708,8Mi; (3) com a CPU limitada a 400m o pod não segurou nem o médio (5,5 req/s), que no baseline passou limpo; (4) a recomendação de memória subiu para 1657,6Mi e o VPA despejou o pod de novo **no início do alto** (limit 4144Mi), com mais indisponibilidade. Ainda ocorreu OOMKilled com limit de 1708Mi (hipótese: com a CPU estrangulada a latência sobe, acumulam-se requisições simultâneas e cada uma aloca `mb=32`). `tempo_reacao_s` = 29 s (da troca para `Recreate` à primeira mudança de request).
 - **Lição do VPA para o relatório:** o VPA depende de histórico representativo. Um `PRE` curto a carga baixa gera recomendação de CPU subdimensionada, e o modo `Recreate` paga o custo do despejo no pior momento. Com `REPEAT=1` o VPA não tem 2º ciclo para corrigir. Se o grupo quiser mostrar o VPA "aprendendo", repita **V1 e V2 da memory** com `REPEAT=2` (e/ou `PRE` maior), mantendo o mesmo perfil nas duas; senão registrar como "arranque a frio do VPA" (limitação do perfil curto).
+- **memory v2 (`results/k8s/memory/v2`, VPA `InPlaceOrRecreate`, só memória, `RequestsOnly`):** **o redimensionamento in-place funcionou**: aos ~3 min o request de memória foi de 256Mi para **640Mi no mesmo pod, sem reinício** (eventos `ResizeStarted` e `ResizeCompleted` do kubelet; 0 despejos). O VPA recomendava 1024Mi (limite superior do `maxAllowed`), mas o request só chegou a 640Mi porque **o limit continua em 640Mi** (`RequestsOnly`): um request não passa do limit. **O OOM continuou**: 3 OOMKilled no alto (limit inalterado), como previsto. Médio estável (0 falhas). Frente ao baseline e à V1: erros 60,3% (63,9% e 70,4%), vazão máxima 5,73 req/s (5,8 e 3,8), 3 reinícios (2 e 4), 0 despejos (V1: 2), recuperação completa na descida, `tempo_reacao_s` 59 s. CPU request/limit intactos (250m/1000m). A diferença frente ao baseline é pequena (60 contra 64% de erros; mesma ordem de grandeza que a variação entre rodadas), então a V2 praticamente não melhorou nem piorou o baseline; a V1 foi pior por reduzir a CPU e despejar o pod.
+- **V1 contra V2 na memory (resposta ao roteiro):** (a) o despejo (V1) tem custo, indisponibilidade em horas ruins, enquanto o in-place (V2) muda o request sem reiniciar; (b) **sem elevar o limit, o OOM continua** (V2); elevar o limit (V1) não bastou porque a CPU recomendada ficou subdimensionada. O mais informativo seria uma V1 com `minAllowed.cpu: 250m` (rodada extra opcional, ~13 min).
 - **Contagem de despejos:** o `despejos` do `resumo.csv` conta eventos (`EvictedByVPA` e `EvictedPod` por pod), então 2 despejos aparecem como 4.
 - **Armadilha do p95 no alto da memory (437 ms, "melhor" que a cpu):** o `p95_alto_ms` só considera respostas OK, e na memory o pod responde rápido ao pouco que atende (os ~75% restantes viram falha e ficam fora). O número parece bom e esconde o colapso. **Sempre ler junto com `erros_pct` e a vazão.**
 - **Scale-down não observado em nenhuma HPA da cpu:** na h2 a CPU caiu ~8,7 min, a janela é de 60 s e a rodada terminou em ~9,5 min com 4 réplicas; na h1, idem (janela de 300 s). Para ver o scale-down seria preciso descida de ~4 min (h2) e ~10 min (h1). A análise corta todas as rodadas em 2 min de descida para as métricas, então alongar a descida só nas rodadas HPA não quebra a comparação (custo: +2 a 4 min por rodada). Hoje registrar como "réplicas mantidas ao fim da rodada".
