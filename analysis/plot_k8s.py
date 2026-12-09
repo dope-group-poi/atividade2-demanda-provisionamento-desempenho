@@ -95,13 +95,14 @@ def janelas_cliente(k6):
     return g, ok, int(len(dur)), int(len(fail))
 
 
-def ler_cluster(d, t0, offset):
+def ler_cluster(d, t0, offset, tmax=float('inf')):
     out = {}
     for nome in ("pods", "hpa", "vpa"):
         p = os.path.join(d, f"{nome}.csv")
         df = pd.read_csv(p) if os.path.exists(p) and os.path.getsize(p) > 0 else pd.DataFrame()
         if not df.empty:
             df["t"] = df.ts - offset - t0
+            df = df[df.t <= tmax]   # ignora o que o coletor gravou depois da rodada
         out[nome] = df
     pods = out["pods"]
     if not pods.empty:
@@ -144,9 +145,11 @@ def ler_eventos(d, inicio_vm):
 def carregar(d):
     meta = ler_meta(d)
     t0 = meta["START_LOCAL"]
+    tmax = fases(meta)[-1][2] + 60   # janela da rodada (+60 s): descarta falhas de rede/coletor apos o fim
     k6 = ler_k6(d, t0)
+    k6 = k6[k6.t <= tmax]
     win, ok, total, falhas = janelas_cliente(k6)
-    cl = ler_cluster(d, t0, meta["CLOCK_OFFSET"])
+    cl = ler_cluster(d, t0, meta["CLOCK_OFFSET"], tmax)
     ev = ler_eventos(d, t0 + meta["CLOCK_OFFSET"])
     return dict(dir=d, meta=meta, fases=fases(meta), win=win, ok=ok, total=total, falhas=falhas, ev=ev, **cl)
 
