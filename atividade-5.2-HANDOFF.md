@@ -15,11 +15,11 @@ Escrito em 2026-12-08. Se algo aqui divergir do código, vale o código; avise e
 | 12 políticas (6 HPA + 6 VPA) em `k8s/autoscaling/` | Feito |
 | Teste das políticas no cluster (H2, V1 e V2 aceitas) | Feito |
 | Calibração das 3 apps e `levels.env` | Feito |
-| **Rodadas (15)** | **7 de 15 concluídas** (cpu: baseline, h1, h2, v1; memory: baseline, v1, v2; perfil final). Próxima: `cpu v2` (ver §6) |
+| **Rodadas (15)** | **8 de 15 concluídas** (cpu: baseline, h1, h2, v1, v2; memory: baseline, v1, v2; perfil final). Próxima: `memory h1` (ver §6) |
 | Gráficos e análise final | Falta (só depois das rodadas) |
 | Prints do Horizon, relatório docx, demonstração, formulário | Falta |
 
-**A próxima ação é rodar `cpu v2`** (§6). A V1 e a V2 da mesma app precisam ter o mesmo perfil (ver os achados da `memory v1` e `memory v2` em §8). O perfil encurtado foi validado pela `cpu h2` (§4.4). O baseline da cpu já está em `results/k8s/cpu/baseline`; os baselines com `_` no nome são históricos e não valem para a comparação (§4.6).
+**A próxima ação é rodar `memory h1`** (§6). A V1 e a V2 da mesma app precisam ter o mesmo perfil (ver os achados da `memory v1` e `memory v2` em §8). O perfil encurtado foi validado pela `cpu h2` (§4.4). O baseline da cpu já está em `results/k8s/cpu/baseline`; os baselines com `_` no nome são históricos e não valem para a comparação (§4.6).
 
 ---
 
@@ -151,8 +151,8 @@ Ordem (do que mais ensina ao que menos importa; se faltar tempo, pare no fim):
 | 5 | `... memory v1` | ~13 min | **feito** |
 | 6 | `... memory v2` | ~13 min | **feito** |
 | 7 | `... cpu v1` | ~13 min | **feito** |
-| 8 | `... cpu v2` | ~13 min | **a fazer (próxima)** |
-| 9 | `... memory h1` | ~15 min | a fazer |
+| 8 | `... cpu v2` | ~13 min | **feito** |
+| 9 | `... memory h1` | ~15 min | **a fazer (próxima)** |
 | 10 | `... memory h2` | ~11 min | a fazer |
 | 11 a 15 | `... io baseline`, `io h1`, `io h2`, `io v1`, `io v2` | ~11 a 15 min | a fazer |
 
@@ -175,7 +175,7 @@ Num segundo terminal: `vm kubectl -n poi get hpa -w`, `vm kubectl -n poi get vpa
 
 ## 7. Prints
 
-Pasta `prints/`. Já existem: `1-ajustes-manifesto`, `2-metrics-server`, `3-inst-vpa1` (da 5.1), `5-hpa-targets`, `5a-hpa-apply`, `6-vpa-v1-aceito`, `6a-vpa-v1-apply`, `7-vpa-v2-teste`, `8-calibracao-cpu` (+ `-tentativa1`), `9-calibracao-memory` (+ `-mb64`), `10-calibracao-io` (+ `-max30`), `11-baseline-cpu`, `11-baseline-cpu-medio1.0` e `12-hpa-cpu-h1` e `13-hpa-cpu-h2` e `14-baseline-memory` (+ `-medio8`) `15-vpa-memory-v1`, `16-vpa-memory-v2` e `17-vpa-cpu-v1`.
+Pasta `prints/`. Já existem: `1-ajustes-manifesto`, `2-metrics-server`, `3-inst-vpa1` (da 5.1), `5-hpa-targets`, `5a-hpa-apply`, `6-vpa-v1-aceito`, `6a-vpa-v1-apply`, `7-vpa-v2-teste`, `8-calibracao-cpu` (+ `-tentativa1`), `9-calibracao-memory` (+ `-mb64`), `10-calibracao-io` (+ `-max30`), `11-baseline-cpu`, `11-baseline-cpu-medio1.0` e `12-hpa-cpu-h1` e `13-hpa-cpu-h2` e `14-baseline-memory` (+ `-medio8`) `15-vpa-memory-v1`, `16-vpa-memory-v2` `17-vpa-cpu-v1` e `18-vpa-cpu-v2`.
 
 **Faltam:**
 - Do final de cada rodada (resumo do k6 + `resultados em ...`), um por rodada.
@@ -200,6 +200,7 @@ Pasta `prints/`. Já existem: `1-ajustes-manifesto`, `2-metrics-server`, `3-inst
 - **memory v2 (`results/k8s/memory/v2`, VPA `InPlaceOrRecreate`, só memória, `RequestsOnly`):** **o redimensionamento in-place funcionou**: aos ~3 min o request de memória foi de 256Mi para **640Mi no mesmo pod, sem reinício** (eventos `ResizeStarted` e `ResizeCompleted` do kubelet; 0 despejos). O VPA recomendava 1024Mi (limite superior do `maxAllowed`), mas o request só chegou a 640Mi porque **o limit continua em 640Mi** (`RequestsOnly`): um request não passa do limit. **O OOM continuou**: 3 OOMKilled no alto (limit inalterado), como previsto. Médio estável (0 falhas). Frente ao baseline e à V1: erros 60,3% (63,9% e 70,4%), vazão máxima 5,73 req/s (5,8 e 3,8), 3 reinícios (2 e 4), 0 despejos (V1: 2), recuperação completa na descida, `tempo_reacao_s` 59 s. CPU request/limit intactos (250m/1000m). A diferença frente ao baseline é pequena (60 contra 64% de erros; mesma ordem de grandeza que a variação entre rodadas), então a V2 praticamente não melhorou nem piorou o baseline; a V1 foi pior por reduzir a CPU e despejar o pod.
 - **V1 contra V2 na memory (resposta ao roteiro):** (a) o despejo (V1) tem custo, indisponibilidade em horas ruins, enquanto o in-place (V2) muda o request sem reiniciar; (b) **sem elevar o limit, o OOM continua** (V2); elevar o limit (V1) não bastou porque a CPU recomendada ficou subdimensionada. O mais informativo seria uma V1 com `minAllowed.cpu: 250m` (rodada extra opcional, ~13 min).
 - **cpu v1 (`results/k8s/cpu/v1`, VPA Recreate): o VPA reduziu a capacidade abaixo do médio e a rodada colapsou.** Erros 85% (baseline 75%), vazão máxima 0,30 req/s (baseline 0,8), 4 reinícios por liveness, 1 despejo (2 eventos), `tempo_reacao_s` 74 s, request final 296m de CPU. Sequência: na fase `Off` (carga de 0,3 req/s, ~280m de CPU) o recommender fixou o alvo em **296m de CPU**; ao trocar para `Recreate` o VPA recriou o pod (~3,3 min) com **CPU request 296m e limit 592m** (a V1 mantém a proporção 2× do original 500m/1000m) e memória 259,5Mi/519Mi. Como a cpu-app gasta ~0,93 s de 1 core por requisição, um limit de 592m comporta só ~0,64 req/s, **abaixo do médio (0,8 req/s)**; o pod saturou no médio, reiniciou 4 vezes e só se recuperou na descida (a 0,3 req/s). **O alvo do VPA ficou travado em 296m durante toda a rodada**: com o pod estrangulado pelo limit (e em reinícios), o uso medido nunca passou do limit, então o recommender nunca "viu" a demanda real. É a limitação clássica do VPA: o uso é cortado pelo limit e a recomendação não sobe. Mesma causa da `memory v1` (histórico de carga baixa + limit reduzido junto com o request).
+- **cpu v2 (`results/k8s/cpu/v2`, VPA `InPlaceOrRecreate`, só CPU, `RequestsOnly`): o VPA não alterou nada e a rodada ficou parecida com o baseline.** O alvo de CPU do recommender ficou entre 296m e 350m, mas o request permaneceu em **500m e o limit em 1000m** (`req_cpu_final_m = 500`, 0 despejos, nenhum evento `Resize*` na cpu-app). Médio estável (0 falhas), colapso no alto com 3 reinícios por liveness e recuperação na descida. Frente ao baseline: erros 71,4% (75,4%), p95 no alto 15,3 s (22,7 s), p50 3,3 s (5,3 s), vazão máxima 0,8 req/s (igual); a diferença é da ordem da variação entre rodadas, **não é efeito do VPA**. Hipótese (não verificada): o updater só age quando o request atual está fora do intervalo `[lowerBound, upperBound]` da recomendação, e 500m ficou dentro dele. Contraste com a V1: a V2 não estrangulou o pod (limit mantido), mas também não ajudou, porque o VPA só dimensiona pelo uso observado e a cpu-app já usa ~1 core no alto (teto do GIL), então escala vertical não resolve.
 - **Padrão das V1:** nas duas apps a V1 (`Recreate`, `RequestsAndLimits`, CPU+memória) piorou o baseline por dimensionar pela carga baixa da fase `Off` e reduzir o limit de CPU; a V2 (`RequestsOnly`) não tem esse efeito. Para a `cpu v2` espera-se request de CPU baixo mas **limit mantido em 1000m**, sem estrangulamento (mas o VPA continua sem elevar o request com a carga, pelo mesmo motivo do histórico).
 - **Contagem de despejos:** o `despejos` do `resumo.csv` conta eventos (`EvictedByVPA` e `EvictedPod` por pod), então 2 despejos aparecem como 4.
 - **Armadilha do p95 no alto da memory (437 ms, "melhor" que a cpu):** o `p95_alto_ms` só considera respostas OK, e na memory o pod responde rápido ao pouco que atende (os ~75% restantes viram falha e ficam fora). O número parece bom e esconde o colapso. **Sempre ler junto com `erros_pct` e a vazão.**
