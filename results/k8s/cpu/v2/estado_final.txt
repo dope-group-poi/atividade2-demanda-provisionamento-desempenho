@@ -1,0 +1,60 @@
+NAME                              READY   STATUS    RESTARTS       AGE     IP            NODE       NOMINATED NODE   READINESS GATES
+pod/cpu-app-75b7cd8d46-sll77      1/1     Running   3 (106s ago)   12m     10.244.0.40   minikube   <none>           <none>
+pod/io-app-0                      1/1     Running   0              5h57m   10.244.0.19   minikube   <none>           <none>
+pod/memory-app-687f869cc6-q52qq   1/1     Running   3 (33m ago)    42m     10.244.0.37   minikube   <none>           <none>
+apiVersion: v1
+items:
+- apiVersion: autoscaling.k8s.io/v1
+  kind: VerticalPodAutoscaler
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"autoscaling.k8s.io/v1","kind":"VerticalPodAutoscaler","metadata":{"annotations":{},"labels":{"politica":"cpu-v2"},"name":"cpu-app","namespace":"poi"},"spec":{"resourcePolicy":{"containerPolicies":[{"containerName":"*","controlledResources":["cpu"],"controlledValues":"RequestsOnly","maxAllowed":{"cpu":"1","memory":"1Gi"},"minAllowed":{"cpu":"100m","memory":"128Mi"}}]},"targetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"cpu-app"},"updatePolicy":{"minReplicas":1,"updateMode":"InPlaceOrRecreate"}}}
+    creationTimestamp: "2026-12-09T02:53:31Z"
+    generation: 2
+    labels:
+      politica: cpu-v2
+    name: cpu-app
+    namespace: poi
+    resourceVersion: "1039530"
+    uid: 6af20b80-d1b1-475b-bddc-26a1a49a98c2
+  spec:
+    resourcePolicy:
+      containerPolicies:
+      - containerName: '*'
+        controlledResources:
+        - cpu
+        controlledValues: RequestsOnly
+        maxAllowed:
+          cpu: "1"
+          memory: 1Gi
+        minAllowed:
+          cpu: 100m
+          memory: 128Mi
+    targetRef:
+      apiVersion: apps/v1
+      kind: Deployment
+      name: cpu-app
+    updatePolicy:
+      minReplicas: 1
+      updateMode: InPlaceOrRecreate
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-09T02:53:38Z"
+      status: "True"
+      type: RecommendationProvided
+    observedGeneration: 2
+    recommendation:
+      containerRecommendations:
+      - containerName: cpu-app
+        lowerBound:
+          cpu: 100m
+        target:
+          cpu: 350m
+        uncappedTarget:
+          cpu: 350m
+        upperBound:
+          cpu: "1"
+kind: List
+metadata:
+  resourceVersion: ""
