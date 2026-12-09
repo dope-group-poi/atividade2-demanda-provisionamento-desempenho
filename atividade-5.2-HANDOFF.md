@@ -175,7 +175,7 @@ Num segundo terminal: `vm kubectl -n poi get hpa -w`, `vm kubectl -n poi get vpa
 
 ## 7. Prints
 
-Pasta `prints/`. Já existem: `1-ajustes-manifesto`, `2-metrics-server`, `3-inst-vpa1` (da 5.1), `5-hpa-targets`, `5a-hpa-apply`, `6-vpa-v1-aceito`, `6a-vpa-v1-apply`, `7-vpa-v2-teste`, `8-calibracao-cpu` (+ `-tentativa1`), `9-calibracao-memory` (+ `-mb64`), `10-calibracao-io` (+ `-max30`), `11-baseline-cpu`, `11-baseline-cpu-medio1.0` e `12-hpa-cpu-h1` e `13-hpa-cpu-h2` e `14-baseline-memory` (+ `-medio8`) e `15-vpa-memory-v1`.
+Pasta `prints/`. Já existem: `1-ajustes-manifesto`, `2-metrics-server`, `3-inst-vpa1` (da 5.1), `5-hpa-targets`, `5a-hpa-apply`, `6-vpa-v1-aceito`, `6a-vpa-v1-apply`, `7-vpa-v2-teste`, `8-calibracao-cpu` (+ `-tentativa1`), `9-calibracao-memory` (+ `-mb64`), `10-calibracao-io` (+ `-max30`), `11-baseline-cpu`, `11-baseline-cpu-medio1.0` e `12-hpa-cpu-h1` e `13-hpa-cpu-h2` e `14-baseline-memory` (+ `-medio8`) `15-vpa-memory-v1` e `16-vpa-memory-v2`.
 
 **Faltam:**
 - Do final de cada rodada (resumo do k6 + `resultados em ...`), um por rodada.
