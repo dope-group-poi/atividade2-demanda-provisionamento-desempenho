@@ -1,0 +1,9 @@
+NAME                              READY   STATUS    RESTARTS        AGE     IP            NODE       NOMINATED NODE   READINESS GATES
+pod/cpu-app-5794cb6d88-dlvrq      1/1     Running   0               52m     10.244.0.26   minikube   <none>           <none>
+pod/io-app-0                      1/1     Running   0               4h56m   10.244.0.19   minikube   <none>           <none>
+pod/memory-app-5768f7d747-msfnm   1/1     Running   2 (5m13s ago)   10m     10.244.0.33   minikube   <none>           <none>
+apiVersion: v1
+items: []
+kind: List
+metadata:
+  resourceVersion: ""
