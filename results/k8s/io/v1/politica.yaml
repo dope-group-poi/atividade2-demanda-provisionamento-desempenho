@@ -1,0 +1,21 @@
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: io-app
+  namespace: poi
+  labels: { politica: io-v1 }
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: StatefulSet
+    name: io-app
+  updatePolicy:
+    updateMode: Recreate
+    minReplicas: 1
+  resourcePolicy:
+    containerPolicies:
+      - containerName: "*"
+        controlledResources: [cpu, memory]
+        controlledValues: RequestsAndLimits
+        minAllowed: { cpu: 100m, memory: 128Mi }
+        maxAllowed: { cpu: "2", memory: 2Gi }
