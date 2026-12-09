@@ -1,0 +1,1996 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /Users/vini/POI/loadtest/k6/profile.js
+        output: csv (/Users/vini/POI/results/k8s/io/h2/k6.csv)
+
+     scenarios: (100.00%) 1 scenario, 1000 max VUs, 10m0s max duration (incl. graceful stop):
+              * perfil: Up to 100.00 iterations/s for 9m30s over 7 stages (maxVUs: 50-1000, gracefulStop: 30s)
+
+
+running (00m01.0s), 0001/0050 VUs, 10 complete and 0 interrupted iterations
+perfil   [   0% ] 0001/0050 VUs  0m01.0s/9m30s  012.00 iters/s
+
+running (00m02.0s), 0001/0050 VUs, 22 complete and 0 interrupted iterations
+perfil   [   0% ] 0001/0050 VUs  0m02.0s/9m30s  012.00 iters/s
+
+running (00m03.0s), 0001/0050 VUs, 34 complete and 0 interrupted iterations
+perfil   [   1% ] 0001/0050 VUs  0m03.0s/9m30s  012.00 iters/s
+
+running (00m04.0s), 0001/0050 VUs, 46 complete and 0 interrupted iterations
+perfil   [   1% ] 0001/0050 VUs  0m04.0s/9m30s  012.00 iters/s
+
+running (00m05.0s), 0001/0050 VUs, 58 complete and 0 interrupted iterations
+perfil   [   1% ] 0001/0050 VUs  0m05.0s/9m30s  012.00 iters/s
+
+running (00m06.0s), 0001/0050 VUs, 70 complete and 0 interrupted iterations
+perfil   [   1% ] 0001/0050 VUs  0m06.0s/9m30s  012.00 iters/s
+
+running (00m07.0s), 0001/0050 VUs, 82 complete and 0 interrupted iterations
+perfil   [   1% ] 0001/0050 VUs  0m07.0s/9m30s  012.00 iters/s
+
+running (00m08.0s), 0001/0050 VUs, 94 complete and 0 interrupted iterations
+perfil   [   1% ] 0001/0050 VUs  0m08.0s/9m30s  012.00 iters/s
+
+running (00m09.0s), 0001/0050 VUs, 106 complete and 0 interrupted iterations
+perfil   [   2% ] 0001/0050 VUs  0m09.0s/9m30s  012.00 iters/s
+
+running (00m10.0s), 0001/0050 VUs, 118 complete and 0 interrupted iterations
+perfil   [   2% ] 0001/0050 VUs  0m10.0s/9m30s  012.00 iters/s
+
+running (00m11.0s), 0001/0050 VUs, 130 complete and 0 interrupted iterations
+perfil   [   2% ] 0001/0050 VUs  0m11.0s/9m30s  012.00 iters/s
+
+running (00m12.0s), 0001/0050 VUs, 142 complete and 0 interrupted iterations
+perfil   [   2% ] 0001/0050 VUs  0m12.0s/9m30s  012.00 iters/s
+
+running (00m13.0s), 0001/0050 VUs, 154 complete and 0 interrupted iterations
+perfil   [   2% ] 0001/0050 VUs  0m13.0s/9m30s  012.00 iters/s
+
+running (00m14.0s), 0001/0050 VUs, 166 complete and 0 interrupted iterations
+perfil   [   2% ] 0001/0050 VUs  0m14.0s/9m30s  012.00 iters/s
+
+running (00m15.0s), 0001/0050 VUs, 178 complete and 0 interrupted iterations
+perfil   [   3% ] 0001/0050 VUs  0m15.0s/9m30s  012.00 iters/s
+
+running (00m16.0s), 0001/0050 VUs, 190 complete and 0 interrupted iterations
+perfil   [   3% ] 0001/0050 VUs  0m16.0s/9m30s  012.00 iters/s
+
+running (00m17.0s), 0001/0050 VUs, 202 complete and 0 interrupted iterations
+perfil   [   3% ] 0001/0050 VUs  0m17.0s/9m30s  012.00 iters/s
+
+running (00m18.0s), 0001/0050 VUs, 214 complete and 0 interrupted iterations
+perfil   [   3% ] 0001/0050 VUs  0m18.0s/9m30s  012.00 iters/s
+
+running (00m19.0s), 0001/0050 VUs, 226 complete and 0 interrupted iterations
+perfil   [   3% ] 0001/0050 VUs  0m19.0s/9m30s  012.00 iters/s
+
+running (00m20.0s), 0001/0050 VUs, 238 complete and 0 interrupted iterations
+perfil   [   4% ] 0001/0050 VUs  0m20.0s/9m30s  012.00 iters/s
+
+running (00m21.0s), 0001/0050 VUs, 250 complete and 0 interrupted iterations
+perfil   [   4% ] 0001/0050 VUs  0m21.0s/9m30s  012.00 iters/s
+
+running (00m22.0s), 0003/0050 VUs, 260 complete and 0 interrupted iterations
+perfil   [   4% ] 0003/0050 VUs  0m22.0s/9m30s  012.00 iters/s
+
+running (00m23.0s), 0002/0050 VUs, 273 complete and 0 interrupted iterations
+perfil   [   4% ] 0002/0050 VUs  0m23.0s/9m30s  012.00 iters/s
+
+running (00m24.0s), 0002/0050 VUs, 285 complete and 0 interrupted iterations
+perfil   [   4% ] 0002/0050 VUs  0m24.0s/9m30s  012.00 iters/s
+
+running (00m25.0s), 0002/0050 VUs, 297 complete and 0 interrupted iterations
+perfil   [   4% ] 0002/0050 VUs  0m25.0s/9m30s  012.00 iters/s
+
+running (00m26.0s), 0001/0050 VUs, 310 complete and 0 interrupted iterations
+perfil   [   5% ] 0001/0050 VUs  0m26.0s/9m30s  012.00 iters/s
+
+running (00m27.0s), 0001/0050 VUs, 322 complete and 0 interrupted iterations
+perfil   [   5% ] 0001/0050 VUs  0m27.0s/9m30s  012.00 iters/s
+
+running (00m28.0s), 0001/0050 VUs, 334 complete and 0 interrupted iterations
+perfil   [   5% ] 0001/0050 VUs  0m28.0s/9m30s  012.00 iters/s
+
+running (00m29.0s), 0001/0050 VUs, 346 complete and 0 interrupted iterations
+perfil   [   5% ] 0001/0050 VUs  0m29.0s/9m30s  012.00 iters/s
+
+running (00m30.0s), 0001/0050 VUs, 358 complete and 0 interrupted iterations
+perfil   [   5% ] 0001/0050 VUs  0m30.0s/9m30s  012.00 iters/s
+
+running (00m31.0s), 0001/0050 VUs, 370 complete and 0 interrupted iterations
+perfil   [   5% ] 0001/0050 VUs  0m31.0s/9m30s  012.00 iters/s
+
+running (00m32.0s), 0001/0050 VUs, 382 complete and 0 interrupted iterations
+perfil   [   6% ] 0001/0050 VUs  0m32.0s/9m30s  012.00 iters/s
+
+running (00m33.0s), 0001/0050 VUs, 394 complete and 0 interrupted iterations
+perfil   [   6% ] 0001/0050 VUs  0m33.0s/9m30s  012.00 iters/s
+
+running (00m34.0s), 0001/0050 VUs, 406 complete and 0 interrupted iterations
+perfil   [   6% ] 0001/0050 VUs  0m34.0s/9m30s  012.00 iters/s
+
+running (00m35.0s), 0001/0050 VUs, 418 complete and 0 interrupted iterations
+perfil   [   6% ] 0001/0050 VUs  0m35.0s/9m30s  012.00 iters/s
+
+running (00m36.0s), 0001/0050 VUs, 430 complete and 0 interrupted iterations
+perfil   [   6% ] 0001/0050 VUs  0m36.0s/9m30s  012.00 iters/s
+
+running (00m37.0s), 0001/0050 VUs, 442 complete and 0 interrupted iterations
+perfil   [   6% ] 0001/0050 VUs  0m37.0s/9m30s  012.00 iters/s
+
+running (00m38.0s), 0001/0050 VUs, 454 complete and 0 interrupted iterations
+perfil   [   7% ] 0001/0050 VUs  0m38.0s/9m30s  012.00 iters/s
+
+running (00m39.0s), 0001/0050 VUs, 466 complete and 0 interrupted iterations
+perfil   [   7% ] 0001/0050 VUs  0m39.0s/9m30s  012.00 iters/s
+
+running (00m40.0s), 0001/0050 VUs, 478 complete and 0 interrupted iterations
+perfil   [   7% ] 0001/0050 VUs  0m40.0s/9m30s  012.00 iters/s
+
+running (00m41.0s), 0001/0050 VUs, 490 complete and 0 interrupted iterations
+perfil   [   7% ] 0001/0050 VUs  0m41.0s/9m30s  012.00 iters/s
+
+running (00m42.0s), 0001/0050 VUs, 502 complete and 0 interrupted iterations
+perfil   [   7% ] 0001/0050 VUs  0m42.0s/9m30s  012.00 iters/s
+
+running (00m43.0s), 0001/0050 VUs, 514 complete and 0 interrupted iterations
+perfil   [   8% ] 0001/0050 VUs  0m43.0s/9m30s  012.00 iters/s
+
+running (00m44.0s), 0001/0050 VUs, 526 complete and 0 interrupted iterations
+perfil   [   8% ] 0001/0050 VUs  0m44.0s/9m30s  012.00 iters/s
+
+running (00m45.0s), 0002/0050 VUs, 537 complete and 0 interrupted iterations
+perfil   [   8% ] 0002/0050 VUs  0m45.0s/9m30s  012.00 iters/s
+
+running (00m46.0s), 0001/0050 VUs, 550 complete and 0 interrupted iterations
+perfil   [   8% ] 0001/0050 VUs  0m46.0s/9m30s  012.00 iters/s
+
+running (00m47.0s), 0001/0050 VUs, 562 complete and 0 interrupted iterations
+perfil   [   8% ] 0001/0050 VUs  0m47.0s/9m30s  012.00 iters/s
+
+running (00m48.0s), 0001/0050 VUs, 574 complete and 0 interrupted iterations
+perfil   [   8% ] 0001/0050 VUs  0m48.0s/9m30s  012.00 iters/s
+
+running (00m49.0s), 0001/0050 VUs, 586 complete and 0 interrupted iterations
+perfil   [   9% ] 0001/0050 VUs  0m49.0s/9m30s  012.00 iters/s
+
+running (00m50.0s), 0001/0050 VUs, 598 complete and 0 interrupted iterations
+perfil   [   9% ] 0001/0050 VUs  0m50.0s/9m30s  012.00 iters/s
+
+running (00m51.0s), 0001/0050 VUs, 610 complete and 0 interrupted iterations
+perfil   [   9% ] 0001/0050 VUs  0m51.0s/9m30s  012.00 iters/s
+
+running (00m52.0s), 0002/0050 VUs, 621 complete and 0 interrupted iterations
+perfil   [   9% ] 0002/0050 VUs  0m52.0s/9m30s  012.00 iters/s
+
+running (00m53.0s), 0002/0050 VUs, 633 complete and 0 interrupted iterations
+perfil   [   9% ] 0002/0050 VUs  0m53.0s/9m30s  012.00 iters/s
+
+running (00m54.0s), 0001/0050 VUs, 646 complete and 0 interrupted iterations
+perfil   [   9% ] 0001/0050 VUs  0m54.0s/9m30s  012.00 iters/s
+
+running (00m55.0s), 0001/0050 VUs, 658 complete and 0 interrupted iterations
+perfil   [  10% ] 0001/0050 VUs  0m55.0s/9m30s  012.00 iters/s
+
+running (00m56.0s), 0001/0050 VUs, 670 complete and 0 interrupted iterations
+perfil   [  10% ] 0001/0050 VUs  0m56.0s/9m30s  012.00 iters/s
+
+running (00m57.0s), 0001/0050 VUs, 682 complete and 0 interrupted iterations
+perfil   [  10% ] 0001/0050 VUs  0m57.0s/9m30s  012.00 iters/s
+
+running (00m58.0s), 0002/0050 VUs, 693 complete and 0 interrupted iterations
+perfil   [  10% ] 0002/0050 VUs  0m58.0s/9m30s  012.00 iters/s
+
+running (00m59.0s), 0001/0050 VUs, 706 complete and 0 interrupted iterations
+perfil   [  10% ] 0001/0050 VUs  0m59.0s/9m30s  012.00 iters/s
+
+running (01m00.0s), 0001/0050 VUs, 718 complete and 0 interrupted iterations
+perfil   [  11% ] 0001/0050 VUs  1m00.0s/9m30s  012.00 iters/s
+
+running (01m01.0s), 0001/0050 VUs, 730 complete and 0 interrupted iterations
+perfil   [  11% ] 0001/0050 VUs  1m01.0s/9m30s  012.00 iters/s
+
+running (01m02.0s), 0001/0050 VUs, 742 complete and 0 interrupted iterations
+perfil   [  11% ] 0001/0050 VUs  1m02.0s/9m30s  012.00 iters/s
+
+running (01m03.0s), 0001/0050 VUs, 754 complete and 0 interrupted iterations
+perfil   [  11% ] 0001/0050 VUs  1m03.0s/9m30s  012.00 iters/s
+
+running (01m04.0s), 0001/0050 VUs, 766 complete and 0 interrupted iterations
+perfil   [  11% ] 0001/0050 VUs  1m04.0s/9m30s  012.00 iters/s
+
+running (01m05.0s), 0001/0050 VUs, 778 complete and 0 interrupted iterations
+perfil   [  11% ] 0001/0050 VUs  1m05.0s/9m30s  012.00 iters/s
+
+running (01m06.0s), 0001/0050 VUs, 790 complete and 0 interrupted iterations
+perfil   [  12% ] 0001/0050 VUs  1m06.0s/9m30s  012.00 iters/s
+
+running (01m07.0s), 0001/0050 VUs, 802 complete and 0 interrupted iterations
+perfil   [  12% ] 0001/0050 VUs  1m07.0s/9m30s  012.00 iters/s
+
+running (01m08.0s), 0001/0050 VUs, 814 complete and 0 interrupted iterations
+perfil   [  12% ] 0001/0050 VUs  1m08.0s/9m30s  012.00 iters/s
+
+running (01m09.0s), 0001/0050 VUs, 826 complete and 0 interrupted iterations
+perfil   [  12% ] 0001/0050 VUs  1m09.0s/9m30s  012.00 iters/s
+
+running (01m10.0s), 0001/0050 VUs, 838 complete and 0 interrupted iterations
+perfil   [  12% ] 0001/0050 VUs  1m10.0s/9m30s  012.00 iters/s
+
+running (01m11.0s), 0001/0050 VUs, 850 complete and 0 interrupted iterations
+perfil   [  12% ] 0001/0050 VUs  1m11.0s/9m30s  012.00 iters/s
+
+running (01m12.0s), 0001/0050 VUs, 862 complete and 0 interrupted iterations
+perfil   [  13% ] 0001/0050 VUs  1m12.0s/9m30s  012.00 iters/s
+
+running (01m13.0s), 0002/0050 VUs, 873 complete and 0 interrupted iterations
+perfil   [  13% ] 0002/0050 VUs  1m13.0s/9m30s  012.00 iters/s
+
+running (01m14.0s), 0003/0050 VUs, 884 complete and 0 interrupted iterations
+perfil   [  13% ] 0003/0050 VUs  1m14.0s/9m30s  012.00 iters/s
+
+running (01m15.0s), 0001/0050 VUs, 898 complete and 0 interrupted iterations
+perfil   [  13% ] 0001/0050 VUs  1m15.0s/9m30s  012.00 iters/s
+
+running (01m16.0s), 0002/0050 VUs, 909 complete and 0 interrupted iterations
+perfil   [  13% ] 0002/0050 VUs  1m16.0s/9m30s  012.00 iters/s
+
+running (01m17.0s), 0001/0050 VUs, 922 complete and 0 interrupted iterations
+perfil   [  14% ] 0001/0050 VUs  1m17.0s/9m30s  012.00 iters/s
+
+running (01m18.0s), 0001/0050 VUs, 934 complete and 0 interrupted iterations
+perfil   [  14% ] 0001/0050 VUs  1m18.0s/9m30s  012.00 iters/s
+
+running (01m19.0s), 0001/0050 VUs, 946 complete and 0 interrupted iterations
+perfil   [  14% ] 0001/0050 VUs  1m19.0s/9m30s  012.00 iters/s
+
+running (01m20.0s), 0001/0050 VUs, 958 complete and 0 interrupted iterations
+perfil   [  14% ] 0001/0050 VUs  1m20.0s/9m30s  012.00 iters/s
+
+running (01m21.0s), 0001/0050 VUs, 970 complete and 0 interrupted iterations
+perfil   [  14% ] 0001/0050 VUs  1m21.0s/9m30s  012.00 iters/s
+
+running (01m22.0s), 0001/0050 VUs, 982 complete and 0 interrupted iterations
+perfil   [  14% ] 0001/0050 VUs  1m22.0s/9m30s  012.00 iters/s
+
+running (01m23.0s), 0001/0050 VUs, 994 complete and 0 interrupted iterations
+perfil   [  15% ] 0001/0050 VUs  1m23.0s/9m30s  012.00 iters/s
+
+running (01m24.0s), 0001/0050 VUs, 1006 complete and 0 interrupted iterations
+perfil   [  15% ] 0001/0050 VUs  1m24.0s/9m30s  012.00 iters/s
+
+running (01m25.0s), 0001/0050 VUs, 1018 complete and 0 interrupted iterations
+perfil   [  15% ] 0001/0050 VUs  1m25.0s/9m30s  012.00 iters/s
+
+running (01m26.0s), 0001/0050 VUs, 1030 complete and 0 interrupted iterations
+perfil   [  15% ] 0001/0050 VUs  1m26.0s/9m30s  012.00 iters/s
+
+running (01m27.0s), 0001/0050 VUs, 1042 complete and 0 interrupted iterations
+perfil   [  15% ] 0001/0050 VUs  1m27.0s/9m30s  012.00 iters/s
+
+running (01m28.0s), 0002/0050 VUs, 1053 complete and 0 interrupted iterations
+perfil   [  15% ] 0002/0050 VUs  1m28.0s/9m30s  012.00 iters/s
+
+running (01m29.0s), 0001/0050 VUs, 1066 complete and 0 interrupted iterations
+perfil   [  16% ] 0001/0050 VUs  1m29.0s/9m30s  012.00 iters/s
+
+running (01m30.0s), 0001/0050 VUs, 1078 complete and 0 interrupted iterations
+perfil   [  16% ] 0001/0050 VUs  1m30.0s/9m30s  012.00 iters/s
+
+running (01m31.0s), 0001/0050 VUs, 1090 complete and 0 interrupted iterations
+perfil   [  16% ] 0001/0050 VUs  1m31.0s/9m30s  012.00 iters/s
+
+running (01m32.0s), 0001/0050 VUs, 1102 complete and 0 interrupted iterations
+perfil   [  16% ] 0001/0050 VUs  1m32.0s/9m30s  012.00 iters/s
+
+running (01m33.0s), 0001/0050 VUs, 1114 complete and 0 interrupted iterations
+perfil   [  16% ] 0001/0050 VUs  1m33.0s/9m30s  012.00 iters/s
+
+running (01m34.0s), 0001/0050 VUs, 1126 complete and 0 interrupted iterations
+perfil   [  16% ] 0001/0050 VUs  1m34.0s/9m30s  012.00 iters/s
+
+running (01m35.0s), 0001/0050 VUs, 1138 complete and 0 interrupted iterations
+perfil   [  17% ] 0001/0050 VUs  1m35.0s/9m30s  012.00 iters/s
+
+running (01m36.0s), 0001/0050 VUs, 1150 complete and 0 interrupted iterations
+perfil   [  17% ] 0001/0050 VUs  1m36.0s/9m30s  012.00 iters/s
+
+running (01m37.0s), 0001/0050 VUs, 1162 complete and 0 interrupted iterations
+perfil   [  17% ] 0001/0050 VUs  1m37.0s/9m30s  012.00 iters/s
+
+running (01m38.0s), 0001/0050 VUs, 1174 complete and 0 interrupted iterations
+perfil   [  17% ] 0001/0050 VUs  1m38.0s/9m30s  012.00 iters/s
+
+running (01m39.0s), 0001/0050 VUs, 1186 complete and 0 interrupted iterations
+perfil   [  17% ] 0001/0050 VUs  1m39.0s/9m30s  012.00 iters/s
+
+running (01m40.0s), 0001/0050 VUs, 1198 complete and 0 interrupted iterations
+perfil   [  18% ] 0001/0050 VUs  1m40.0s/9m30s  012.00 iters/s
+
+running (01m41.0s), 0001/0050 VUs, 1210 complete and 0 interrupted iterations
+perfil   [  18% ] 0001/0050 VUs  1m41.0s/9m30s  012.00 iters/s
+
+running (01m42.0s), 0001/0050 VUs, 1222 complete and 0 interrupted iterations
+perfil   [  18% ] 0001/0050 VUs  1m42.0s/9m30s  012.00 iters/s
+
+running (01m43.0s), 0001/0050 VUs, 1234 complete and 0 interrupted iterations
+perfil   [  18% ] 0001/0050 VUs  1m43.0s/9m30s  012.00 iters/s
+
+running (01m44.0s), 0001/0050 VUs, 1246 complete and 0 interrupted iterations
+perfil   [  18% ] 0001/0050 VUs  1m44.0s/9m30s  012.00 iters/s
+
+running (01m45.0s), 0001/0050 VUs, 1258 complete and 0 interrupted iterations
+perfil   [  18% ] 0001/0050 VUs  1m45.0s/9m30s  012.00 iters/s
+
+running (01m46.0s), 0001/0050 VUs, 1270 complete and 0 interrupted iterations
+perfil   [  19% ] 0001/0050 VUs  1m46.0s/9m30s  012.00 iters/s
+
+running (01m47.0s), 0001/0050 VUs, 1282 complete and 0 interrupted iterations
+perfil   [  19% ] 0001/0050 VUs  1m47.0s/9m30s  012.00 iters/s
+
+running (01m48.0s), 0004/0050 VUs, 1291 complete and 0 interrupted iterations
+perfil   [  19% ] 0004/0050 VUs  1m48.0s/9m30s  012.00 iters/s
+
+running (01m49.0s), 0001/0050 VUs, 1306 complete and 0 interrupted iterations
+perfil   [  19% ] 0001/0050 VUs  1m49.0s/9m30s  012.00 iters/s
+
+running (01m50.0s), 0001/0050 VUs, 1318 complete and 0 interrupted iterations
+perfil   [  19% ] 0001/0050 VUs  1m50.0s/9m30s  012.00 iters/s
+
+running (01m51.0s), 0001/0050 VUs, 1330 complete and 0 interrupted iterations
+perfil   [  19% ] 0001/0050 VUs  1m51.0s/9m30s  012.00 iters/s
+
+running (01m52.0s), 0001/0050 VUs, 1342 complete and 0 interrupted iterations
+perfil   [  20% ] 0001/0050 VUs  1m52.0s/9m30s  012.00 iters/s
+
+running (01m53.0s), 0001/0050 VUs, 1354 complete and 0 interrupted iterations
+perfil   [  20% ] 0001/0050 VUs  1m53.0s/9m30s  012.00 iters/s
+
+running (01m54.0s), 0001/0050 VUs, 1366 complete and 0 interrupted iterations
+perfil   [  20% ] 0001/0050 VUs  1m54.0s/9m30s  012.00 iters/s
+
+running (01m55.0s), 0001/0050 VUs, 1378 complete and 0 interrupted iterations
+perfil   [  20% ] 0001/0050 VUs  1m55.0s/9m30s  012.00 iters/s
+
+running (01m56.0s), 0001/0050 VUs, 1390 complete and 0 interrupted iterations
+perfil   [  20% ] 0001/0050 VUs  1m56.0s/9m30s  012.00 iters/s
+
+running (01m57.0s), 0001/0050 VUs, 1402 complete and 0 interrupted iterations
+perfil   [  21% ] 0001/0050 VUs  1m57.0s/9m30s  012.00 iters/s
+
+running (01m58.0s), 0001/0050 VUs, 1414 complete and 0 interrupted iterations
+perfil   [  21% ] 0001/0050 VUs  1m58.0s/9m30s  012.00 iters/s
+
+running (01m59.0s), 0001/0050 VUs, 1426 complete and 0 interrupted iterations
+perfil   [  21% ] 0001/0050 VUs  1m59.0s/9m30s  012.00 iters/s
+
+running (02m00.0s), 0003/0050 VUs, 1436 complete and 0 interrupted iterations
+perfil   [  21% ] 0003/0050 VUs  2m00.0s/9m30s  012.00 iters/s
+
+running (02m01.0s), 0003/0050 VUs, 1450 complete and 0 interrupted iterations
+perfil   [  21% ] 0003/0050 VUs  2m01.0s/9m30s  014.82 iters/s
+
+running (02m02.0s), 0006/0050 VUs, 1463 complete and 0 interrupted iterations
+perfil   [  21% ] 0006/0050 VUs  2m02.0s/9m30s  017.58 iters/s
+
+running (02m03.0s), 0002/0050 VUs, 1486 complete and 0 interrupted iterations
+perfil   [  22% ] 0002/0050 VUs  2m03.0s/9m30s  020.39 iters/s
+
+running (02m04.0s), 0003/0050 VUs, 1507 complete and 0 interrupted iterations
+perfil   [  22% ] 0003/0050 VUs  2m04.0s/9m30s  023.21 iters/s
+
+running (02m05.0s), 0003/0050 VUs, 1531 complete and 0 interrupted iterations
+perfil   [  22% ] 0003/0050 VUs  2m05.0s/9m30s  025.95 iters/s
+
+running (02m06.0s), 0004/0050 VUs, 1558 complete and 0 interrupted iterations
+perfil   [  22% ] 0004/0050 VUs  2m06.0s/9m30s  028.81 iters/s
+
+running (02m07.0s), 0004/0050 VUs, 1588 complete and 0 interrupted iterations
+perfil   [  22% ] 0004/0050 VUs  2m07.0s/9m30s  031.59 iters/s
+
+running (02m08.0s), 0005/0050 VUs, 1620 complete and 0 interrupted iterations
+perfil   [  22% ] 0005/0050 VUs  2m08.0s/9m30s  034.39 iters/s
+
+running (02m09.0s), 0005/0050 VUs, 1656 complete and 0 interrupted iterations
+perfil   [  23% ] 0005/0050 VUs  2m09.0s/9m30s  037.21 iters/s
+
+running (02m10.0s), 0006/0050 VUs, 1693 complete and 0 interrupted iterations
+perfil   [  23% ] 0006/0050 VUs  2m10.0s/9m30s  039.96 iters/s
+
+running (02m11.0s), 0005/0050 VUs, 1734 complete and 0 interrupted iterations
+perfil   [  23% ] 0005/0050 VUs  2m11.0s/9m30s  040.00 iters/s
+
+running (02m12.0s), 0005/0050 VUs, 1774 complete and 0 interrupted iterations
+perfil   [  23% ] 0005/0050 VUs  2m12.0s/9m30s  040.00 iters/s
+
+running (02m13.0s), 0005/0050 VUs, 1814 complete and 0 interrupted iterations
+perfil   [  23% ] 0005/0050 VUs  2m13.0s/9m30s  040.00 iters/s
+
+running (02m14.0s), 0005/0050 VUs, 1854 complete and 0 interrupted iterations
+perfil   [  24% ] 0005/0050 VUs  2m14.0s/9m30s  040.00 iters/s
+
+running (02m15.0s), 0005/0050 VUs, 1894 complete and 0 interrupted iterations
+perfil   [  24% ] 0005/0050 VUs  2m15.0s/9m30s  040.00 iters/s
+
+running (02m16.0s), 0005/0050 VUs, 1934 complete and 0 interrupted iterations
+perfil   [  24% ] 0005/0050 VUs  2m16.0s/9m30s  040.00 iters/s
+
+running (02m17.0s), 0005/0050 VUs, 1974 complete and 0 interrupted iterations
+perfil   [  24% ] 0005/0050 VUs  2m17.0s/9m30s  040.00 iters/s
+
+running (02m18.0s), 0005/0050 VUs, 2014 complete and 0 interrupted iterations
+perfil   [  24% ] 0005/0050 VUs  2m18.0s/9m30s  040.00 iters/s
+
+running (02m19.0s), 0010/0050 VUs, 2049 complete and 0 interrupted iterations
+perfil   [  24% ] 0010/0050 VUs  2m19.0s/9m30s  040.00 iters/s
+
+running (02m20.0s), 0011/0050 VUs, 2088 complete and 0 interrupted iterations
+perfil   [  25% ] 0011/0050 VUs  2m20.0s/9m30s  040.00 iters/s
+
+running (02m21.0s), 0008/0050 VUs, 2131 complete and 0 interrupted iterations
+perfil   [  25% ] 0008/0050 VUs  2m21.0s/9m30s  040.00 iters/s
+
+running (02m22.0s), 0005/0050 VUs, 2174 complete and 0 interrupted iterations
+perfil   [  25% ] 0005/0050 VUs  2m22.0s/9m30s  040.00 iters/s
+
+running (02m23.0s), 0005/0050 VUs, 2214 complete and 0 interrupted iterations
+perfil   [  25% ] 0005/0050 VUs  2m23.0s/9m30s  040.00 iters/s
+
+running (02m24.0s), 0005/0050 VUs, 2254 complete and 0 interrupted iterations
+perfil   [  25% ] 0005/0050 VUs  2m24.0s/9m30s  040.00 iters/s
+
+running (02m25.0s), 0005/0050 VUs, 2294 complete and 0 interrupted iterations
+perfil   [  25% ] 0005/0050 VUs  2m25.0s/9m30s  040.00 iters/s
+
+running (02m26.0s), 0005/0050 VUs, 2334 complete and 0 interrupted iterations
+perfil   [  26% ] 0005/0050 VUs  2m26.0s/9m30s  040.00 iters/s
+
+running (02m27.0s), 0005/0050 VUs, 2374 complete and 0 interrupted iterations
+perfil   [  26% ] 0005/0050 VUs  2m27.0s/9m30s  040.00 iters/s
+
+running (02m28.0s), 0005/0050 VUs, 2414 complete and 0 interrupted iterations
+perfil   [  26% ] 0005/0050 VUs  2m28.0s/9m30s  040.00 iters/s
+
+running (02m29.0s), 0005/0050 VUs, 2454 complete and 0 interrupted iterations
+perfil   [  26% ] 0005/0050 VUs  2m29.0s/9m30s  040.00 iters/s
+
+running (02m30.0s), 0005/0050 VUs, 2494 complete and 0 interrupted iterations
+perfil   [  26% ] 0005/0050 VUs  2m30.0s/9m30s  040.00 iters/s
+
+running (02m31.0s), 0006/0050 VUs, 2533 complete and 0 interrupted iterations
+perfil   [  26% ] 0006/0050 VUs  2m31.0s/9m30s  040.00 iters/s
+
+running (02m32.0s), 0005/0050 VUs, 2574 complete and 0 interrupted iterations
+perfil   [  27% ] 0005/0050 VUs  2m32.0s/9m30s  040.00 iters/s
+
+running (02m33.0s), 0005/0050 VUs, 2614 complete and 0 interrupted iterations
+perfil   [  27% ] 0005/0050 VUs  2m33.0s/9m30s  040.00 iters/s
+
+running (02m34.0s), 0005/0050 VUs, 2654 complete and 0 interrupted iterations
+perfil   [  27% ] 0005/0050 VUs  2m34.0s/9m30s  040.00 iters/s
+
+running (02m35.0s), 0005/0050 VUs, 2694 complete and 0 interrupted iterations
+perfil   [  27% ] 0005/0050 VUs  2m35.0s/9m30s  040.00 iters/s
+
+running (02m36.0s), 0005/0050 VUs, 2734 complete and 0 interrupted iterations
+perfil   [  27% ] 0005/0050 VUs  2m36.0s/9m30s  040.00 iters/s
+
+running (02m37.0s), 0005/0050 VUs, 2774 complete and 0 interrupted iterations
+perfil   [  28% ] 0005/0050 VUs  2m37.0s/9m30s  040.00 iters/s
+
+running (02m38.0s), 0005/0050 VUs, 2814 complete and 0 interrupted iterations
+perfil   [  28% ] 0005/0050 VUs  2m38.0s/9m30s  040.00 iters/s
+
+running (02m39.0s), 0005/0050 VUs, 2854 complete and 0 interrupted iterations
+perfil   [  28% ] 0005/0050 VUs  2m39.0s/9m30s  040.00 iters/s
+
+running (02m40.0s), 0005/0050 VUs, 2894 complete and 0 interrupted iterations
+perfil   [  28% ] 0005/0050 VUs  2m40.0s/9m30s  040.00 iters/s
+
+running (02m41.0s), 0005/0050 VUs, 2934 complete and 0 interrupted iterations
+perfil   [  28% ] 0005/0050 VUs  2m41.0s/9m30s  040.00 iters/s
+
+running (02m42.0s), 0005/0050 VUs, 2974 complete and 0 interrupted iterations
+perfil   [  28% ] 0005/0050 VUs  2m42.0s/9m30s  040.00 iters/s
+
+running (02m43.0s), 0005/0050 VUs, 3014 complete and 0 interrupted iterations
+perfil   [  29% ] 0005/0050 VUs  2m43.0s/9m30s  040.00 iters/s
+
+running (02m44.0s), 0005/0050 VUs, 3054 complete and 0 interrupted iterations
+perfil   [  29% ] 0005/0050 VUs  2m44.0s/9m30s  040.00 iters/s
+
+running (02m45.0s), 0005/0050 VUs, 3094 complete and 0 interrupted iterations
+perfil   [  29% ] 0005/0050 VUs  2m45.0s/9m30s  040.00 iters/s
+
+running (02m46.0s), 0005/0050 VUs, 3134 complete and 0 interrupted iterations
+perfil   [  29% ] 0005/0050 VUs  2m46.0s/9m30s  040.00 iters/s
+
+running (02m47.0s), 0005/0050 VUs, 3174 complete and 0 interrupted iterations
+perfil   [  29% ] 0005/0050 VUs  2m47.0s/9m30s  040.00 iters/s
+
+running (02m48.0s), 0005/0050 VUs, 3214 complete and 0 interrupted iterations
+perfil   [  29% ] 0005/0050 VUs  2m48.0s/9m30s  040.00 iters/s
+
+running (02m49.0s), 0005/0050 VUs, 3254 complete and 0 interrupted iterations
+perfil   [  30% ] 0005/0050 VUs  2m49.0s/9m30s  040.00 iters/s
+
+running (02m50.0s), 0005/0050 VUs, 3294 complete and 0 interrupted iterations
+perfil   [  30% ] 0005/0050 VUs  2m50.0s/9m30s  040.00 iters/s
+
+running (02m51.0s), 0007/0050 VUs, 3332 complete and 0 interrupted iterations
+perfil   [  30% ] 0007/0050 VUs  2m51.0s/9m30s  040.00 iters/s
+
+running (02m52.0s), 0012/0050 VUs, 3367 complete and 0 interrupted iterations
+perfil   [  30% ] 0012/0050 VUs  2m52.0s/9m30s  040.00 iters/s
+
+running (02m53.0s), 0005/0050 VUs, 3414 complete and 0 interrupted iterations
+perfil   [  30% ] 0005/0050 VUs  2m53.0s/9m30s  040.00 iters/s
+
+running (02m54.0s), 0004/0050 VUs, 3455 complete and 0 interrupted iterations
+perfil   [  31% ] 0004/0050 VUs  2m54.0s/9m30s  040.00 iters/s
+
+running (02m55.0s), 0005/0050 VUs, 3494 complete and 0 interrupted iterations
+perfil   [  31% ] 0005/0050 VUs  2m55.0s/9m30s  040.00 iters/s
+
+running (02m56.0s), 0005/0050 VUs, 3534 complete and 0 interrupted iterations
+perfil   [  31% ] 0005/0050 VUs  2m56.0s/9m30s  040.00 iters/s
+
+running (02m57.0s), 0005/0050 VUs, 3574 complete and 0 interrupted iterations
+perfil   [  31% ] 0005/0050 VUs  2m57.0s/9m30s  040.00 iters/s
+
+running (02m58.0s), 0005/0050 VUs, 3614 complete and 0 interrupted iterations
+perfil   [  31% ] 0005/0050 VUs  2m58.0s/9m30s  040.00 iters/s
+
+running (02m59.0s), 0005/0050 VUs, 3654 complete and 0 interrupted iterations
+perfil   [  31% ] 0005/0050 VUs  2m59.0s/9m30s  040.00 iters/s
+
+running (03m00.0s), 0005/0050 VUs, 3694 complete and 0 interrupted iterations
+perfil   [  32% ] 0005/0050 VUs  3m00.0s/9m30s  040.00 iters/s
+
+running (03m01.0s), 0005/0050 VUs, 3734 complete and 0 interrupted iterations
+perfil   [  32% ] 0005/0050 VUs  3m01.0s/9m30s  040.00 iters/s
+
+running (03m02.0s), 0005/0050 VUs, 3774 complete and 0 interrupted iterations
+perfil   [  32% ] 0005/0050 VUs  3m02.0s/9m30s  040.00 iters/s
+
+running (03m03.0s), 0005/0050 VUs, 3814 complete and 0 interrupted iterations
+perfil   [  32% ] 0005/0050 VUs  3m03.0s/9m30s  040.00 iters/s
+
+running (03m04.0s), 0005/0050 VUs, 3854 complete and 0 interrupted iterations
+perfil   [  32% ] 0005/0050 VUs  3m04.0s/9m30s  040.00 iters/s
+
+running (03m05.0s), 0005/0050 VUs, 3894 complete and 0 interrupted iterations
+perfil   [  32% ] 0005/0050 VUs  3m05.0s/9m30s  040.00 iters/s
+
+running (03m06.0s), 0006/0050 VUs, 3933 complete and 0 interrupted iterations
+perfil   [  33% ] 0006/0050 VUs  3m06.0s/9m30s  040.00 iters/s
+
+running (03m07.0s), 0006/0050 VUs, 3973 complete and 0 interrupted iterations
+perfil   [  33% ] 0006/0050 VUs  3m07.0s/9m30s  040.00 iters/s
+
+running (03m08.0s), 0013/0050 VUs, 4006 complete and 0 interrupted iterations
+perfil   [  33% ] 0013/0050 VUs  3m08.0s/9m30s  040.00 iters/s
+
+running (03m09.0s), 0005/0050 VUs, 4054 complete and 0 interrupted iterations
+perfil   [  33% ] 0005/0050 VUs  3m09.0s/9m30s  040.00 iters/s
+
+running (03m10.0s), 0005/0050 VUs, 4094 complete and 0 interrupted iterations
+perfil   [  33% ] 0005/0050 VUs  3m10.0s/9m30s  040.00 iters/s
+
+running (03m11.0s), 0005/0050 VUs, 4134 complete and 0 interrupted iterations
+perfil   [  34% ] 0005/0050 VUs  3m11.0s/9m30s  040.00 iters/s
+
+running (03m12.0s), 0005/0050 VUs, 4174 complete and 0 interrupted iterations
+perfil   [  34% ] 0005/0050 VUs  3m12.0s/9m30s  040.00 iters/s
+
+running (03m13.0s), 0007/0050 VUs, 4212 complete and 0 interrupted iterations
+perfil   [  34% ] 0007/0050 VUs  3m13.0s/9m30s  040.00 iters/s
+
+running (03m14.0s), 0005/0050 VUs, 4254 complete and 0 interrupted iterations
+perfil   [  34% ] 0005/0050 VUs  3m14.0s/9m30s  040.00 iters/s
+
+running (03m15.0s), 0005/0050 VUs, 4294 complete and 0 interrupted iterations
+perfil   [  34% ] 0005/0050 VUs  3m15.0s/9m30s  040.00 iters/s
+
+running (03m16.0s), 0005/0050 VUs, 4334 complete and 0 interrupted iterations
+perfil   [  34% ] 0005/0050 VUs  3m16.0s/9m30s  040.00 iters/s
+
+running (03m17.0s), 0004/0050 VUs, 4375 complete and 0 interrupted iterations
+perfil   [  35% ] 0004/0050 VUs  3m17.0s/9m30s  040.00 iters/s
+
+running (03m18.0s), 0007/0050 VUs, 4412 complete and 0 interrupted iterations
+perfil   [  35% ] 0007/0050 VUs  3m18.0s/9m30s  040.00 iters/s
+
+running (03m19.0s), 0007/0050 VUs, 4452 complete and 0 interrupted iterations
+perfil   [  35% ] 0007/0050 VUs  3m19.0s/9m30s  040.00 iters/s
+
+running (03m20.0s), 0005/0050 VUs, 4494 complete and 0 interrupted iterations
+perfil   [  35% ] 0005/0050 VUs  3m20.0s/9m30s  040.00 iters/s
+
+running (03m21.0s), 0005/0050 VUs, 4534 complete and 0 interrupted iterations
+perfil   [  35% ] 0005/0050 VUs  3m21.0s/9m30s  040.00 iters/s
+
+running (03m22.0s), 0005/0050 VUs, 4574 complete and 0 interrupted iterations
+perfil   [  35% ] 0005/0050 VUs  3m22.0s/9m30s  040.00 iters/s
+
+running (03m23.0s), 0007/0050 VUs, 4612 complete and 0 interrupted iterations
+perfil   [  36% ] 0007/0050 VUs  3m23.0s/9m30s  040.00 iters/s
+
+running (03m24.0s), 0005/0050 VUs, 4654 complete and 0 interrupted iterations
+perfil   [  36% ] 0005/0050 VUs  3m24.0s/9m30s  040.00 iters/s
+
+running (03m25.0s), 0005/0050 VUs, 4694 complete and 0 interrupted iterations
+perfil   [  36% ] 0005/0050 VUs  3m25.0s/9m30s  040.00 iters/s
+
+running (03m26.0s), 0005/0050 VUs, 4734 complete and 0 interrupted iterations
+perfil   [  36% ] 0005/0050 VUs  3m26.0s/9m30s  040.00 iters/s
+
+running (03m27.0s), 0005/0050 VUs, 4774 complete and 0 interrupted iterations
+perfil   [  36% ] 0005/0050 VUs  3m27.0s/9m30s  040.00 iters/s
+
+running (03m28.0s), 0005/0050 VUs, 4814 complete and 0 interrupted iterations
+perfil   [  36% ] 0005/0050 VUs  3m28.0s/9m30s  040.00 iters/s
+
+running (03m29.0s), 0005/0050 VUs, 4854 complete and 0 interrupted iterations
+perfil   [  37% ] 0005/0050 VUs  3m29.0s/9m30s  040.00 iters/s
+
+running (03m30.0s), 0004/0050 VUs, 4895 complete and 0 interrupted iterations
+perfil   [  37% ] 0004/0050 VUs  3m30.0s/9m30s  040.00 iters/s
+
+running (03m31.0s), 0005/0050 VUs, 4934 complete and 0 interrupted iterations
+perfil   [  37% ] 0005/0050 VUs  3m31.0s/9m30s  040.00 iters/s
+
+running (03m32.0s), 0005/0050 VUs, 4974 complete and 0 interrupted iterations
+perfil   [  37% ] 0005/0050 VUs  3m32.0s/9m30s  040.00 iters/s
+
+running (03m33.0s), 0006/0050 VUs, 5013 complete and 0 interrupted iterations
+perfil   [  37% ] 0006/0050 VUs  3m33.0s/9m30s  040.00 iters/s
+
+running (03m34.0s), 0005/0050 VUs, 5054 complete and 0 interrupted iterations
+perfil   [  38% ] 0005/0050 VUs  3m34.0s/9m30s  040.00 iters/s
+
+running (03m35.0s), 0005/0050 VUs, 5094 complete and 0 interrupted iterations
+perfil   [  38% ] 0005/0050 VUs  3m35.0s/9m30s  040.00 iters/s
+
+running (03m36.0s), 0006/0050 VUs, 5133 complete and 0 interrupted iterations
+perfil   [  38% ] 0006/0050 VUs  3m36.0s/9m30s  040.00 iters/s
+
+running (03m37.0s), 0005/0050 VUs, 5174 complete and 0 interrupted iterations
+perfil   [  38% ] 0005/0050 VUs  3m37.0s/9m30s  040.00 iters/s
+
+running (03m38.0s), 0007/0050 VUs, 5212 complete and 0 interrupted iterations
+perfil   [  38% ] 0007/0050 VUs  3m38.0s/9m30s  040.00 iters/s
+
+running (03m39.0s), 0009/0050 VUs, 5250 complete and 0 interrupted iterations
+perfil   [  38% ] 0009/0050 VUs  3m39.0s/9m30s  040.00 iters/s
+
+running (03m40.0s), 0006/0050 VUs, 5293 complete and 0 interrupted iterations
+perfil   [  39% ] 0006/0050 VUs  3m40.0s/9m30s  040.00 iters/s
+
+running (03m41.0s), 0005/0050 VUs, 5334 complete and 0 interrupted iterations
+perfil   [  39% ] 0005/0050 VUs  3m41.0s/9m30s  040.00 iters/s
+
+running (03m42.0s), 0005/0050 VUs, 5374 complete and 0 interrupted iterations
+perfil   [  39% ] 0005/0050 VUs  3m42.0s/9m30s  040.00 iters/s
+
+running (03m43.0s), 0005/0050 VUs, 5414 complete and 0 interrupted iterations
+perfil   [  39% ] 0005/0050 VUs  3m43.0s/9m30s  040.00 iters/s
+
+running (03m44.0s), 0005/0050 VUs, 5454 complete and 0 interrupted iterations
+perfil   [  39% ] 0005/0050 VUs  3m44.0s/9m30s  040.00 iters/s
+
+running (03m45.0s), 0014/0050 VUs, 5485 complete and 0 interrupted iterations
+perfil   [  39% ] 0014/0050 VUs  3m45.0s/9m30s  040.00 iters/s
+
+running (03m46.0s), 0005/0050 VUs, 5534 complete and 0 interrupted iterations
+perfil   [  40% ] 0005/0050 VUs  3m46.0s/9m30s  040.00 iters/s
+
+running (03m47.0s), 0005/0050 VUs, 5574 complete and 0 interrupted iterations
+perfil   [  40% ] 0005/0050 VUs  3m47.0s/9m30s  040.00 iters/s
+
+running (03m48.0s), 0005/0050 VUs, 5614 complete and 0 interrupted iterations
+perfil   [  40% ] 0005/0050 VUs  3m48.0s/9m30s  040.00 iters/s
+
+running (03m49.0s), 0005/0050 VUs, 5654 complete and 0 interrupted iterations
+perfil   [  40% ] 0005/0050 VUs  3m49.0s/9m30s  040.00 iters/s
+
+running (03m50.0s), 0005/0050 VUs, 5694 complete and 0 interrupted iterations
+perfil   [  40% ] 0005/0050 VUs  3m50.0s/9m30s  040.00 iters/s
+
+running (03m51.0s), 0005/0050 VUs, 5734 complete and 0 interrupted iterations
+perfil   [  41% ] 0005/0050 VUs  3m51.0s/9m30s  040.00 iters/s
+
+running (03m52.0s), 0015/0050 VUs, 5764 complete and 0 interrupted iterations
+perfil   [  41% ] 0015/0050 VUs  3m52.0s/9m30s  040.00 iters/s
+
+running (03m53.0s), 0005/0050 VUs, 5814 complete and 0 interrupted iterations
+perfil   [  41% ] 0005/0050 VUs  3m53.0s/9m30s  040.00 iters/s
+
+running (03m54.0s), 0005/0050 VUs, 5854 complete and 0 interrupted iterations
+perfil   [  41% ] 0005/0050 VUs  3m54.0s/9m30s  040.00 iters/s
+
+running (03m55.0s), 0005/0050 VUs, 5894 complete and 0 interrupted iterations
+perfil   [  41% ] 0005/0050 VUs  3m55.0s/9m30s  040.00 iters/s
+
+running (03m56.0s), 0005/0050 VUs, 5934 complete and 0 interrupted iterations
+perfil   [  41% ] 0005/0050 VUs  3m56.0s/9m30s  040.00 iters/s
+
+running (03m57.0s), 0005/0050 VUs, 5974 complete and 0 interrupted iterations
+perfil   [  42% ] 0005/0050 VUs  3m57.0s/9m30s  040.00 iters/s
+
+running (03m58.0s), 0004/0050 VUs, 6015 complete and 0 interrupted iterations
+perfil   [  42% ] 0004/0050 VUs  3m58.0s/9m30s  040.00 iters/s
+
+running (03m59.0s), 0005/0050 VUs, 6054 complete and 0 interrupted iterations
+perfil   [  42% ] 0005/0050 VUs  3m59.0s/9m30s  040.00 iters/s
+
+running (04m00.0s), 0005/0050 VUs, 6094 complete and 0 interrupted iterations
+perfil   [  42% ] 0005/0050 VUs  4m00.0s/9m30s  040.00 iters/s
+
+running (04m01.0s), 0005/0050 VUs, 6134 complete and 0 interrupted iterations
+perfil   [  42% ] 0005/0050 VUs  4m01.0s/9m30s  040.00 iters/s
+
+running (04m02.0s), 0005/0050 VUs, 6174 complete and 0 interrupted iterations
+perfil   [  42% ] 0005/0050 VUs  4m02.0s/9m30s  040.00 iters/s
+
+running (04m03.0s), 0005/0050 VUs, 6214 complete and 0 interrupted iterations
+perfil   [  43% ] 0005/0050 VUs  4m03.0s/9m30s  040.00 iters/s
+
+running (04m04.0s), 0005/0050 VUs, 6254 complete and 0 interrupted iterations
+perfil   [  43% ] 0005/0050 VUs  4m04.0s/9m30s  040.00 iters/s
+
+running (04m05.0s), 0005/0050 VUs, 6294 complete and 0 interrupted iterations
+perfil   [  43% ] 0005/0050 VUs  4m05.0s/9m30s  040.00 iters/s
+
+running (04m06.0s), 0005/0050 VUs, 6334 complete and 0 interrupted iterations
+perfil   [  43% ] 0005/0050 VUs  4m06.0s/9m30s  040.00 iters/s
+
+running (04m07.0s), 0005/0050 VUs, 6374 complete and 0 interrupted iterations
+perfil   [  43% ] 0005/0050 VUs  4m07.0s/9m30s  040.00 iters/s
+
+running (04m08.0s), 0005/0050 VUs, 6414 complete and 0 interrupted iterations
+perfil   [  44% ] 0005/0050 VUs  4m08.0s/9m30s  040.00 iters/s
+
+running (04m09.0s), 0005/0050 VUs, 6454 complete and 0 interrupted iterations
+perfil   [  44% ] 0005/0050 VUs  4m09.0s/9m30s  040.00 iters/s
+
+running (04m10.0s), 0005/0050 VUs, 6494 complete and 0 interrupted iterations
+perfil   [  44% ] 0005/0050 VUs  4m10.0s/9m30s  040.00 iters/s
+
+running (04m11.0s), 0006/0050 VUs, 6536 complete and 0 interrupted iterations
+perfil   [  44% ] 0006/0050 VUs  4m11.0s/9m30s  045.93 iters/s
+
+running (04m12.0s), 0006/0050 VUs, 6585 complete and 0 interrupted iterations
+perfil   [  44% ] 0006/0050 VUs  4m12.0s/9m30s  051.94 iters/s
+
+running (04m13.0s), 0007/0050 VUs, 6639 complete and 0 interrupted iterations
+perfil   [  44% ] 0007/0050 VUs  4m13.0s/9m30s  057.95 iters/s
+
+running (04m14.0s), 0008/0050 VUs, 6699 complete and 0 interrupted iterations
+perfil   [  45% ] 0008/0050 VUs  4m14.0s/9m30s  063.95 iters/s
+
+running (04m15.0s), 0012/0050 VUs, 6762 complete and 0 interrupted iterations
+perfil   [  45% ] 0012/0050 VUs  4m15.0s/9m30s  069.96 iters/s
+
+running (04m16.0s), 0011/0050 VUs, 6836 complete and 0 interrupted iterations
+perfil   [  45% ] 0011/0050 VUs  4m16.0s/9m30s  075.96 iters/s
+
+running (04m17.0s), 0010/0050 VUs, 6916 complete and 0 interrupted iterations
+perfil   [  45% ] 0010/0050 VUs  4m17.0s/9m30s  081.96 iters/s
+
+running (04m18.0s), 0011/0050 VUs, 7000 complete and 0 interrupted iterations
+perfil   [  45% ] 0011/0050 VUs  4m18.0s/9m30s  087.97 iters/s
+
+running (04m19.0s), 0012/0050 VUs, 7090 complete and 0 interrupted iterations
+perfil   [  45% ] 0012/0050 VUs  4m19.0s/9m30s  093.97 iters/s
+
+running (04m20.0s), 0014/0050 VUs, 7185 complete and 0 interrupted iterations
+perfil   [  46% ] 0014/0050 VUs  4m20.0s/9m30s  099.97 iters/s
+
+running (04m21.0s), 0014/0050 VUs, 7285 complete and 0 interrupted iterations
+perfil   [  46% ] 0014/0050 VUs  4m21.0s/9m30s  100.00 iters/s
+
+running (04m22.0s), 0014/0050 VUs, 7385 complete and 0 interrupted iterations
+perfil   [  46% ] 0014/0050 VUs  4m22.0s/9m30s  100.00 iters/s
+
+running (04m23.0s), 0013/0050 VUs, 7485 complete and 0 interrupted iterations
+perfil   [  46% ] 0013/0050 VUs  4m23.0s/9m30s  100.00 iters/s
+
+running (04m24.0s), 0015/0050 VUs, 7583 complete and 0 interrupted iterations
+perfil   [  46% ] 0015/0050 VUs  4m24.0s/9m30s  100.00 iters/s
+
+running (04m25.0s), 0014/0050 VUs, 7685 complete and 0 interrupted iterations
+perfil   [  46% ] 0014/0050 VUs  4m25.0s/9m30s  100.00 iters/s
+
+running (04m26.0s), 0013/0050 VUs, 7786 complete and 0 interrupted iterations
+perfil   [  47% ] 0013/0050 VUs  4m26.0s/9m30s  100.00 iters/s
+
+running (04m27.0s), 0013/0050 VUs, 7886 complete and 0 interrupted iterations
+perfil   [  47% ] 0013/0050 VUs  4m27.0s/9m30s  100.00 iters/s
+
+running (04m28.0s), 0012/0050 VUs, 7986 complete and 0 interrupted iterations
+perfil   [  47% ] 0012/0050 VUs  4m28.0s/9m30s  100.00 iters/s
+
+running (04m29.0s), 0011/0050 VUs, 8087 complete and 0 interrupted iterations
+perfil   [  47% ] 0011/0050 VUs  4m29.0s/9m30s  100.00 iters/s
+
+running (04m30.0s), 0020/0050 VUs, 8179 complete and 0 interrupted iterations
+perfil   [  47% ] 0020/0050 VUs  4m30.0s/9m30s  100.00 iters/s
+
+running (04m31.0s), 0012/0050 VUs, 8287 complete and 0 interrupted iterations
+perfil   [  48% ] 0012/0050 VUs  4m31.0s/9m30s  100.00 iters/s
+
+running (04m32.0s), 0016/0050 VUs, 8383 complete and 0 interrupted iterations
+perfil   [  48% ] 0016/0050 VUs  4m32.0s/9m30s  100.00 iters/s
+
+running (04m33.0s), 0015/0050 VUs, 8483 complete and 0 interrupted iterations
+perfil   [  48% ] 0015/0050 VUs  4m33.0s/9m30s  100.00 iters/s
+
+running (04m34.0s), 0013/0050 VUs, 8586 complete and 0 interrupted iterations
+perfil   [  48% ] 0013/0050 VUs  4m34.0s/9m30s  100.00 iters/s
+
+running (04m35.0s), 0011/0050 VUs, 8687 complete and 0 interrupted iterations
+perfil   [  48% ] 0011/0050 VUs  4m35.0s/9m30s  100.00 iters/s
+
+running (04m36.0s), 0019/0050 VUs, 8780 complete and 0 interrupted iterations
+perfil   [  48% ] 0019/0050 VUs  4m36.0s/9m30s  100.00 iters/s
+
+running (04m37.0s), 0030/0050 VUs, 8868 complete and 0 interrupted iterations
+perfil   [  49% ] 0030/0050 VUs  4m37.0s/9m30s  100.00 iters/s
+
+running (04m38.0s), 0034/0050 VUs, 8965 complete and 0 interrupted iterations
+perfil   [  49% ] 0034/0050 VUs  4m38.0s/9m30s  100.00 iters/s
+
+running (04m39.0s), 0021/0050 VUs, 9078 complete and 0 interrupted iterations
+perfil   [  49% ] 0021/0050 VUs  4m39.0s/9m30s  100.00 iters/s
+
+running (04m40.0s), 0013/0050 VUs, 9185 complete and 0 interrupted iterations
+perfil   [  49% ] 0013/0050 VUs  4m40.0s/9m30s  100.00 iters/s
+
+running (04m41.0s), 0014/0050 VUs, 9285 complete and 0 interrupted iterations
+perfil   [  49% ] 0014/0050 VUs  4m41.0s/9m30s  100.00 iters/s
+
+running (04m42.0s), 0013/0050 VUs, 9386 complete and 0 interrupted iterations
+perfil   [  49% ] 0013/0050 VUs  4m42.0s/9m30s  100.00 iters/s
+
+running (04m43.0s), 0012/0050 VUs, 9487 complete and 0 interrupted iterations
+perfil   [  50% ] 0012/0050 VUs  4m43.0s/9m30s  100.00 iters/s
+
+running (04m44.0s), 0011/0050 VUs, 9587 complete and 0 interrupted iterations
+perfil   [  50% ] 0011/0050 VUs  4m44.0s/9m30s  100.00 iters/s
+
+running (04m45.0s), 0012/0050 VUs, 9686 complete and 0 interrupted iterations
+perfil   [  50% ] 0012/0050 VUs  4m45.0s/9m30s  100.00 iters/s
+
+running (04m46.0s), 0014/0050 VUs, 9784 complete and 0 interrupted iterations
+perfil   [  50% ] 0014/0050 VUs  4m46.0s/9m30s  100.00 iters/s
+
+running (04m47.0s), 0024/0050 VUs, 9875 complete and 0 interrupted iterations
+perfil   [  50% ] 0024/0050 VUs  4m47.0s/9m30s  100.00 iters/s
+
+running (04m48.0s), 0014/0050 VUs, 9985 complete and 0 interrupted iterations
+perfil   [  51% ] 0014/0050 VUs  4m48.0s/9m30s  100.00 iters/s
+
+running (04m49.0s), 0017/0050 VUs, 10082 complete and 0 interrupted iterations
+perfil   [  51% ] 0017/0050 VUs  4m49.0s/9m30s  100.00 iters/s
+
+running (04m50.0s), 0012/0050 VUs, 10186 complete and 0 interrupted iterations
+perfil   [  51% ] 0012/0050 VUs  4m50.0s/9m30s  100.00 iters/s
+
+running (04m51.0s), 0012/0050 VUs, 10286 complete and 0 interrupted iterations
+perfil   [  51% ] 0012/0050 VUs  4m51.0s/9m30s  100.00 iters/s
+
+running (04m52.0s), 0029/0050 VUs, 10370 complete and 0 interrupted iterations
+perfil   [  51% ] 0029/0050 VUs  4m52.0s/9m30s  100.00 iters/s
+
+running (04m53.0s), 0012/0050 VUs, 10486 complete and 0 interrupted iterations
+perfil   [  51% ] 0012/0050 VUs  4m53.0s/9m30s  100.00 iters/s
+
+running (04m54.0s), 0013/0050 VUs, 10586 complete and 0 interrupted iterations
+perfil   [  52% ] 0013/0050 VUs  4m54.0s/9m30s  100.00 iters/s
+
+running (04m55.0s), 0023/0050 VUs, 10676 complete and 0 interrupted iterations
+perfil   [  52% ] 0023/0050 VUs  4m55.0s/9m30s  100.00 iters/s
+
+running (04m56.0s), 0012/0050 VUs, 10787 complete and 0 interrupted iterations
+perfil   [  52% ] 0012/0050 VUs  4m56.0s/9m30s  100.00 iters/s
+
+running (04m57.0s), 0012/0050 VUs, 10886 complete and 0 interrupted iterations
+perfil   [  52% ] 0012/0050 VUs  4m57.0s/9m30s  100.00 iters/s
+
+running (04m58.0s), 0015/0050 VUs, 10984 complete and 0 interrupted iterations
+perfil   [  52% ] 0015/0050 VUs  4m58.0s/9m30s  100.00 iters/s
+
+running (04m59.0s), 0012/0050 VUs, 11086 complete and 0 interrupted iterations
+perfil   [  52% ] 0012/0050 VUs  4m59.0s/9m30s  100.00 iters/s
+
+running (05m00.0s), 0013/0050 VUs, 11186 complete and 0 interrupted iterations
+perfil   [  53% ] 0013/0050 VUs  5m00.0s/9m30s  100.00 iters/s
+
+running (05m01.0s), 0011/0050 VUs, 11287 complete and 0 interrupted iterations
+perfil   [  53% ] 0011/0050 VUs  5m01.0s/9m30s  100.00 iters/s
+
+running (05m02.0s), 0037/0050 VUs, 11362 complete and 0 interrupted iterations
+perfil   [  53% ] 0037/0050 VUs  5m02.0s/9m30s  100.00 iters/s
+
+running (05m03.0s), 0015/0050 VUs, 11484 complete and 0 interrupted iterations
+perfil   [  53% ] 0015/0050 VUs  5m03.0s/9m30s  100.00 iters/s
+
+running (05m04.0s), 0014/0050 VUs, 11585 complete and 0 interrupted iterations
+perfil   [  53% ] 0014/0050 VUs  5m04.0s/9m30s  100.00 iters/s
+
+running (05m05.0s), 0012/0050 VUs, 11686 complete and 0 interrupted iterations
+perfil   [  54% ] 0013/0050 VUs  5m05.0s/9m30s  100.00 iters/s
+
+running (05m06.0s), 0014/0050 VUs, 11785 complete and 0 interrupted iterations
+perfil   [  54% ] 0014/0050 VUs  5m06.0s/9m30s  100.00 iters/s
+
+running (05m07.0s), 0013/0050 VUs, 11885 complete and 0 interrupted iterations
+perfil   [  54% ] 0013/0050 VUs  5m07.0s/9m30s  100.00 iters/s
+
+running (05m08.0s), 0013/0050 VUs, 11985 complete and 0 interrupted iterations
+perfil   [  54% ] 0013/0050 VUs  5m08.0s/9m30s  100.00 iters/s
+
+running (05m09.0s), 0015/0050 VUs, 12084 complete and 0 interrupted iterations
+perfil   [  54% ] 0015/0050 VUs  5m09.0s/9m30s  100.00 iters/s
+
+running (05m10.0s), 0013/0050 VUs, 12186 complete and 0 interrupted iterations
+perfil   [  54% ] 0013/0050 VUs  5m10.0s/9m30s  100.00 iters/s
+
+running (05m11.0s), 0013/0050 VUs, 12286 complete and 0 interrupted iterations
+perfil   [  55% ] 0013/0050 VUs  5m11.0s/9m30s  100.00 iters/s
+
+running (05m12.0s), 0014/0050 VUs, 12385 complete and 0 interrupted iterations
+perfil   [  55% ] 0014/0050 VUs  5m12.0s/9m30s  100.00 iters/s
+
+running (05m13.0s), 0013/0050 VUs, 12486 complete and 0 interrupted iterations
+perfil   [  55% ] 0013/0050 VUs  5m13.0s/9m30s  100.00 iters/s
+
+running (05m14.0s), 0017/0050 VUs, 12581 complete and 0 interrupted iterations
+perfil   [  55% ] 0017/0050 VUs  5m14.0s/9m30s  100.00 iters/s
+
+running (05m15.0s), 0027/0050 VUs, 12672 complete and 0 interrupted iterations
+perfil   [  55% ] 0027/0050 VUs  5m15.0s/9m30s  100.00 iters/s
+
+running (05m16.0s), 0017/0050 VUs, 12782 complete and 0 interrupted iterations
+perfil   [  55% ] 0017/0050 VUs  5m16.0s/9m30s  100.00 iters/s
+
+running (05m17.0s), 0013/0050 VUs, 12885 complete and 0 interrupted iterations
+perfil   [  56% ] 0013/0050 VUs  5m17.0s/9m30s  100.00 iters/s
+
+running (05m18.0s), 0013/0050 VUs, 12985 complete and 0 interrupted iterations
+perfil   [  56% ] 0014/0050 VUs  5m18.0s/9m30s  100.00 iters/s
+
+running (05m19.0s), 0014/0050 VUs, 13085 complete and 0 interrupted iterations
+perfil   [  56% ] 0014/0050 VUs  5m19.0s/9m30s  100.00 iters/s
+
+running (05m20.0s), 0023/0050 VUs, 13176 complete and 0 interrupted iterations
+perfil   [  56% ] 0023/0050 VUs  5m20.0s/9m30s  100.00 iters/s
+
+running (05m21.0s), 0019/0050 VUs, 13280 complete and 0 interrupted iterations
+perfil   [  56% ] 0019/0050 VUs  5m21.0s/9m30s  100.00 iters/s
+
+running (05m22.0s), 0040/0050 VUs, 13359 complete and 0 interrupted iterations
+perfil   [  56% ] 0040/0050 VUs  5m22.0s/9m30s  100.00 iters/s
+
+running (05m23.0s), 0025/0050 VUs, 13474 complete and 0 interrupted iterations
+perfil   [  57% ] 0025/0050 VUs  5m23.0s/9m30s  100.00 iters/s
+
+running (05m24.0s), 0019/0050 VUs, 13580 complete and 0 interrupted iterations
+perfil   [  57% ] 0019/0050 VUs  5m24.0s/9m30s  100.00 iters/s
+
+running (05m25.0s), 0019/0059 VUs, 13670 complete and 0 interrupted iterations
+perfil   [  57% ] 0019/0059 VUs  5m25.0s/9m30s  100.00 iters/s
+
+running (05m26.0s), 0015/0059 VUs, 13774 complete and 0 interrupted iterations
+perfil   [  57% ] 0015/0059 VUs  5m26.0s/9m30s  100.00 iters/s
+
+running (05m27.0s), 0013/0059 VUs, 13877 complete and 0 interrupted iterations
+perfil   [  57% ] 0013/0059 VUs  5m27.0s/9m30s  100.00 iters/s
+
+running (05m28.0s), 0013/0059 VUs, 13977 complete and 0 interrupted iterations
+perfil   [  58% ] 0013/0059 VUs  5m28.0s/9m30s  100.00 iters/s
+
+running (05m29.0s), 0015/0059 VUs, 14075 complete and 0 interrupted iterations
+perfil   [  58% ] 0015/0059 VUs  5m29.0s/9m30s  100.00 iters/s
+
+running (05m30.0s), 0018/0059 VUs, 14172 complete and 0 interrupted iterations
+perfil   [  58% ] 0018/0059 VUs  5m30.0s/9m30s  100.00 iters/s
+
+running (05m31.0s), 0015/0059 VUs, 14275 complete and 0 interrupted iterations
+perfil   [  58% ] 0015/0059 VUs  5m31.0s/9m30s  100.00 iters/s
+
+running (05m32.0s), 0014/0059 VUs, 14375 complete and 0 interrupted iterations
+perfil   [  58% ] 0014/0059 VUs  5m32.0s/9m30s  100.00 iters/s
+
+running (05m33.0s), 0012/0059 VUs, 14477 complete and 0 interrupted iterations
+perfil   [  58% ] 0012/0059 VUs  5m33.0s/9m30s  100.00 iters/s
+
+running (05m34.0s), 0016/0059 VUs, 14574 complete and 0 interrupted iterations
+perfil   [  59% ] 0016/0059 VUs  5m34.0s/9m30s  100.00 iters/s
+
+running (05m35.0s), 0012/0059 VUs, 14677 complete and 0 interrupted iterations
+perfil   [  59% ] 0013/0059 VUs  5m35.0s/9m30s  100.00 iters/s
+
+running (05m36.0s), 0027/0059 VUs, 14763 complete and 0 interrupted iterations
+perfil   [  59% ] 0027/0059 VUs  5m36.0s/9m30s  100.00 iters/s
+
+running (05m37.0s), 0015/0059 VUs, 14875 complete and 0 interrupted iterations
+perfil   [  59% ] 0015/0059 VUs  5m37.0s/9m30s  100.00 iters/s
+
+running (05m38.0s), 0014/0059 VUs, 14975 complete and 0 interrupted iterations
+perfil   [  59% ] 0014/0059 VUs  5m38.0s/9m30s  100.00 iters/s
+
+running (05m39.0s), 0016/0059 VUs, 15074 complete and 0 interrupted iterations
+perfil   [  59% ] 0016/0059 VUs  5m39.0s/9m30s  100.00 iters/s
+
+running (05m40.0s), 0015/0059 VUs, 15175 complete and 0 interrupted iterations
+perfil   [  60% ] 0015/0059 VUs  5m40.0s/9m30s  100.00 iters/s
+
+running (05m41.0s), 0014/0059 VUs, 15275 complete and 0 interrupted iterations
+perfil   [  60% ] 0014/0059 VUs  5m41.0s/9m30s  100.00 iters/s
+
+running (05m42.0s), 0012/0059 VUs, 15378 complete and 0 interrupted iterations
+perfil   [  60% ] 0012/0059 VUs  5m42.0s/9m30s  100.00 iters/s
+
+running (05m43.0s), 0013/0059 VUs, 15477 complete and 0 interrupted iterations
+perfil   [  60% ] 0013/0059 VUs  5m43.0s/9m30s  100.00 iters/s
+
+running (05m44.0s), 0012/0059 VUs, 15577 complete and 0 interrupted iterations
+perfil   [  60% ] 0012/0059 VUs  5m44.0s/9m30s  100.00 iters/s
+
+running (05m45.0s), 0012/0059 VUs, 15678 complete and 0 interrupted iterations
+perfil   [  61% ] 0012/0059 VUs  5m45.0s/9m30s  100.00 iters/s
+
+running (05m46.0s), 0014/0059 VUs, 15776 complete and 0 interrupted iterations
+perfil   [  61% ] 0014/0059 VUs  5m46.0s/9m30s  100.00 iters/s
+
+running (05m47.0s), 0013/0059 VUs, 15876 complete and 0 interrupted iterations
+perfil   [  61% ] 0013/0059 VUs  5m47.0s/9m30s  100.00 iters/s
+
+running (05m48.0s), 0016/0059 VUs, 15974 complete and 0 interrupted iterations
+perfil   [  61% ] 0016/0059 VUs  5m48.0s/9m30s  100.00 iters/s
+
+running (05m49.0s), 0012/0059 VUs, 16078 complete and 0 interrupted iterations
+perfil   [  61% ] 0012/0059 VUs  5m49.0s/9m30s  100.00 iters/s
+
+running (05m50.0s), 0016/0059 VUs, 16173 complete and 0 interrupted iterations
+perfil   [  61% ] 0016/0059 VUs  5m50.0s/9m30s  100.00 iters/s
+
+running (05m51.0s), 0020/0059 VUs, 16270 complete and 0 interrupted iterations
+perfil   [  62% ] 0020/0059 VUs  5m51.0s/9m30s  100.00 iters/s
+
+running (05m52.0s), 0012/0059 VUs, 16378 complete and 0 interrupted iterations
+perfil   [  62% ] 0012/0059 VUs  5m52.0s/9m30s  100.00 iters/s
+
+running (05m53.0s), 0012/0059 VUs, 16478 complete and 0 interrupted iterations
+perfil   [  62% ] 0012/0059 VUs  5m53.0s/9m30s  100.00 iters/s
+
+running (05m54.0s), 0011/0059 VUs, 16578 complete and 0 interrupted iterations
+perfil   [  62% ] 0011/0059 VUs  5m54.0s/9m30s  100.00 iters/s
+
+running (05m55.0s), 0012/0059 VUs, 16678 complete and 0 interrupted iterations
+perfil   [  62% ] 0012/0059 VUs  5m55.0s/9m30s  100.00 iters/s
+
+running (05m56.0s), 0012/0059 VUs, 16778 complete and 0 interrupted iterations
+perfil   [  62% ] 0012/0059 VUs  5m56.0s/9m30s  100.00 iters/s
+
+running (05m57.0s), 0012/0059 VUs, 16878 complete and 0 interrupted iterations
+perfil   [  63% ] 0012/0059 VUs  5m57.0s/9m30s  100.00 iters/s
+
+running (05m58.0s), 0012/0059 VUs, 16977 complete and 0 interrupted iterations
+perfil   [  63% ] 0012/0059 VUs  5m58.0s/9m30s  100.00 iters/s
+
+running (05m59.0s), 0012/0059 VUs, 17078 complete and 0 interrupted iterations
+perfil   [  63% ] 0012/0059 VUs  5m59.0s/9m30s  100.00 iters/s
+
+running (06m00.0s), 0011/0059 VUs, 17178 complete and 0 interrupted iterations
+perfil   [  63% ] 0011/0059 VUs  6m00.0s/9m30s  100.00 iters/s
+
+running (06m01.0s), 0014/0059 VUs, 17276 complete and 0 interrupted iterations
+perfil   [  63% ] 0014/0059 VUs  6m01.0s/9m30s  100.00 iters/s
+
+running (06m02.0s), 0012/0059 VUs, 17378 complete and 0 interrupted iterations
+perfil   [  64% ] 0012/0059 VUs  6m02.0s/9m30s  100.00 iters/s
+
+running (06m03.0s), 0011/0059 VUs, 17478 complete and 0 interrupted iterations
+perfil   [  64% ] 0011/0059 VUs  6m03.0s/9m30s  100.00 iters/s
+
+running (06m04.0s), 0012/0059 VUs, 17578 complete and 0 interrupted iterations
+perfil   [  64% ] 0012/0059 VUs  6m04.0s/9m30s  100.00 iters/s
+
+running (06m05.0s), 0012/0059 VUs, 17678 complete and 0 interrupted iterations
+perfil   [  64% ] 0012/0059 VUs  6m05.0s/9m30s  100.00 iters/s
+
+running (06m06.0s), 0011/0059 VUs, 17778 complete and 0 interrupted iterations
+perfil   [  64% ] 0011/0059 VUs  6m06.0s/9m30s  100.00 iters/s
+
+running (06m07.0s), 0012/0059 VUs, 17878 complete and 0 interrupted iterations
+perfil   [  64% ] 0012/0059 VUs  6m07.0s/9m30s  100.00 iters/s
+
+running (06m08.0s), 0013/0059 VUs, 17977 complete and 0 interrupted iterations
+perfil   [  65% ] 0013/0059 VUs  6m08.0s/9m30s  100.00 iters/s
+
+running (06m09.0s), 0012/0059 VUs, 18078 complete and 0 interrupted iterations
+perfil   [  65% ] 0012/0059 VUs  6m09.0s/9m30s  100.00 iters/s
+
+running (06m10.0s), 0013/0059 VUs, 18177 complete and 0 interrupted iterations
+perfil   [  65% ] 0013/0059 VUs  6m10.0s/9m30s  100.00 iters/s
+
+running (06m11.0s), 0012/0059 VUs, 18278 complete and 0 interrupted iterations
+perfil   [  65% ] 0012/0059 VUs  6m11.0s/9m30s  100.00 iters/s
+
+running (06m12.0s), 0013/0059 VUs, 18377 complete and 0 interrupted iterations
+perfil   [  65% ] 0013/0059 VUs  6m12.0s/9m30s  100.00 iters/s
+
+running (06m13.0s), 0012/0059 VUs, 18478 complete and 0 interrupted iterations
+perfil   [  65% ] 0012/0059 VUs  6m13.0s/9m30s  100.00 iters/s
+
+running (06m14.0s), 0014/0059 VUs, 18575 complete and 0 interrupted iterations
+perfil   [  66% ] 0015/0059 VUs  6m14.0s/9m30s  100.00 iters/s
+
+running (06m15.0s), 0013/0059 VUs, 18677 complete and 0 interrupted iterations
+perfil   [  66% ] 0013/0059 VUs  6m15.0s/9m30s  100.00 iters/s
+
+running (06m16.0s), 0011/0059 VUs, 18778 complete and 0 interrupted iterations
+perfil   [  66% ] 0011/0059 VUs  6m16.0s/9m30s  100.00 iters/s
+
+running (06m17.0s), 0012/0059 VUs, 18878 complete and 0 interrupted iterations
+perfil   [  66% ] 0012/0059 VUs  6m17.0s/9m30s  100.00 iters/s
+
+running (06m18.0s), 0013/0059 VUs, 18977 complete and 0 interrupted iterations
+perfil   [  66% ] 0013/0059 VUs  6m18.0s/9m30s  100.00 iters/s
+
+running (06m19.0s), 0011/0059 VUs, 19078 complete and 0 interrupted iterations
+perfil   [  66% ] 0011/0059 VUs  6m19.0s/9m30s  100.00 iters/s
+
+running (06m20.0s), 0012/0059 VUs, 19177 complete and 0 interrupted iterations
+perfil   [  67% ] 0012/0059 VUs  6m20.0s/9m30s  100.00 iters/s
+
+running (06m21.0s), 0013/0059 VUs, 19277 complete and 0 interrupted iterations
+perfil   [  67% ] 0013/0059 VUs  6m21.0s/9m30s  100.00 iters/s
+
+running (06m22.0s), 0012/0059 VUs, 19378 complete and 0 interrupted iterations
+perfil   [  67% ] 0012/0059 VUs  6m22.0s/9m30s  100.00 iters/s
+
+running (06m23.0s), 0013/0059 VUs, 19476 complete and 0 interrupted iterations
+perfil   [  67% ] 0013/0059 VUs  6m23.0s/9m30s  100.00 iters/s
+
+running (06m24.0s), 0013/0059 VUs, 19577 complete and 0 interrupted iterations
+perfil   [  67% ] 0013/0059 VUs  6m24.0s/9m30s  100.00 iters/s
+
+running (06m25.0s), 0011/0059 VUs, 19678 complete and 0 interrupted iterations
+perfil   [  68% ] 0011/0059 VUs  6m25.0s/9m30s  100.00 iters/s
+
+running (06m26.0s), 0012/0059 VUs, 19778 complete and 0 interrupted iterations
+perfil   [  68% ] 0012/0059 VUs  6m26.0s/9m30s  100.00 iters/s
+
+running (06m27.0s), 0014/0059 VUs, 19876 complete and 0 interrupted iterations
+perfil   [  68% ] 0014/0059 VUs  6m27.0s/9m30s  100.00 iters/s
+
+running (06m28.0s), 0012/0059 VUs, 19977 complete and 0 interrupted iterations
+perfil   [  68% ] 0012/0059 VUs  6m28.0s/9m30s  100.00 iters/s
+
+running (06m29.0s), 0012/0059 VUs, 20078 complete and 0 interrupted iterations
+perfil   [  68% ] 0011/0059 VUs  6m29.0s/9m30s  100.00 iters/s
+
+running (06m30.0s), 0011/0059 VUs, 20178 complete and 0 interrupted iterations
+perfil   [  68% ] 0011/0059 VUs  6m30.0s/9m30s  100.00 iters/s
+
+running (06m31.0s), 0012/0059 VUs, 20278 complete and 0 interrupted iterations
+perfil   [  69% ] 0012/0059 VUs  6m31.0s/9m30s  100.00 iters/s
+
+running (06m32.0s), 0012/0059 VUs, 20377 complete and 0 interrupted iterations
+perfil   [  69% ] 0012/0059 VUs  6m32.0s/9m30s  100.00 iters/s
+
+running (06m33.0s), 0013/0059 VUs, 20476 complete and 0 interrupted iterations
+perfil   [  69% ] 0013/0059 VUs  6m33.0s/9m30s  100.00 iters/s
+
+running (06m34.0s), 0011/0059 VUs, 20578 complete and 0 interrupted iterations
+perfil   [  69% ] 0011/0059 VUs  6m34.0s/9m30s  100.00 iters/s
+
+running (06m35.0s), 0014/0059 VUs, 20676 complete and 0 interrupted iterations
+perfil   [  69% ] 0014/0059 VUs  6m35.0s/9m30s  100.00 iters/s
+
+running (06m36.0s), 0011/0059 VUs, 20778 complete and 0 interrupted iterations
+perfil   [  69% ] 0011/0059 VUs  6m36.0s/9m30s  100.00 iters/s
+
+running (06m37.0s), 0012/0059 VUs, 20878 complete and 0 interrupted iterations
+perfil   [  70% ] 0012/0059 VUs  6m37.0s/9m30s  100.00 iters/s
+
+running (06m38.0s), 0012/0059 VUs, 20978 complete and 0 interrupted iterations
+perfil   [  70% ] 0012/0059 VUs  6m38.0s/9m30s  100.00 iters/s
+
+running (06m39.0s), 0012/0059 VUs, 21078 complete and 0 interrupted iterations
+perfil   [  70% ] 0012/0059 VUs  6m39.0s/9m30s  100.00 iters/s
+
+running (06m40.0s), 0012/0059 VUs, 21178 complete and 0 interrupted iterations
+perfil   [  70% ] 0012/0059 VUs  6m40.0s/9m30s  100.00 iters/s
+
+running (06m41.0s), 0012/0059 VUs, 21278 complete and 0 interrupted iterations
+perfil   [  70% ] 0012/0059 VUs  6m41.0s/9m30s  100.00 iters/s
+
+running (06m42.0s), 0011/0059 VUs, 21378 complete and 0 interrupted iterations
+perfil   [  71% ] 0011/0059 VUs  6m42.0s/9m30s  100.00 iters/s
+
+running (06m43.0s), 0011/0059 VUs, 21478 complete and 0 interrupted iterations
+perfil   [  71% ] 0011/0059 VUs  6m43.0s/9m30s  100.00 iters/s
+
+running (06m44.0s), 0013/0059 VUs, 21576 complete and 0 interrupted iterations
+perfil   [  71% ] 0013/0059 VUs  6m44.0s/9m30s  100.00 iters/s
+
+running (06m45.0s), 0011/0059 VUs, 21678 complete and 0 interrupted iterations
+perfil   [  71% ] 0011/0059 VUs  6m45.0s/9m30s  100.00 iters/s
+
+running (06m46.0s), 0011/0059 VUs, 21778 complete and 0 interrupted iterations
+perfil   [  71% ] 0011/0059 VUs  6m46.0s/9m30s  100.00 iters/s
+
+running (06m47.0s), 0013/0059 VUs, 21877 complete and 0 interrupted iterations
+perfil   [  71% ] 0013/0059 VUs  6m47.0s/9m30s  100.00 iters/s
+
+running (06m48.0s), 0011/0059 VUs, 21978 complete and 0 interrupted iterations
+perfil   [  72% ] 0011/0059 VUs  6m48.0s/9m30s  100.00 iters/s
+
+running (06m49.0s), 0013/0059 VUs, 22076 complete and 0 interrupted iterations
+perfil   [  72% ] 0013/0059 VUs  6m49.0s/9m30s  100.00 iters/s
+
+running (06m50.0s), 0012/0059 VUs, 22178 complete and 0 interrupted iterations
+perfil   [  72% ] 0012/0059 VUs  6m50.0s/9m30s  100.00 iters/s
+
+running (06m51.0s), 0012/0059 VUs, 22278 complete and 0 interrupted iterations
+perfil   [  72% ] 0012/0059 VUs  6m51.0s/9m30s  100.00 iters/s
+
+running (06m52.0s), 0012/0059 VUs, 22378 complete and 0 interrupted iterations
+perfil   [  72% ] 0012/0059 VUs  6m52.0s/9m30s  100.00 iters/s
+
+running (06m53.0s), 0014/0059 VUs, 22475 complete and 0 interrupted iterations
+perfil   [  72% ] 0014/0059 VUs  6m53.0s/9m30s  100.00 iters/s
+
+running (06m54.0s), 0011/0059 VUs, 22578 complete and 0 interrupted iterations
+perfil   [  73% ] 0011/0059 VUs  6m54.0s/9m30s  100.00 iters/s
+
+running (06m55.0s), 0012/0059 VUs, 22678 complete and 0 interrupted iterations
+perfil   [  73% ] 0012/0059 VUs  6m55.0s/9m30s  100.00 iters/s
+
+running (06m56.0s), 0012/0059 VUs, 22778 complete and 0 interrupted iterations
+perfil   [  73% ] 0012/0059 VUs  6m56.0s/9m30s  100.00 iters/s
+
+running (06m57.0s), 0011/0059 VUs, 22878 complete and 0 interrupted iterations
+perfil   [  73% ] 0011/0059 VUs  6m57.0s/9m30s  100.00 iters/s
+
+running (06m58.0s), 0012/0059 VUs, 22978 complete and 0 interrupted iterations
+perfil   [  73% ] 0012/0059 VUs  6m58.0s/9m30s  100.00 iters/s
+
+running (06m59.0s), 0012/0059 VUs, 23077 complete and 0 interrupted iterations
+perfil   [  74% ] 0012/0059 VUs  6m59.0s/9m30s  100.00 iters/s
+
+running (07m00.0s), 0011/0059 VUs, 23178 complete and 0 interrupted iterations
+perfil   [  74% ] 0011/0059 VUs  7m00.0s/9m30s  100.00 iters/s
+
+running (07m01.0s), 0012/0059 VUs, 23277 complete and 0 interrupted iterations
+perfil   [  74% ] 0012/0059 VUs  7m01.0s/9m30s  100.00 iters/s
+
+running (07m02.0s), 0012/0059 VUs, 23378 complete and 0 interrupted iterations
+perfil   [  74% ] 0012/0059 VUs  7m02.0s/9m30s  100.00 iters/s
+
+running (07m03.0s), 0012/0059 VUs, 23477 complete and 0 interrupted iterations
+perfil   [  74% ] 0012/0059 VUs  7m03.0s/9m30s  100.00 iters/s
+
+running (07m04.0s), 0012/0059 VUs, 23577 complete and 0 interrupted iterations
+perfil   [  74% ] 0012/0059 VUs  7m04.0s/9m30s  100.00 iters/s
+
+running (07m05.0s), 0012/0059 VUs, 23677 complete and 0 interrupted iterations
+perfil   [  75% ] 0012/0059 VUs  7m05.0s/9m30s  100.00 iters/s
+
+running (07m06.0s), 0012/0059 VUs, 23777 complete and 0 interrupted iterations
+perfil   [  75% ] 0012/0059 VUs  7m06.0s/9m30s  100.00 iters/s
+
+running (07m07.0s), 0011/0059 VUs, 23878 complete and 0 interrupted iterations
+perfil   [  75% ] 0011/0059 VUs  7m07.0s/9m30s  100.00 iters/s
+
+running (07m08.0s), 0011/0059 VUs, 23978 complete and 0 interrupted iterations
+perfil   [  75% ] 0011/0059 VUs  7m08.0s/9m30s  100.00 iters/s
+
+running (07m09.0s), 0012/0059 VUs, 24078 complete and 0 interrupted iterations
+perfil   [  75% ] 0012/0059 VUs  7m09.0s/9m30s  100.00 iters/s
+
+running (07m10.0s), 0011/0059 VUs, 24178 complete and 0 interrupted iterations
+perfil   [  75% ] 0011/0059 VUs  7m10.0s/9m30s  100.00 iters/s
+
+running (07m11.0s), 0012/0059 VUs, 24277 complete and 0 interrupted iterations
+perfil   [  76% ] 0012/0059 VUs  7m11.0s/9m30s  100.00 iters/s
+
+running (07m12.0s), 0011/0059 VUs, 24378 complete and 0 interrupted iterations
+perfil   [  76% ] 0011/0059 VUs  7m12.0s/9m30s  100.00 iters/s
+
+running (07m13.0s), 0011/0059 VUs, 24478 complete and 0 interrupted iterations
+perfil   [  76% ] 0011/0059 VUs  7m13.0s/9m30s  100.00 iters/s
+
+running (07m14.0s), 0011/0059 VUs, 24578 complete and 0 interrupted iterations
+perfil   [  76% ] 0011/0059 VUs  7m14.0s/9m30s  100.00 iters/s
+
+running (07m15.0s), 0013/0059 VUs, 24677 complete and 0 interrupted iterations
+perfil   [  76% ] 0013/0059 VUs  7m15.0s/9m30s  100.00 iters/s
+
+running (07m16.0s), 0012/0059 VUs, 24778 complete and 0 interrupted iterations
+perfil   [  76% ] 0012/0059 VUs  7m16.0s/9m30s  100.00 iters/s
+
+running (07m17.0s), 0018/0059 VUs, 24871 complete and 0 interrupted iterations
+perfil   [  77% ] 0018/0059 VUs  7m17.0s/9m30s  100.00 iters/s
+
+running (07m18.0s), 0012/0059 VUs, 24978 complete and 0 interrupted iterations
+perfil   [  77% ] 0012/0059 VUs  7m18.0s/9m30s  100.00 iters/s
+
+running (07m19.0s), 0012/0059 VUs, 25078 complete and 0 interrupted iterations
+perfil   [  77% ] 0012/0059 VUs  7m19.0s/9m30s  100.00 iters/s
+
+running (07m20.0s), 0011/0059 VUs, 25178 complete and 0 interrupted iterations
+perfil   [  77% ] 0011/0059 VUs  7m20.0s/9m30s  100.00 iters/s
+
+running (07m21.0s), 0011/0059 VUs, 25274 complete and 0 interrupted iterations
+perfil   [  77% ] 0011/0059 VUs  7m21.0s/9m30s  091.31 iters/s
+
+running (07m22.0s), 0010/0059 VUs, 25362 complete and 0 interrupted iterations
+perfil   [  78% ] 0010/0059 VUs  7m22.0s/9m30s  082.50 iters/s
+
+running (07m23.0s), 0009/0059 VUs, 25441 complete and 0 interrupted iterations
+perfil   [  78% ] 0009/0059 VUs  7m23.0s/9m30s  073.71 iters/s
+
+running (07m24.0s), 0007/0059 VUs, 25512 complete and 0 interrupted iterations
+perfil   [  78% ] 0007/0059 VUs  7m24.0s/9m30s  064.95 iters/s
+
+running (07m25.0s), 0007/0059 VUs, 25573 complete and 0 interrupted iterations
+perfil   [  78% ] 0007/0059 VUs  7m25.0s/9m30s  056.08 iters/s
+
+running (07m26.0s), 0006/0059 VUs, 25626 complete and 0 interrupted iterations
+perfil   [  78% ] 0006/0059 VUs  7m26.0s/9m30s  047.22 iters/s
+
+running (07m27.0s), 0005/0059 VUs, 25670 complete and 0 interrupted iterations
+perfil   [  78% ] 0005/0059 VUs  7m27.0s/9m30s  038.38 iters/s
+
+running (07m28.0s), 0004/0059 VUs, 25705 complete and 0 interrupted iterations
+perfil   [  79% ] 0004/0059 VUs  7m28.0s/9m30s  029.57 iters/s
+
+running (07m29.0s), 0003/0059 VUs, 25731 complete and 0 interrupted iterations
+perfil   [  79% ] 0003/0059 VUs  7m29.0s/9m30s  020.84 iters/s
+
+running (07m30.0s), 0001/0059 VUs, 25749 complete and 0 interrupted iterations
+perfil   [  79% ] 0001/0059 VUs  7m30.0s/9m30s  012.36 iters/s
+
+running (07m31.0s), 0001/0059 VUs, 25761 complete and 0 interrupted iterations
+perfil   [  79% ] 0001/0059 VUs  7m31.0s/9m30s  012.00 iters/s
+
+running (07m32.0s), 0001/0059 VUs, 25773 complete and 0 interrupted iterations
+perfil   [  79% ] 0001/0059 VUs  7m32.0s/9m30s  012.00 iters/s
+
+running (07m33.0s), 0001/0059 VUs, 25785 complete and 0 interrupted iterations
+perfil   [  79% ] 0001/0059 VUs  7m33.0s/9m30s  012.00 iters/s
+
+running (07m34.0s), 0001/0059 VUs, 25797 complete and 0 interrupted iterations
+perfil   [  80% ] 0001/0059 VUs  7m34.0s/9m30s  012.00 iters/s
+
+running (07m35.0s), 0001/0059 VUs, 25809 complete and 0 interrupted iterations
+perfil   [  80% ] 0001/0059 VUs  7m35.0s/9m30s  012.00 iters/s
+
+running (07m36.0s), 0001/0059 VUs, 25821 complete and 0 interrupted iterations
+perfil   [  80% ] 0001/0059 VUs  7m36.0s/9m30s  012.00 iters/s
+
+running (07m37.0s), 0001/0059 VUs, 25833 complete and 0 interrupted iterations
+perfil   [  80% ] 0001/0059 VUs  7m37.0s/9m30s  012.00 iters/s
+
+running (07m38.0s), 0001/0059 VUs, 25845 complete and 0 interrupted iterations
+perfil   [  80% ] 0001/0059 VUs  7m38.0s/9m30s  012.00 iters/s
+
+running (07m39.0s), 0001/0059 VUs, 25857 complete and 0 interrupted iterations
+perfil   [  81% ] 0001/0059 VUs  7m39.0s/9m30s  012.00 iters/s
+
+running (07m40.0s), 0001/0059 VUs, 25869 complete and 0 interrupted iterations
+perfil   [  81% ] 0001/0059 VUs  7m40.0s/9m30s  012.00 iters/s
+
+running (07m41.0s), 0001/0059 VUs, 25881 complete and 0 interrupted iterations
+perfil   [  81% ] 0001/0059 VUs  7m41.0s/9m30s  012.00 iters/s
+
+running (07m42.0s), 0001/0059 VUs, 25893 complete and 0 interrupted iterations
+perfil   [  81% ] 0001/0059 VUs  7m42.0s/9m30s  012.00 iters/s
+
+running (07m43.0s), 0001/0059 VUs, 25905 complete and 0 interrupted iterations
+perfil   [  81% ] 0001/0059 VUs  7m43.0s/9m30s  012.00 iters/s
+
+running (07m44.0s), 0001/0059 VUs, 25917 complete and 0 interrupted iterations
+perfil   [  81% ] 0001/0059 VUs  7m44.0s/9m30s  012.00 iters/s
+
+running (07m45.0s), 0001/0059 VUs, 25929 complete and 0 interrupted iterations
+perfil   [  82% ] 0001/0059 VUs  7m45.0s/9m30s  012.00 iters/s
+
+running (07m46.0s), 0001/0059 VUs, 25941 complete and 0 interrupted iterations
+perfil   [  82% ] 0001/0059 VUs  7m46.0s/9m30s  012.00 iters/s
+
+running (07m47.0s), 0001/0059 VUs, 25953 complete and 0 interrupted iterations
+perfil   [  82% ] 0001/0059 VUs  7m47.0s/9m30s  012.00 iters/s
+
+running (07m48.0s), 0001/0059 VUs, 25965 complete and 0 interrupted iterations
+perfil   [  82% ] 0001/0059 VUs  7m48.0s/9m30s  012.00 iters/s
+
+running (07m49.0s), 0001/0059 VUs, 25977 complete and 0 interrupted iterations
+perfil   [  82% ] 0001/0059 VUs  7m49.0s/9m30s  012.00 iters/s
+
+running (07m50.0s), 0001/0059 VUs, 25989 complete and 0 interrupted iterations
+perfil   [  82% ] 0001/0059 VUs  7m50.0s/9m30s  012.00 iters/s
+
+running (07m51.0s), 0001/0059 VUs, 26001 complete and 0 interrupted iterations
+perfil   [  83% ] 0001/0059 VUs  7m51.0s/9m30s  012.00 iters/s
+
+running (07m52.0s), 0001/0059 VUs, 26013 complete and 0 interrupted iterations
+perfil   [  83% ] 0001/0059 VUs  7m52.0s/9m30s  012.00 iters/s
+
+running (07m53.0s), 0001/0059 VUs, 26025 complete and 0 interrupted iterations
+perfil   [  83% ] 0001/0059 VUs  7m53.0s/9m30s  012.00 iters/s
+
+running (07m54.0s), 0001/0059 VUs, 26037 complete and 0 interrupted iterations
+perfil   [  83% ] 0001/0059 VUs  7m54.0s/9m30s  012.00 iters/s
+
+running (07m55.0s), 0001/0059 VUs, 26049 complete and 0 interrupted iterations
+perfil   [  83% ] 0001/0059 VUs  7m55.0s/9m30s  012.00 iters/s
+
+running (07m56.0s), 0001/0059 VUs, 26061 complete and 0 interrupted iterations
+perfil   [  84% ] 0001/0059 VUs  7m56.0s/9m30s  012.00 iters/s
+
+running (07m57.0s), 0001/0059 VUs, 26073 complete and 0 interrupted iterations
+perfil   [  84% ] 0001/0059 VUs  7m57.0s/9m30s  012.00 iters/s
+
+running (07m58.0s), 0001/0059 VUs, 26085 complete and 0 interrupted iterations
+perfil   [  84% ] 0001/0059 VUs  7m58.0s/9m30s  012.00 iters/s
+
+running (07m59.0s), 0001/0059 VUs, 26097 complete and 0 interrupted iterations
+perfil   [  84% ] 0001/0059 VUs  7m59.0s/9m30s  012.00 iters/s
+
+running (08m00.0s), 0001/0059 VUs, 26109 complete and 0 interrupted iterations
+perfil   [  84% ] 0001/0059 VUs  8m00.0s/9m30s  012.00 iters/s
+
+running (08m01.0s), 0001/0059 VUs, 26121 complete and 0 interrupted iterations
+perfil   [  84% ] 0001/0059 VUs  8m01.0s/9m30s  012.00 iters/s
+
+running (08m02.0s), 0001/0059 VUs, 26133 complete and 0 interrupted iterations
+perfil   [  85% ] 0001/0059 VUs  8m02.0s/9m30s  012.00 iters/s
+
+running (08m03.0s), 0001/0059 VUs, 26145 complete and 0 interrupted iterations
+perfil   [  85% ] 0001/0059 VUs  8m03.0s/9m30s  012.00 iters/s
+
+running (08m04.0s), 0001/0059 VUs, 26157 complete and 0 interrupted iterations
+perfil   [  85% ] 0001/0059 VUs  8m04.0s/9m30s  012.00 iters/s
+
+running (08m05.0s), 0001/0059 VUs, 26169 complete and 0 interrupted iterations
+perfil   [  85% ] 0001/0059 VUs  8m05.0s/9m30s  012.00 iters/s
+
+running (08m06.0s), 0001/0059 VUs, 26181 complete and 0 interrupted iterations
+perfil   [  85% ] 0001/0059 VUs  8m06.0s/9m30s  012.00 iters/s
+
+running (08m07.0s), 0001/0059 VUs, 26193 complete and 0 interrupted iterations
+perfil   [  85% ] 0001/0059 VUs  8m07.0s/9m30s  012.00 iters/s
+
+running (08m08.0s), 0002/0059 VUs, 26204 complete and 0 interrupted iterations
+perfil   [  86% ] 0002/0059 VUs  8m08.0s/9m30s  012.00 iters/s
+
+running (08m09.0s), 0001/0059 VUs, 26217 complete and 0 interrupted iterations
+perfil   [  86% ] 0001/0059 VUs  8m09.0s/9m30s  012.00 iters/s
+
+running (08m10.0s), 0001/0059 VUs, 26229 complete and 0 interrupted iterations
+perfil   [  86% ] 0001/0059 VUs  8m10.0s/9m30s  012.00 iters/s
+
+running (08m11.0s), 0001/0059 VUs, 26241 complete and 0 interrupted iterations
+perfil   [  86% ] 0001/0059 VUs  8m11.0s/9m30s  012.00 iters/s
+
+running (08m12.0s), 0001/0059 VUs, 26253 complete and 0 interrupted iterations
+perfil   [  86% ] 0001/0059 VUs  8m12.0s/9m30s  012.00 iters/s
+
+running (08m13.0s), 0001/0059 VUs, 26265 complete and 0 interrupted iterations
+perfil   [  86% ] 0001/0059 VUs  8m13.0s/9m30s  012.00 iters/s
+
+running (08m14.0s), 0001/0059 VUs, 26277 complete and 0 interrupted iterations
+perfil   [  87% ] 0001/0059 VUs  8m14.0s/9m30s  012.00 iters/s
+
+running (08m15.0s), 0001/0059 VUs, 26289 complete and 0 interrupted iterations
+perfil   [  87% ] 0001/0059 VUs  8m15.0s/9m30s  012.00 iters/s
+
+running (08m16.0s), 0001/0059 VUs, 26301 complete and 0 interrupted iterations
+perfil   [  87% ] 0001/0059 VUs  8m16.0s/9m30s  012.00 iters/s
+
+running (08m17.0s), 0001/0059 VUs, 26313 complete and 0 interrupted iterations
+perfil   [  87% ] 0001/0059 VUs  8m17.0s/9m30s  012.00 iters/s
+
+running (08m18.0s), 0001/0059 VUs, 26325 complete and 0 interrupted iterations
+perfil   [  87% ] 0001/0059 VUs  8m18.0s/9m30s  012.00 iters/s
+
+running (08m19.0s), 0001/0059 VUs, 26337 complete and 0 interrupted iterations
+perfil   [  88% ] 0001/0059 VUs  8m19.0s/9m30s  012.00 iters/s
+
+running (08m20.0s), 0001/0059 VUs, 26349 complete and 0 interrupted iterations
+perfil   [  88% ] 0001/0059 VUs  8m20.0s/9m30s  012.00 iters/s
+
+running (08m21.0s), 0001/0059 VUs, 26361 complete and 0 interrupted iterations
+perfil   [  88% ] 0001/0059 VUs  8m21.0s/9m30s  012.00 iters/s
+
+running (08m22.0s), 0001/0059 VUs, 26373 complete and 0 interrupted iterations
+perfil   [  88% ] 0001/0059 VUs  8m22.0s/9m30s  012.00 iters/s
+
+running (08m23.0s), 0001/0059 VUs, 26385 complete and 0 interrupted iterations
+perfil   [  88% ] 0001/0059 VUs  8m23.0s/9m30s  012.00 iters/s
+
+running (08m24.0s), 0001/0059 VUs, 26397 complete and 0 interrupted iterations
+perfil   [  88% ] 0001/0059 VUs  8m24.0s/9m30s  012.00 iters/s
+
+running (08m25.0s), 0001/0059 VUs, 26409 complete and 0 interrupted iterations
+perfil   [  89% ] 0001/0059 VUs  8m25.0s/9m30s  012.00 iters/s
+
+running (08m26.0s), 0001/0059 VUs, 26421 complete and 0 interrupted iterations
+perfil   [  89% ] 0001/0059 VUs  8m26.0s/9m30s  012.00 iters/s
+
+running (08m27.0s), 0001/0059 VUs, 26433 complete and 0 interrupted iterations
+perfil   [  89% ] 0001/0059 VUs  8m27.0s/9m30s  012.00 iters/s
+
+running (08m28.0s), 0001/0059 VUs, 26445 complete and 0 interrupted iterations
+perfil   [  89% ] 0001/0059 VUs  8m28.0s/9m30s  012.00 iters/s
+
+running (08m29.0s), 0001/0059 VUs, 26457 complete and 0 interrupted iterations
+perfil   [  89% ] 0001/0059 VUs  8m29.0s/9m30s  012.00 iters/s
+
+running (08m30.0s), 0001/0059 VUs, 26469 complete and 0 interrupted iterations
+perfil   [  89% ] 0001/0059 VUs  8m30.0s/9m30s  012.00 iters/s
+
+running (08m31.0s), 0001/0059 VUs, 26481 complete and 0 interrupted iterations
+perfil   [  90% ] 0001/0059 VUs  8m31.0s/9m30s  012.00 iters/s
+
+running (08m32.0s), 0001/0059 VUs, 26493 complete and 0 interrupted iterations
+perfil   [  90% ] 0001/0059 VUs  8m32.0s/9m30s  012.00 iters/s
+
+running (08m33.0s), 0001/0059 VUs, 26505 complete and 0 interrupted iterations
+perfil   [  90% ] 0001/0059 VUs  8m33.0s/9m30s  012.00 iters/s
+
+running (08m34.0s), 0001/0059 VUs, 26517 complete and 0 interrupted iterations
+perfil   [  90% ] 0001/0059 VUs  8m34.0s/9m30s  012.00 iters/s
+
+running (08m35.0s), 0001/0059 VUs, 26529 complete and 0 interrupted iterations
+perfil   [  90% ] 0001/0059 VUs  8m35.0s/9m30s  012.00 iters/s
+
+running (08m36.0s), 0001/0059 VUs, 26541 complete and 0 interrupted iterations
+perfil   [  91% ] 0001/0059 VUs  8m36.0s/9m30s  012.00 iters/s
+
+running (08m37.0s), 0001/0059 VUs, 26553 complete and 0 interrupted iterations
+perfil   [  91% ] 0001/0059 VUs  8m37.0s/9m30s  012.00 iters/s
+
+running (08m38.0s), 0001/0059 VUs, 26565 complete and 0 interrupted iterations
+perfil   [  91% ] 0001/0059 VUs  8m38.0s/9m30s  012.00 iters/s
+
+running (08m39.0s), 0001/0059 VUs, 26577 complete and 0 interrupted iterations
+perfil   [  91% ] 0001/0059 VUs  8m39.0s/9m30s  012.00 iters/s
+
+running (08m40.0s), 0001/0059 VUs, 26589 complete and 0 interrupted iterations
+perfil   [  91% ] 0001/0059 VUs  8m40.0s/9m30s  012.00 iters/s
+
+running (08m41.0s), 0001/0059 VUs, 26601 complete and 0 interrupted iterations
+perfil   [  91% ] 0001/0059 VUs  8m41.0s/9m30s  012.00 iters/s
+
+running (08m42.0s), 0001/0059 VUs, 26613 complete and 0 interrupted iterations
+perfil   [  92% ] 0001/0059 VUs  8m42.0s/9m30s  012.00 iters/s
+
+running (08m43.0s), 0001/0059 VUs, 26625 complete and 0 interrupted iterations
+perfil   [  92% ] 0001/0059 VUs  8m43.0s/9m30s  012.00 iters/s
+
+running (08m44.0s), 0001/0059 VUs, 26637 complete and 0 interrupted iterations
+perfil   [  92% ] 0001/0059 VUs  8m44.0s/9m30s  012.00 iters/s
+
+running (08m45.0s), 0001/0059 VUs, 26649 complete and 0 interrupted iterations
+perfil   [  92% ] 0001/0059 VUs  8m45.0s/9m30s  012.00 iters/s
+
+running (08m46.0s), 0001/0059 VUs, 26661 complete and 0 interrupted iterations
+perfil   [  92% ] 0001/0059 VUs  8m46.0s/9m30s  012.00 iters/s
+
+running (08m47.0s), 0002/0059 VUs, 26672 complete and 0 interrupted iterations
+perfil   [  92% ] 0002/0059 VUs  8m47.0s/9m30s  012.00 iters/s
+
+running (08m48.0s), 0001/0059 VUs, 26685 complete and 0 interrupted iterations
+perfil   [  93% ] 0001/0059 VUs  8m48.0s/9m30s  012.00 iters/s
+
+running (08m49.0s), 0001/0059 VUs, 26697 complete and 0 interrupted iterations
+perfil   [  93% ] 0001/0059 VUs  8m49.0s/9m30s  012.00 iters/s
+
+running (08m50.0s), 0001/0059 VUs, 26709 complete and 0 interrupted iterations
+perfil   [  93% ] 0001/0059 VUs  8m50.0s/9m30s  012.00 iters/s
+
+running (08m51.0s), 0001/0059 VUs, 26721 complete and 0 interrupted iterations
+perfil   [  93% ] 0001/0059 VUs  8m51.0s/9m30s  012.00 iters/s
+
+running (08m52.0s), 0001/0059 VUs, 26733 complete and 0 interrupted iterations
+perfil   [  93% ] 0001/0059 VUs  8m52.0s/9m30s  012.00 iters/s
+
+running (08m53.0s), 0001/0059 VUs, 26745 complete and 0 interrupted iterations
+perfil   [  94% ] 0001/0059 VUs  8m53.0s/9m30s  012.00 iters/s
+
+running (08m54.0s), 0001/0059 VUs, 26757 complete and 0 interrupted iterations
+perfil   [  94% ] 0001/0059 VUs  8m54.0s/9m30s  012.00 iters/s
+
+running (08m55.0s), 0001/0059 VUs, 26769 complete and 0 interrupted iterations
+perfil   [  94% ] 0001/0059 VUs  8m55.0s/9m30s  012.00 iters/s
+
+running (08m56.0s), 0001/0059 VUs, 26781 complete and 0 interrupted iterations
+perfil   [  94% ] 0001/0059 VUs  8m56.0s/9m30s  012.00 iters/s
+
+running (08m57.0s), 0001/0059 VUs, 26793 complete and 0 interrupted iterations
+perfil   [  94% ] 0001/0059 VUs  8m57.0s/9m30s  012.00 iters/s
+
+running (08m58.0s), 0001/0059 VUs, 26805 complete and 0 interrupted iterations
+perfil   [  94% ] 0001/0059 VUs  8m58.0s/9m30s  012.00 iters/s
+
+running (08m59.0s), 0001/0059 VUs, 26817 complete and 0 interrupted iterations
+perfil   [  95% ] 0001/0059 VUs  8m59.0s/9m30s  012.00 iters/s
+
+running (09m00.0s), 0001/0059 VUs, 26829 complete and 0 interrupted iterations
+perfil   [  95% ] 0001/0059 VUs  9m00.0s/9m30s  012.00 iters/s
+
+running (09m01.0s), 0001/0059 VUs, 26841 complete and 0 interrupted iterations
+perfil   [  95% ] 0001/0059 VUs  9m01.0s/9m30s  012.00 iters/s
+
+running (09m02.0s), 0001/0059 VUs, 26853 complete and 0 interrupted iterations
+perfil   [  95% ] 0001/0059 VUs  9m02.0s/9m30s  012.00 iters/s
+
+running (09m03.0s), 0001/0059 VUs, 26865 complete and 0 interrupted iterations
+perfil   [  95% ] 0001/0059 VUs  9m03.0s/9m30s  012.00 iters/s
+
+running (09m04.0s), 0001/0059 VUs, 26877 complete and 0 interrupted iterations
+perfil   [  95% ] 0001/0059 VUs  9m04.0s/9m30s  012.00 iters/s
+
+running (09m05.0s), 0001/0059 VUs, 26889 complete and 0 interrupted iterations
+perfil   [  96% ] 0001/0059 VUs  9m05.0s/9m30s  012.00 iters/s
+
+running (09m06.0s), 0001/0059 VUs, 26901 complete and 0 interrupted iterations
+perfil   [  96% ] 0001/0059 VUs  9m06.0s/9m30s  012.00 iters/s
+
+running (09m07.0s), 0001/0059 VUs, 26913 complete and 0 interrupted iterations
+perfil   [  96% ] 0001/0059 VUs  9m07.0s/9m30s  012.00 iters/s
+
+running (09m08.0s), 0001/0059 VUs, 26925 complete and 0 interrupted iterations
+perfil   [  96% ] 0001/0059 VUs  9m08.0s/9m30s  012.00 iters/s
+
+running (09m09.0s), 0001/0059 VUs, 26937 complete and 0 interrupted iterations
+perfil   [  96% ] 0001/0059 VUs  9m09.0s/9m30s  012.00 iters/s
+
+running (09m10.0s), 0003/0059 VUs, 26947 complete and 0 interrupted iterations
+perfil   [  96% ] 0003/0059 VUs  9m10.0s/9m30s  012.00 iters/s
+
+running (09m11.0s), 0002/0059 VUs, 26960 complete and 0 interrupted iterations
+perfil   [  97% ] 0002/0059 VUs  9m11.0s/9m30s  012.00 iters/s
+
+running (09m12.0s), 0003/0059 VUs, 26971 complete and 0 interrupted iterations
+perfil   [  97% ] 0003/0059 VUs  9m12.0s/9m30s  012.00 iters/s
+
+running (09m13.0s), 0001/0059 VUs, 26985 complete and 0 interrupted iterations
+perfil   [  97% ] 0001/0059 VUs  9m13.0s/9m30s  012.00 iters/s
+time="2026-12-09T12:04:16-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:04:16-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:04:16-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:04:16-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:04:17-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:04:17-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:04:17-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+
+running (09m14.0s), 0006/0059 VUs, 26992 complete and 0 interrupted iterations
+perfil   [  97% ] 0006/0059 VUs  9m14.0s/9m30s  012.00 iters/s
+time="2026-12-09T12:04:17-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:04:17-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:04:17-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:04:17-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:04:17-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:04:17-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:04:17-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:04:17-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:04:17-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:04:18-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:04:18-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:04:18-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+
+running (09m15.0s), 0006/0059 VUs, 27004 complete and 0 interrupted iterations
+perfil   [  97% ] 0006/0059 VUs  9m15.0s/9m30s  012.00 iters/s
+time="2026-12-09T12:04:18-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:04:18-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:04:18-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:46-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:46-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:46-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:46-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:46-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:46-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:46-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:46-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:46-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+
+running (10m43.2s), 0006/0059 VUs, 27016 complete and 0 interrupted iterations
+perfil   [  98% ] 0006/0059 VUs  9m16.0s/9m30s  012.00 iters/s
+time="2026-12-09T12:05:46-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:46-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:46-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:46-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:46-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:46-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:47-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:47-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:47-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:47-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:47-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:47-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+
+running (10m44.2s), 0006/0059 VUs, 27028 complete and 0 interrupted iterations
+perfil   [  98% ] 0006/0059 VUs  9m17.0s/9m30s  012.00 iters/s
+time="2026-12-09T12:05:47-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:47-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:47-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:47-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:47-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:47-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:48-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:48-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:48-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:48-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:48-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:48-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+
+running (10m45.2s), 0006/0059 VUs, 27040 complete and 0 interrupted iterations
+perfil   [  98% ] 0006/0059 VUs  9m18.0s/9m30s  012.00 iters/s
+time="2026-12-09T12:05:48-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:48-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:48-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:48-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:48-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:48-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:49-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:49-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:49-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:49-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:49-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:49-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+
+running (10m46.2s), 0006/0059 VUs, 27052 complete and 0 interrupted iterations
+perfil   [  98% ] 0006/0059 VUs  9m19.0s/9m30s  012.00 iters/s
+time="2026-12-09T12:05:49-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:49-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:49-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:49-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:49-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:49-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:50-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:50-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:50-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:50-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:50-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:50-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+
+running (10m47.2s), 0006/0059 VUs, 27064 complete and 0 interrupted iterations
+perfil   [  98% ] 0006/0059 VUs  9m20.0s/9m30s  012.00 iters/s
+time="2026-12-09T12:05:50-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:50-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:50-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:50-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:50-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:50-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:51-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:51-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:51-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:51-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:51-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:51-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+
+running (10m48.3s), 0006/0059 VUs, 27076 complete and 0 interrupted iterations
+perfil   [  98% ] 0006/0059 VUs  9m21.0s/9m30s  012.00 iters/s
+time="2026-12-09T12:05:51-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:51-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:51-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:51-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:51-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:51-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:52-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:52-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:52-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:52-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:52-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:52-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+
+running (10m49.3s), 0006/0059 VUs, 27088 complete and 0 interrupted iterations
+perfil   [  99% ] 0006/0059 VUs  9m22.0s/9m30s  012.00 iters/s
+time="2026-12-09T12:05:52-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:52-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:52-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:52-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:52-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:52-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:53-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:53-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:53-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:53-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:53-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:53-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+
+running (10m50.3s), 0006/0059 VUs, 27100 complete and 0 interrupted iterations
+perfil   [  99% ] 0006/0059 VUs  9m23.0s/9m30s  012.00 iters/s
+time="2026-12-09T12:05:53-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:53-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:53-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:53-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:53-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:53-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:54-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:54-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:54-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:54-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:54-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:54-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+
+running (10m51.3s), 0006/0059 VUs, 27112 complete and 0 interrupted iterations
+perfil   [  99% ] 0006/0059 VUs  9m24.0s/9m30s  012.00 iters/s
+time="2026-12-09T12:05:54-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:54-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:54-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:54-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:54-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:54-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:55-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:55-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:55-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:55-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:55-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:55-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+
+running (10m52.3s), 0006/0059 VUs, 27124 complete and 0 interrupted iterations
+perfil   [  99% ] 0006/0059 VUs  9m25.0s/9m30s  012.00 iters/s
+time="2026-12-09T12:05:55-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:55-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:55-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:55-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:55-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:55-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:56-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:56-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:56-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:56-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:56-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:56-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+
+running (10m53.3s), 0006/0059 VUs, 27136 complete and 0 interrupted iterations
+perfil   [  99% ] 0006/0059 VUs  9m26.0s/9m30s  012.00 iters/s
+time="2026-12-09T12:05:56-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:56-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:56-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:56-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:56-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:56-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:57-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:57-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:57-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:57-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:57-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:57-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+
+running (10m54.3s), 0006/0059 VUs, 27148 complete and 0 interrupted iterations
+perfil   [  99% ] 0006/0059 VUs  9m27.0s/9m30s  012.00 iters/s
+time="2026-12-09T12:05:57-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:57-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:57-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:57-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:57-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:57-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:58-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:58-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:58-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:58-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:58-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:58-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+
+running (10m55.3s), 0006/0059 VUs, 27160 complete and 0 interrupted iterations
+perfil   [ 100% ] 0006/0059 VUs  9m28.0s/9m30s  012.00 iters/s
+time="2026-12-09T12:05:58-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:58-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:58-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:58-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:58-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:58-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:59-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:59-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:59-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:59-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:59-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:59-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+
+running (10m56.3s), 0006/0059 VUs, 27172 complete and 0 interrupted iterations
+perfil   [ 100% ] 0006/0059 VUs  9m29.0s/9m30s  012.00 iters/s
+time="2026-12-09T12:05:59-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:59-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:05:59-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:08:57-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:08:57-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:08:57-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:08:57-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:08:57-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:08:57-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:08:58-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:08:58-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+time="2026-12-09T12:08:58-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+
+running (13m55.0s), 0006/0059 VUs, 27184 complete and 0 interrupted iterations
+perfil   [ 100% ] 0006/0059 VUs  9m30.0s/9m30s  012.00 iters/s
+time="2026-12-09T12:08:58-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": dial tcp 150.165.85.77:8212: connect: network is unreachable"
+
+running (13m56.0s), 0006/0059 VUs, 27185 complete and 0 interrupted iterations
+perfil ↓ [ 100% ] 0006/0059 VUs  9m30s  012.00 iters/s
+time="2026-12-09T12:08:59-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": request timeout"
+
+running (13m57.0s), 0005/0059 VUs, 27186 complete and 0 interrupted iterations
+perfil ↓ [ 100% ] 0006/0059 VUs  9m30s  012.00 iters/s
+
+running (13m58.0s), 0005/0059 VUs, 27186 complete and 0 interrupted iterations
+perfil ↓ [ 100% ] 0006/0059 VUs  9m30s  012.00 iters/s
+
+running (13m59.0s), 0005/0059 VUs, 27186 complete and 0 interrupted iterations
+perfil ↓ [ 100% ] 0006/0059 VUs  9m30s  012.00 iters/s
+
+running (14m00.0s), 0005/0059 VUs, 27186 complete and 0 interrupted iterations
+perfil ↓ [ 100% ] 0006/0059 VUs  9m30s  012.00 iters/s
+
+running (14m01.0s), 0005/0059 VUs, 27186 complete and 0 interrupted iterations
+perfil ↓ [ 100% ] 0006/0059 VUs  9m30s  012.00 iters/s
+
+running (14m02.0s), 0005/0059 VUs, 27186 complete and 0 interrupted iterations
+perfil ↓ [ 100% ] 0006/0059 VUs  9m30s  012.00 iters/s
+
+running (14m03.0s), 0005/0059 VUs, 27186 complete and 0 interrupted iterations
+perfil ↓ [ 100% ] 0006/0059 VUs  9m30s  012.00 iters/s
+
+running (14m04.0s), 0005/0059 VUs, 27186 complete and 0 interrupted iterations
+perfil ↓ [ 100% ] 0006/0059 VUs  9m30s  012.00 iters/s
+
+running (17m36.0s), 0005/0059 VUs, 27186 complete and 0 interrupted iterations
+perfil ↓ [ 100% ] 0006/0059 VUs  9m30s  012.00 iters/s
+
+running (17m37.0s), 0005/0059 VUs, 27186 complete and 0 interrupted iterations
+perfil ↓ [ 100% ] 0006/0059 VUs  9m30s  012.00 iters/s
+
+running (17m38.0s), 0005/0059 VUs, 27186 complete and 0 interrupted iterations
+perfil ↓ [ 100% ] 0006/0059 VUs  9m30s  012.00 iters/s
+time="2026-12-09T12:12:42-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": request timeout"
+
+running (17m39.0s), 0004/0059 VUs, 27187 complete and 0 interrupted iterations
+perfil ↓ [ 100% ] 0006/0059 VUs  9m30s  012.00 iters/s
+time="2026-12-09T12:12:42-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": request timeout"
+time="2026-12-09T12:12:42-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": request timeout"
+time="2026-12-09T12:12:42-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": request timeout"
+time="2026-12-09T12:12:42-03:00" level=warning msg="Request Failed" error="Get \"http://150.165.85.77:8212/work?delay_ms=100&file_mb=4\": request timeout"
+
+
+  █ TOTAL RESULTS 
+
+    HTTP
+    http_req_duration..............: avg=148.08ms min=0s       med=112.91ms p(90)=129.69ms p(95)=147.06ms p(99)=232.66ms max=8m25s
+      { expected_response:true }...: avg=119.97ms min=107.93ms med=112.93ms p(90)=129.76ms p(95)=147.21ms p(99)=232.66ms max=1.16s
+    http_req_failed................: 0.75%  206 out of 27191
+    http_reqs......................: 27191  25.668318/s
+
+    EXECUTION
+    dropped_iterations.............: 9      0.008496/s
+    iteration_duration.............: avg=142.9ms  min=482.62µs med=117.79ms p(90)=158.87ms p(95)=224.33ms p(99)=359.5ms  max=30s  
+    iterations.....................: 27191  25.668318/s
+    vus............................: 4      min=1            max=40
+    vus_max........................: 59     min=50           max=59
+
+    NETWORK
+    data_received..................: 6.3 MB 6.0 kB/s
+    data_sent......................: 3.2 MB 3.1 kB/s
+
+
+
+
+running (17m39.3s), 0000/0059 VUs, 27191 complete and 0 interrupted iterations
+perfil ✓ [ 100% ] 0000/0059 VUs  9m30s  012.00 iters/s
