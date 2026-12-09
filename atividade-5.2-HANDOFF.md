@@ -15,11 +15,11 @@ Escrito em 2026-12-08. Se algo aqui divergir do código, vale o código; avise e
 | 12 políticas (6 HPA + 6 VPA) em `k8s/autoscaling/` | Feito |
 | Teste das políticas no cluster (H2, V1 e V2 aceitas) | Feito |
 | Calibração das 3 apps e `levels.env` | Feito |
-| **Rodadas (15)** | **12 de 15 concluídas** (cpu e memory completas; io: baseline, h1; perfil final). Próxima: `io h2` (ver §6) |
+| **Rodadas (15)** | **13 de 15 concluídas** (cpu e memory completas; io: baseline, h1, h2; perfil final). Próxima: `io v1` (ver §6) |
 | Gráficos e análise final | Falta (só depois das rodadas) |
 | Prints do Horizon, relatório docx, demonstração, formulário | Falta |
 
-**A próxima ação é rodar `io h2`** (§6); depois `io v1`, `io v2`. A V1 e a V2 da mesma app precisam ter o mesmo perfil (ver os achados da `memory v1` e `memory v2` em §8). O perfil encurtado foi validado pela `cpu h2` (§4.4). O baseline da cpu já está em `results/k8s/cpu/baseline`; os baselines com `_` no nome são históricos e não valem para a comparação (§4.6).
+**A próxima ação é rodar `io v1`** (§6); depois `io v2`. Rode com `caffeinate -i ./experiments/run_k8s_experiment.sh io v1` para o Mac não dormir (ver §5, queda de rede da `io h2`). A V1 e a V2 da mesma app precisam ter o mesmo perfil (ver os achados da `memory v1` e `memory v2` em §8). O perfil encurtado foi validado pela `cpu h2` (§4.4). O baseline da cpu já está em `results/k8s/cpu/baseline`; os baselines com `_` no nome são históricos e não valem para a comparação (§4.6).
 
 ---
 
@@ -133,6 +133,7 @@ VPA: todos com `updatePolicy.minReplicas: 1` (o padrão exige 2 e o VPA não agi
 | O orquestrador travava ao iniciar o coletor: o `&` valia para a cadeia `rm && mkdir && nohup`, o `collect.pid` era gravado antes do `mkdir` e o ssh não retornava | Comandos separados e `pkill -f '[c]ollect_cluster.py'` antes de iniciar |
 | `awk printf` no locale pt-BR gravava `CLOCK_OFFSET=0,710` e o `plot_k8s.py` falhava | `LC_ALL=C awk` |
 | Perfil fixo em 2/5/5/10 min | Parametrizado (`profile.js`, `run_k8s_experiment.sh` e `plot_k8s.py` leem do `meta.env`) |
+| Queda de rede do computador no fim da `io h2`: o SSH final falhou, o coletor ficou rodando e faltaram `events`, `requests_por_pod` e `estado_final` | Recuperação manual (parar o coletor na VM, gerar os arquivos, `tar` para a pasta; ver `results/k8s/io/h2/notas.md`). O `plot_k8s.py` agora analisa só a janela da rodada (+60 s). Usar `caffeinate -i` ao rodar |
 
 **Cuidado:** nunca edite `experiments/run_k8s_experiment.sh` **enquanto uma rodada roda**. O bash lê o script aos poucos e uma edição no lugar pode quebrar a execução.
 
@@ -156,7 +157,8 @@ Ordem (do que mais ensina ao que menos importa; se faltar tempo, pare no fim):
 | 10 | `... memory h2` | ~11 min | **feito** |
 | 11 | `... io baseline` | ~11 min | **feito** |
 | 12 | `... io h1` | ~15 min | **feito** (sem print salvo) |
-| 13 a 15 | `... io h2`, `io v1`, `io v2` | ~11 a 13 min | **a fazer (a próxima é `io h2`)** |
+| 13 | `... io h2` | ~11 min | **feito** (rede caiu no fim; dados recuperados, ver `notas.md`) |
+| 14 e 15 | `... io v1`, `io v2` | ~13 min cada | **a fazer (a próxima é `io v1`)** |
 
 Total: ~3 h 10 min. Rode sempre da raiz do repositório. Se a pasta `results/k8s/<app>/<cfg>` já existir, o script exige `FORCE=1`.
 
@@ -177,7 +179,7 @@ Num segundo terminal: `vm kubectl -n poi get hpa -w`, `vm kubectl -n poi get vpa
 
 ## 7. Prints
 
-Pasta `prints/`. Já existem: `1-ajustes-manifesto`, `2-metrics-server`, `3-inst-vpa1` (da 5.1), `5-hpa-targets`, `5a-hpa-apply`, `6-vpa-v1-aceito`, `6a-vpa-v1-apply`, `7-vpa-v2-teste`, `8-calibracao-cpu` (+ `-tentativa1`), `9-calibracao-memory` (+ `-mb64`), `10-calibracao-io` (+ `-max30`), `11-baseline-cpu`, `11-baseline-cpu-medio1.0` e `12-hpa-cpu-h1` e `13-hpa-cpu-h2` e `14-baseline-memory` (+ `-medio8`) `15-vpa-memory-v1`, `16-vpa-memory-v2` `17-vpa-cpu-v1` `18-vpa-cpu-v2` `19-hpa-memory-h1` `20-hpa-memory-h2` e `21-baseline-io`.
+Pasta `prints/`. Já existem: `1-ajustes-manifesto`, `2-metrics-server`, `3-inst-vpa1` (da 5.1), `5-hpa-targets`, `5a-hpa-apply`, `6-vpa-v1-aceito`, `6a-vpa-v1-apply`, `7-vpa-v2-teste`, `8-calibracao-cpu` (+ `-tentativa1`), `9-calibracao-memory` (+ `-mb64`), `10-calibracao-io` (+ `-max30`), `11-baseline-cpu`, `11-baseline-cpu-medio1.0` e `12-hpa-cpu-h1` e `13-hpa-cpu-h2` e `14-baseline-memory` (+ `-medio8`) `15-vpa-memory-v1`, `16-vpa-memory-v2` `17-vpa-cpu-v1` `18-vpa-cpu-v2` `19-hpa-memory-h1` `20-hpa-memory-h2` e `21-baseline-io` e `22-hpa-io-h2-queda-de-rede`.
 
 **Faltam:**
 - Do final de cada rodada (resumo do k6 + `resultados em ...`), um por rodada.
@@ -209,6 +211,7 @@ Pasta `prints/`. Já existem: `1-ajustes-manifesto`, `2-metrics-server`, `3-inst
 - **memory h2 (`results/k8s/memory/h2`, HPA por memória a 75%): o HPA por memória ficou cego à carga e não ajudou.** A utilização de memória ficou **plana em 67 a 72% do request** (~175Mi de 256Mi) durante o médio e o alto, **abaixo do alvo de 75%**, então o HPA manteve **1 réplica** quase a rodada inteira; só escalou para 2 já na descida (~8 min), depois de um pico de ~410Mi após os reinícios. Resultado: **4 OOMKilled**, erros 66,7% (baseline 63,9%), 9,0 réplica·min (igual ao baseline), `tempo_reacao_s` 231 s (sem sentido: a 2ª réplica veio depois do alto). **Inverte a hipótese do roteiro** ("H1 escala pela métrica errada, H2 sobe mas não desce"): na memory-app a métrica certa foi a **CPU** (h1: 0 OOM, erros 51%) e a **memória** foi a errada, porque a app retém as arenas e o uso estabiliza num platô independente da taxa de requisições. Memory h1 contra h2 é o melhor exemplo do relatório de que a escolha da métrica decide o resultado.
 - **io baseline (`results/k8s/io/baseline`, níveis 12/40/100 req/s): estável em todos os degraus, sem erros nem reinícios.** 0 falhas em 27199 requisições, vazão acompanhando a taxa (100,7 req/s no alto), p50 de ~114 ms e p95 de 233 ms no alto (SLO calculado 376 ms, nunca ultrapassado), 1 réplica o tempo todo. CPU por pod chega a ~540m no alto (**~540% do request de 100m**) e a memória a ~103Mi (de 256Mi). A io-app **não precisa de autoscaling** nesses níveis. Qualquer HPA por CPU vai escalar mesmo assim, porque o request de 100m é pequeno: é o contraste "% do request não é saturação" do relatório. `requests_por_pod` = 27199 no pod único (confere com o k6).
 - **io h1 (`results/k8s/io/h1`, HPA por CPU a 50%): o HPA escalou sem necessidade.** Escalou 1→2 já no aquecimento (a 12 req/s a CPU é ~100% do request de 100m, acima do alvo de 50%) e 2→4 no médio, e ficou com **4 réplicas** até o fim (sem scale-down na descida de 6 min). Qualidade de serviço **igual à do baseline**: 0 erros, vazão de 100,7 req/s, p95 no alto 208 ms (233 ms no baseline). **Custo ~3× maior**: 29,2 réplica·min (9,3) e 2,92 core·min reservados (0,93). As 4 réplicas receberam requisições (9110, 8251, 6382 e 6336). É o achado central da io-app: a utilização como % do request (100m, pequeno) indica "saturação" mesmo com a app saudável, e o HPA paga réplicas sem ganho; métricas de recurso não bastam (faltaria RPS ou latência via Prometheus Adapter/KEDA).
+- **io h2 (`results/k8s/io/h2`, HPA por CPU 30% e memória 70%): igual à h1, e sem scale-down mesmo 25 min depois.** Escalou 1→3 já no aquecimento (CPU a ~80% do request, alvo 30%) e 3→4 no médio; 4 réplicas até o fim. Serviço igual ao baseline (0 erros no perfil; p95 no alto 155 ms, vazão 100,5 req/s) com **~3,2× o custo**: 30,2 réplica·min (9,3) e 3,02 core·min (0,93). As 4 réplicas receberam requisições (7951, 6781, 6730 e 5525). **O coletor ficou ~30 min depois da rodada e as 4 réplicas continuaram**: a utilização de memória fica em **~79% do request de 128Mi** (~101Mi) mesmo sem carga, **acima do alvo de 70%**, então o HPA pela métrica de memória mantém 4 réplicas indefinidamente, apesar de a CPU cair a ~5%. Com duas métricas o HPA fica com a maior recomendação; o alvo de memória mal calibrado impede o scale-down (custo permanente). Achado a destacar. A rede do computador caiu no fim da rodada (ver `notas.md`): o `erros_pct` de 0,08% vem disso, não da app.
 - **Contagem de despejos:** o `despejos` do `resumo.csv` conta eventos (`EvictedByVPA` e `EvictedPod` por pod), então 2 despejos aparecem como 4.
 - **Armadilha do p95 no alto da memory (437 ms, "melhor" que a cpu):** o `p95_alto_ms` só considera respostas OK, e na memory o pod responde rápido ao pouco que atende (os ~75% restantes viram falha e ficam fora). O número parece bom e esconde o colapso. **Sempre ler junto com `erros_pct` e a vazão.**
 - **Scale-down não observado em nenhuma HPA da cpu:** na h2 a CPU caiu ~8,7 min, a janela é de 60 s e a rodada terminou em ~9,5 min com 4 réplicas; na h1, idem (janela de 300 s). Para ver o scale-down seria preciso descida de ~4 min (h2) e ~10 min (h1). A análise corta todas as rodadas em 2 min de descida para as métricas, então alongar a descida só nas rodadas HPA não quebra a comparação (custo: +2 a 4 min por rodada). Hoje registrar como "réplicas mantidas ao fim da rodada".
